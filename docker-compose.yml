@@ -1,0 +1,91 @@
+version: "3.9"
+
+services:
+  controllerfirst-api:
+    build:
+      context: ./ControllerFirst
+      dockerfile: Dockerfile
+    container_name: controllerfirst-api
+    ports:
+      - "5001:80"
+    depends_on:
+      - mssql-commerce
+      - elasticsearch
+    environment:
+      - ConnectionStrings__Default=Server=mssql-controller;Database=Auth_23;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True
+      - ConnectionStrings__Azure=${AZURE_SQL_CONNECTION}
+      - Encryption__SecretKey=${ENCRYPTION_SECRET}
+      - JWT__EmailKey=${JWT_EMAIL_KEY}
+      - JWT__Key=${JWT_KEY}
+      - JWT__Issuer=http://localhost:5001
+      - JWT__Audience=http://localhost:5001
+      - Smtp__Host=${SMTP_HOST}
+      - Smtp__Port=${SMTP_PORT}
+      - Smtp__UserName=${SMTP_USER}
+      - Smtp__Password=${SMTP_PASSWORD}
+      - ElasticConfiguration__Uri=http://elasticsearch:9200
+
+  techcommerce-api:
+    build:
+      context: ./TechCommerce
+      dockerfile: TechCommerce/Dockerfile
+    container_name: techcommerce-api
+    ports:
+      - "5002:80"
+    depends_on:
+      - mssql-commerce
+      - controllerfirst-api
+      - elasticsearch
+    environment:
+      - ConnectionStrings__Default=Server=mssql-commerce;Database=TechCommerce;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True
+      - JWT__EmailKey=${JWT_EMAIL_KEY}
+      - JWT__Key=${JWT_KEY}
+      - JWT__Issuer=http://localhost:5001
+      - JWT__Audience=http://localhost:5001
+      - Blob__ConnectionString=${BLOB_CONNECTION}
+      - Blob__ContainerName=techcommerceimages
+      - ElasticConfiguration__Uri=http://elasticsearch:9200
+      - AuthApi__BaseUrl=http://controllerfirst-api
+
+  mssql-commerce:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: mssql-commerce
+    environment:
+      SA_PASSWORD: ${SA_PASSWORD}
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1434:1433"
+    volumes:
+      - ./mssql-data-backup:/var/opt/mssql
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.15
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - "9200:9200"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.17.15
+    container_name: kibana
+    depends_on:
+      - elasticsearch
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+
+volumes:
+  controller_data:
+  commerce_data:
+  esdata:
