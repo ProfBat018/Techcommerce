@@ -1,0 +1,602 @@
+{
+  "Version": 1,
+  "ManifestType": "Build",
+  "Endpoints": [
+    {
+      "Route": "email.html",
+      "AssetFile": "email.html.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001349527665"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        }
+      ]
+    },
+    {
+      "Route": "email.html",
+      "AssetFile": "email.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1599"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        }
+      ]
+    },
+    {
+      "Route": "email.html.gz",
+      "AssetFile": "email.html.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU="
+        }
+      ]
+    },
+    {
+      "Route": "email.xsj9o4w6ix.html",
+      "AssetFile": "email.html.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001349527665"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xsj9o4w6ix"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        },
+        {
+          "Name": "label",
+          "Value": "email.html"
+        }
+      ]
+    },
+    {
+      "Route": "email.xsj9o4w6ix.html",
+      "AssetFile": "email.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1599"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xsj9o4w6ix"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        },
+        {
+          "Name": "label",
+          "Value": "email.html"
+        }
+      ]
+    },
+    {
+      "Route": "email.xsj9o4w6ix.html.gz",
+      "AssetFile": "email.html.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xsj9o4w6ix"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU="
+        },
+        {
+          "Name": "label",
+          "Value": "email.html.gz"
+        }
+      ]
+    },
+    {
+      "Route": "reset.html",
+      "AssetFile": "reset.html.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001303780965"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.html",
+      "AssetFile": "reset.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1652"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.html.gz",
+      "AssetFile": "reset.html.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.w27tpakyh8.html",
+      "AssetFile": "reset.html.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001303780965"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "w27tpakyh8"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        },
+        {
+          "Name": "label",
+          "Value": "reset.html"
+        }
+      ]
+    },
+    {
+      "Route": "reset.w27tpakyh8.html",
+      "AssetFile": "reset.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1652"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "w27tpakyh8"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        },
+        {
+          "Name": "label",
+          "Value": "reset.html"
+        }
+      ]
+    },
+    {
+      "Route": "reset.w27tpakyh8.html.gz",
+      "AssetFile": "reset.html.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "w27tpakyh8"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM="
+        },
+        {
+          "Name": "label",
+          "Value": "reset.html.gz"
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,11 @@ using ControllerFirst.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.ConfigureKestrel(opts =>
+{
+    opts.ListenAnyIP(80);
+});
+
 var startup = new Startup(builder.Configuration);
 
 startup.ConfigureServices(builder.Services);

@@ -1,0 +1,28 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/ControllerFirst/email.html">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\email.html'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-gfSV95qSW9RH1S\u002BMTKftzLlRwtcIJhtMuIfsFaU8j20="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1599"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u0022gfSV95qSW9RH1S\u002BMTKftzLlRwtcIJhtMuIfsFaU8j20=\u0022"},{"Name":"Last-Modified","Value":"Fri, 16 May 2025 19:31:11 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/ControllerFirst/email.xsj9o4w6ix.html">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\email.html'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"xsj9o4w6ix"},{"Name":"integrity","Value":"sha256-gfSV95qSW9RH1S\u002BMTKftzLlRwtcIJhtMuIfsFaU8j20="},{"Name":"label","Value":"_content/ControllerFirst/email.html"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1599"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u0022gfSV95qSW9RH1S\u002BMTKftzLlRwtcIJhtMuIfsFaU8j20=\u0022"},{"Name":"Last-Modified","Value":"Fri, 16 May 2025 19:31:11 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/ControllerFirst/reset.html">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\reset.html'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8\u002BjXIsxIM="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1652"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u00226FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8\u002BjXIsxIM=\u0022"},{"Name":"Last-Modified","Value":"Fri, 16 May 2025 19:31:11 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/ControllerFirst/reset.w27tpakyh8.html">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\reset.html'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"w27tpakyh8"},{"Name":"integrity","Value":"sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8\u002BjXIsxIM="},{"Name":"label","Value":"_content/ControllerFirst/reset.html"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1652"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u00226FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8\u002BjXIsxIM=\u0022"},{"Name":"Last-Modified","Value":"Fri, 16 May 2025 19:31:11 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

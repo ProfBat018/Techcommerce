@@ -9,5 +9,12 @@
       <jdbc-url>Data Source=localhost; Initial Catalog=master; User Id=sa; Password=Elvin123; Trust Server Certificate=True;</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
+    <data-source source="LOCAL" name="@fbas23sql.database.windows.net" uuid="baa1f747-aecf-457a-ab90-747c07efd902">
+      <driver-ref>azure.ms</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</jdbc-driver>
+      <jdbc-url>jdbc:sqlserver://fbas23sql.database.windows.net:1433</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
   </component>
 </project>

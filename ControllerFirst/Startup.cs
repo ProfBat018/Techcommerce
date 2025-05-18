@@ -105,7 +105,8 @@ public class Startup
 
         services.AddDbContext<AuthContext>(ops =>
         {
-            ops.UseSqlServer(_configuration.GetConnectionString("Azure"));
+            Console.WriteLine($"FIRST: {_configuration["ConnectionStrings:Default"]}");
+            ops.UseSqlServer(_configuration["ConnectionStrings:Default"]);
         });
 
         
@@ -130,18 +131,21 @@ public class Startup
         });
         services.AddSingleton<IElasticClient>(sp =>
         {
-            var settings = new ConnectionSettings(new Uri("http://localhost:9200")) // use from docker-compose
-                .DefaultIndex("users")
-                .ThrowExceptions()
-                .PrettyJson()
+            var uri = _configuration["ElasticConfiguration:Uri"];
+            var apiKey = _configuration["ElasticConfiguration:ApiKey"];
+            var defaultIndex = _configuration["ElasticConfiguration:DefaultIndex"];
+
+            Console.WriteLine(uri);
+            
+            var settings = new ConnectionSettings(new Uri(uri))
+                .ApiKeyAuthentication(new(apiKey))
+                .DefaultIndex(defaultIndex)
                 .EnableDebugMode()
-                .DefaultMappingFor<UserElasticDTO>(m => m
-                    .IndexName("users")
-                    .IdProperty(u => u.Id)
-                );
+                .PrettyJson();
 
             return new ElasticClient(settings);
         });
+
     }
 
     public void Configure(WebApplication app)

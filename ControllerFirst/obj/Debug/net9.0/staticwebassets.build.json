@@ -1,0 +1,702 @@
+{
+  "Version": 1,
+  "Hash": "oj62RZ57gJrR6mqGmQbFgbeCqQkwXl2YRcuFGK4Nqh8=",
+  "Source": "ControllerFirst",
+  "BasePath": "_content/ControllerFirst",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ControllerFirst\\wwwroot",
+      "Source": "ControllerFirst",
+      "ContentRoot": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\",
+      "BasePath": "_content/ControllerFirst",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\7l4ldsz1sf-xsj9o4w6ix.gz",
+      "SourceId": "ControllerFirst",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/ControllerFirst",
+      "RelativePath": "email#[.{fingerprint=xsj9o4w6ix}]?.html.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\email.html",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "il25gh02b2",
+      "Integrity": "ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=",
+      "CopyToOutputDirectory": "Always",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\email.html"
+    },
+    {
+      "Identity": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\tjfs0ijcco-w27tpakyh8.gz",
+      "SourceId": "ControllerFirst",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/ControllerFirst",
+      "RelativePath": "reset#[.{fingerprint=w27tpakyh8}]?.html.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\reset.html",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "gz963x21nn",
+      "Integrity": "9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=",
+      "CopyToOutputDirectory": "Always",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\reset.html"
+    },
+    {
+      "Identity": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\email.html",
+      "SourceId": "ControllerFirst",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\",
+      "BasePath": "_content/ControllerFirst",
+      "RelativePath": "email#[.{fingerprint}]?.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "xsj9o4w6ix",
+      "Integrity": "gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=",
+      "CopyToOutputDirectory": "Always",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\email.html"
+    },
+    {
+      "Identity": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\reset.html",
+      "SourceId": "ControllerFirst",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\",
+      "BasePath": "_content/ControllerFirst",
+      "RelativePath": "reset#[.{fingerprint}]?.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "w27tpakyh8",
+      "Integrity": "6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=",
+      "CopyToOutputDirectory": "Always",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\reset.html"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "email.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\7l4ldsz1sf-xsj9o4w6ix.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001349527665"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        }
+      ]
+    },
+    {
+      "Route": "email.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\email.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1599"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        }
+      ]
+    },
+    {
+      "Route": "email.html.gz",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\7l4ldsz1sf-xsj9o4w6ix.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU="
+        }
+      ]
+    },
+    {
+      "Route": "email.xsj9o4w6ix.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\7l4ldsz1sf-xsj9o4w6ix.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001349527665"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xsj9o4w6ix"
+        },
+        {
+          "Name": "label",
+          "Value": "email.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        }
+      ]
+    },
+    {
+      "Route": "email.xsj9o4w6ix.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\email.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1599"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xsj9o4w6ix"
+        },
+        {
+          "Name": "label",
+          "Value": "email.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20="
+        }
+      ]
+    },
+    {
+      "Route": "email.xsj9o4w6ix.html.gz",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\7l4ldsz1sf-xsj9o4w6ix.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "740"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xsj9o4w6ix"
+        },
+        {
+          "Name": "label",
+          "Value": "email.html.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ZhBi1Z4QuiANGufdamI2oAbqrKIMDhq3qyVHxOCJGaU="
+        }
+      ]
+    },
+    {
+      "Route": "reset.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\tjfs0ijcco-w27tpakyh8.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001303780965"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\reset.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1652"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.html.gz",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\tjfs0ijcco-w27tpakyh8.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.w27tpakyh8.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\tjfs0ijcco-w27tpakyh8.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001303780965"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "w27tpakyh8"
+        },
+        {
+          "Name": "label",
+          "Value": "reset.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.w27tpakyh8.html",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\reset.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1652"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "w27tpakyh8"
+        },
+        {
+          "Name": "label",
+          "Value": "reset.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM="
+        }
+      ]
+    },
+    {
+      "Route": "reset.w27tpakyh8.html.gz",
+      "AssetFile": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\obj\\Debug\\net9.0\\compressed\\tjfs0ijcco-w27tpakyh8.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "766"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 16 May 2025 19:31:11 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "w27tpakyh8"
+        },
+        {
+          "Name": "label",
+          "Value": "reset.html.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-9CCQ1Isl+2n/sW+ai17hpoCsomvDVSpNQdMsvVPK0RM="
+        }
+      ]
+    }
+  ]
+}
