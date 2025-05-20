@@ -1,4 +1,5 @@
 using ControllerFirst.DTO.Requests;
+using ControllerFirst.DTO.Responses;
 
 namespace ControllerFirst.Services.Interfaces;
 
@@ -17,4 +18,6 @@ public interface IAccountService
     public Task DeleteAccountAsync(string id);
     
     public Task ChangePasswordAsync(string username, ChangePasswordRequest request);
+
+    public Task<UserInfoResponse> GetProfileAsync(string username);
 }

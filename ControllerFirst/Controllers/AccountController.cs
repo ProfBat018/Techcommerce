@@ -24,6 +24,15 @@ public class AccountController : ControllerBase
         _accountService = accountService;
     }
 
+    [HttpGet("Profile")]
+    public async Task<IActionResult> GetProfileAsync()
+    {
+        var username = User.Claims.First(c => c.Type == ClaimTypes.Name).Value;
+    
+        var result = await _accountService.GetProfileAsync(username); // ты реализуешь этот метод в сервисе
+
+        return Ok(Result<UserInfoResponse>.Success(result));
+    }
 
     [AllowAnonymous]
     [HttpPost("Register")]

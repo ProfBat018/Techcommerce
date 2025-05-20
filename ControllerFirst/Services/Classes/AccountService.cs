@@ -246,4 +246,25 @@ public class AccountService : IAccountService
 
         await _context.SaveChangesAsync();
     }
+
+    public async Task<UserInfoResponse> GetProfileAsync(string username)
+    {
+        var user = await _context.Users
+            .Include(u => u.UserRoles)
+            .FirstOrDefaultAsync(u => u.UserName == username);
+
+        if (user == null)
+        {
+            throw new Exception("User not found");
+        }
+
+        var roles = await _context.UserRoles
+            .Where(ur => ur.UserRef == user.Id)
+            .Select(ur => ur.RoleNameRef)
+            .ToListAsync();
+        
+        var response = new UserInfoResponse(user.UserName, user.Email, user.IsEmailConfirmed, roles);
+        
+        return response;
+    }
 }
