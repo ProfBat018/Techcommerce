@@ -1,0 +1,145 @@
+/* Общий контейнер */
+.horizontalContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 30px 0 50px 0;
+  position: relative;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* Линия прогресса */
+.horizontalContainer::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #ccc;
+  z-index: 0;
+}
+
+.progressLine {
+  position: absolute;
+  top: 21px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #ccc;
+  z-index: 0;
+  border-radius: 2px;
+}
+
+.progressFill {
+  position: absolute;
+  top: 21px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #00b894;
+  z-index: 1;
+  transition: width 0.4s ease-in-out;
+  border-radius: 2px;
+}
+
+/* Шаг */
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  padding: 0 4px;
+}
+
+.iconCircle {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  background-color: white;
+  text-align: center;
+  line-height: 36px;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.title {
+  font-size: 13px;
+  color: #555;
+  padding: 0 4px;
+  word-break: break-word;
+  max-width: 80px;
+}
+
+.completed .iconCircle {
+  background-color: #00b894;
+  border-color: #00b894;
+  color: white;
+  animation: bounceIn 0.3s ease;
+}
+
+.current .iconCircle {
+  border-color: #00b894;
+  animation: pulse 1.5s infinite;
+}
+
+.justCompleted {
+  animation: slideInStep 0.4s ease-in-out;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slideInStep {
+  0% { transform: translateY(-10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 184, 148, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0); }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .horizontalContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .horizontalContainer::before,
+  .progressLine,
+  .progressFill {
+    display: none;
+  }
+
+  .step {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+  }
+
+  .iconCircle {
+    margin-bottom: 0;
+    margin-right: 12px;
+  }
+
+  .title {
+    margin: 0;
+    text-align: left;
+  }
+}

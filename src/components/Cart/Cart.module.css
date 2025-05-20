@@ -1,0 +1,369 @@
+.cartContainer {
+  padding: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+  color: #333;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cartContainer h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #024455;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.08);
+  gap: 20px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.cartItem:hover {
+  transform: translateY(-5px);
+}
+
+.cartItemImage {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cartItemDetails {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.cartItemDetails h4 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #024455;
+  margin-bottom: 10px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  margin-top: 0;
+  letter-spacing: 0.5px;
+}
+
+.price,
+.subtotalPrice {
+  font-size: 1.1rem;
+  color: #555;
+  font-weight: 600;
+}
+
+.cartItem p {
+  font-size: 1rem;
+  color: #555;
+  margin-right: 20px;
+  flex-grow: 1;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantityControls button {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.quantityControls button:hover {
+  background-color: #e8f0f2;
+  color: #024455;
+  transform: scale(1.05);
+}
+
+.quantityControls span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.removeItemButton {
+  padding: 8px 16px;
+  font-size: 16px;
+  background-color: rgb(196, 6, 6);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.removeItemButton:hover {
+  background-color: rgb(217, 10, 10);
+  transform: scale(1.05);
+}
+
+.removeItemButton .fa-trash {
+  margin-right: 8px;
+}
+
+.emptyCart {
+  font-size: 1.2rem;
+  color: #555;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.totalPriceContainer {
+  margin-top: 30px;
+  padding: 25px;
+  border-top: 2px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.totalPriceContainer h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #024455;
+}
+
+.totalPriceContainer h3 span {
+  color: #ff4d4f;
+}
+
+.checkoutButton {
+  background-color: #ff7f50;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.checkoutButton:hover {
+  background-color: #ff6347;
+  transform: scale(1.05);
+}
+
+.checkoutModal {
+  position: fixed;
+  inset: 0; /* shorthand for top, right, bottom, left: 0 */
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px); /* Adds a subtle blur effect for a modern feel */
+  z-index: 1000; /* Ensures it appears above other elements */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+/* When modal is active */
+.checkoutModal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal content */
+.checkoutModal .modalContent {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* When modal is active, slightly scale up for animation */
+.checkoutModal.active .modalContent {
+  transform: scale(1);
+}
+
+/* Close button */
+.checkoutModal .closeButton {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+.checkoutModal .closeButton:hover {
+  color: #ff4d4f;
+}
+
+.card.cart {
+  width: 80%;
+  background-color: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.steps .step {
+  margin-bottom: 25px;
+}
+
+.checkoutbtn {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.checkoutbtn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+/* From Uiverse.io by vinodjangid07 */ 
+.CartBtn {
+  width: 140px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  background-color: #024455;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition-duration: .5s;
+  overflow: hidden;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.103);
+  position: relative;
+}
+
+.IconContainer {
+  position: absolute;
+  left: -50px;
+  width: 30px;
+  height: 30px;
+  background-color: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+  transition-duration: .5s;
+}
+
+.icon {
+  border-radius: 1px;;
+}
+
+.text {
+  height: 100%;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 1;
+  transition-duration: .5s;
+  font-size: 1.04em;
+  font-weight: 600;
+}
+
+.CartBtn:hover .IconContainer {
+  transform: translateX(58px);
+  border-radius: 40px;
+  transition-duration: .5s;
+}
+
+.CartBtn:hover .text {
+  transform: translate(10px,0px);
+  transition-duration: .5s;
+}
+
+.CartBtn:active {
+  transform: scale(0.95);
+  transition-duration: .5s;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cartContainer {
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  .cartItem {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .cartItemImage {
+    width: 90px;
+    height: 90px;
+  }
+
+  .cartItem h4 {
+    font-size: 1.1rem;
+  }
+
+  .price,
+  .subtotalPrice {
+    font-size: 1rem;
+  }
+
+  .quantityControls button {
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+
+  .quantityControls span {
+    font-size: 16px;
+  }
+
+  .removeItemButton {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .totalPriceContainer h3 {
+    font-size: 1.1rem;
+  }
+
+  .checkoutButton {
+    width: 100%;
+    padding: 14px;
+  }
+}

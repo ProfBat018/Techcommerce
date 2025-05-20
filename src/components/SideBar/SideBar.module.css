@@ -1,0 +1,179 @@
+.sidebar {
+  max-width: 250px;
+  background-color: #ffffff;
+  padding: 20px;
+  margin: 0; /* убрано auto, чтобы избежать сдвигов */
+  border-right: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+
+
+.sidebar.closed {
+  transform: translateX(-100%);
+  box-shadow: none;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.toggleButton {
+  background: none;
+  border: none;
+  color: #024455;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.toggleIcon {
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+}
+
+.toggleButton:hover .toggleIcon {
+  transform: rotate(180deg);
+}
+
+.sidebarTitle {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #024455;
+  margin-bottom: 20px;
+  transition: color 0.3s ease;
+}
+
+
+
+.categoryButton {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #024455;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease, padding-left 0.3s ease;
+  border-radius: 5px;
+}
+
+.categoryButton:hover,
+.categoryButton:focus {
+  background-color: #f0f4f8;
+  color: #013944;
+  padding-left: 15px;
+}
+
+.categoryButton:focus {
+  outline: 2px solid #024455;
+}
+
+.icon {
+  font-size: 0.9rem;
+  color: #666666;
+  transition: transform 0.3s ease;
+}
+
+.categoryButton[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.categoryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.categoryItem {
+  margin-bottom: 10px;
+}
+
+.subcategoryList {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.categoryItem.active .subcategoryList {
+  max-height: 500px;
+  opacity: 1;
+}
+
+
+.subcategoryItem {
+  font-size: 1rem;
+  color: #666666;
+  margin: 5px 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.subcategoryItem:hover {
+  color: #024455;
+}
+
+.empty {
+  font-size: 1rem;
+  color: #888;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .sidebarTitle {
+    font-size: 1.4rem;
+  }
+
+  .categoryButton {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .categoryButton {
+    font-size: 0.95rem;
+  }
+
+  .sidebarTitle {
+    font-size: 1.3rem;
+  }
+}

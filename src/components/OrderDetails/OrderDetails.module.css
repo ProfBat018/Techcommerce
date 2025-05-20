@@ -1,0 +1,248 @@
+.container {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    background-color: #f9f9f9;
+    font-family: 'Lato', sans-serif;
+  }
+  
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    max-width: 1000px;
+    width: 100%;
+    padding: 30px;
+  }
+  
+  .cardheader {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  
+  .sectionTitle {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #024455;
+  }
+  
+  .orderinfo,
+  .deliveryinfo,
+  .ordersummary {
+    margin-bottom: 25px;
+  }
+  
+  .orderhistoryContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .orderitem {
+    display: flex;
+    align-items: center;
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+  }
+  
+  .orderitem:hover {
+    transform: scale(1.01);
+  }
+  
+  .productImage {
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  
+  .orderitemdetails {
+    flex: 1;
+    margin-left: 20px;
+  }
+  
+  .productName {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  
+  .productDesc {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  
+  .productQty {
+    font-size: 13px;
+    color: #888;
+  }
+  
+  .orderitemprice {
+    font-size: 16px;
+    font-weight: bold;
+    color: #024455;
+    margin-left: 20px;
+  }
+  
+  .progresscontainer {
+    flex: 1;
+    margin-left: 20px;
+  }
+  
+  .trackLabel {
+    font-size: 13px;
+    color: #777;
+  }
+  
+  .progressbar {
+    height: 6px;
+    background: #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 5px 0;
+  }
+  
+  .progressbarfill {
+    height: 100%;
+    background: #00b894;
+    transition: width 0.3s ease;
+  }
+  
+  .progressLabels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #aaa;
+  }
+  
+  .total {
+    font-size: 18px;
+    color: #000;
+    margin-top: 10px;
+  }
+  .downloadBtn {
+    background-color: #00b894;
+    color: white;
+    padding: 10px 18px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .downloadBtn:hover {
+    background-color: #009e7f;
+  }
+
+
+@media (max-width: 1024px) {
+  .card {
+    padding: 20px;
+  }
+
+  .orderitem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .orderitemdetails,
+  .orderitemprice,
+  .progresscontainer {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .progressLabels {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .cardheader h5 {
+    font-size: 18px;
+  }
+
+  .sectionTitle {
+    font-size: 16px;
+  }
+
+  .productName {
+    font-size: 16px;
+  }
+
+  .productDesc,
+  .productQty {
+    font-size: 13px;
+  }
+
+  .orderitem {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .orderitemprice {
+    font-size: 15px;
+  }
+
+  .total {
+    font-size: 16px;
+  }
+
+  .downloadBtn {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .orderitem {
+    padding: 10px;
+  }
+
+  .productImage {
+    width: 100%;
+    height: auto;
+  }
+
+  .productName {
+    font-size: 15px;
+  }
+
+  .productDesc,
+  .productQty {
+    font-size: 12px;
+  }
+
+  .orderitemprice {
+    font-size: 14px;
+    margin-left: 0;
+  }
+
+  .trackLabel {
+    font-size: 12px;
+  }
+
+  .progressLabels {
+    font-size: 10px;
+  }
+
+  .downloadBtn {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,230 @@
+/* ------------------ Основное ------------------ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #024455;
+  color: #ffffff;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1300;
+}
+
+.logoLink {
+  text-decoration: none;
+}
+
+.logoImg {
+  object-fit: contain;
+}
+
+/* ------------------ Меню ------------------ */
+.navLinks {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  transition: none;
+}
+
+.navLink {
+  all: unset;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navLink:hover {
+  color: #a3f7ff;
+  transform: scale(1.05);
+}
+
+/* ------------------ Корзина и иконки ------------------ */
+.cart {
+  margin-left: 7px;
+}
+
+.cartItemCount {
+  background-color: #ffffff;
+  color: #024455;
+  border-radius: 50%;
+  padding: 3px 6px;
+  font-size: 12px;
+  margin-left: 7px;
+  opacity: 0;
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ------------------ Favorites ------------------ */
+.favoritesIcon {
+  color: white;
+}
+
+.navLink:active .favoritesIcon,
+.navLink:focus .favoritesIcon {
+  color: #b01402;
+}
+
+.navLink:visited .favoritesIcon {
+  color: #e74c3c;
+}
+
+/* ------------------ Меню-кнопка ------------------ */
+.menuToggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+  z-index: 11;
+}
+
+/* ------------------ Мобильное меню ------------------ */
+.menuOverlay {
+  display: none;
+}
+
+.showOverlay {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 9;
+}
+
+
+/* ------------------ Поиск ------------------ */
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  height: 38px;
+  font-size: 0.95rem;
+  width: 50px;
+  transition: width 0.3s ease;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  outline: none;
+  color: #333;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.searchInput:focus,
+.searchInput:not(:placeholder-shown) {
+  width: 220px;
+  background-color: #fff;
+}
+
+.searchIconInside {
+  position: absolute;
+  left: 22px;
+  font-size: 16px;
+  color: #888;
+  pointer-events: none;
+}
+
+/* ------------------ Результаты поиска ------------------ */
+.searchResults {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 250px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.searchResultItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.searchResultItem:hover {
+  background-color: #f4f4f4;
+}
+
+.noResults {
+  padding: 12px;
+  font-size: 14px;
+  color: #999;
+  text-align: center;
+}
+
+/* ------------------ Анимация ------------------ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .navLinks {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 70%;
+    background-color: #024455;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 10;
+    padding-top: 80px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .showMenu {
+    transform: translateX(0);
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .menuToggle {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+}

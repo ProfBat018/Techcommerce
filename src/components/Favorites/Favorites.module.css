@@ -1,0 +1,148 @@
+.favoritesContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+  }
+  
+  .favoriteList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  
+  .h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #024455;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+  }
+  
+  .favoriteItem {
+    background-color: #f4f4f4;
+    padding: 15px;
+    border-radius: 8px;
+    width: calc(33.33% - 20px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .favoriteItem:hover {
+    transform: translateY(-5px);
+  }
+  
+  .favoriteItem h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+  }
+  
+  .favoriteItem p {
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 15px;
+  }
+  
+  /* КОНТЕЙНЕР КНОПОК */
+  .buttonGroup {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .addToCartBtn {
+    padding: 10px 20px;
+    background-color: #024455;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .addToCartBtn:hover {
+    background-color: #026666;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .removeButton {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .removeButton:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+  }
+  
+  /* АНИМАЦИЯ */
+  .fadeOut {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  
+  /* АДАПТИВ */
+  @media (max-width: 1024px) {
+    .favoriteItem {
+      width: calc(50% - 20px);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .favoriteItem {
+      width: 100%;
+    }
+  
+    .buttonGroup {
+      flex-direction: column;
+      gap: 10px;
+    }
+  
+    .addToCartBtn,
+    .removeButton {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .favoritesContainer {
+      padding: 15px;
+    }
+  
+    .favoriteItem {
+      padding: 10px;
+    }
+  
+    .favoriteItem h3 {
+      font-size: 16px;
+    }
+  
+    .favoriteItem p {
+      font-size: 14px;
+    }
+  
+    .addToCartBtn,
+    .removeButton {
+      font-size: 14px;
+      padding: 8px 12px;
+    }
+  }
+  

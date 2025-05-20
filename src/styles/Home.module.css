@@ -1,0 +1,163 @@
+ .header {
+    text-align: center;
+    padding: 10px 10px;
+    background-color: #024455;
+    color: white;
+  }
+  
+  .header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  .header p {
+    font-size: 1.2rem;
+  }
+  
+  
+  .productList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 0 20px 40px;
+  }
+  
+  .footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #024455;
+    color: white;
+    margin-top: auto;
+  }
+
+  .mainLayout {
+    display: grid;
+    grid-template-columns: 250px 1fr 280px;
+    gap: 10px;
+    padding: 10px;
+    align-items: flex-start;
+  }
+  
+  /* Sidebar */
+  .sidebar {
+   
+    border-radius: 15px;
+  }
+  
+  /* Carousel */
+  .carouselWrapper {
+    width: 100%;
+  }
+  
+  /* Right Sidebar */
+  .rightSideBar {
+  
+    border-radius: 15px;
+  }
+  
+ 
+
+/* Product Card */
+.productCard {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+    width: 100%;
+    max-width: 250px;
+}
+
+.productCard:hover {
+    transform: translateY(-5px);
+}
+
+.productCard h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.productCard p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #024455;
+    color: #ffffff;
+}
+
+  
+@media (max-width: 1024px) {
+  .mainLayout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .sidebar,
+  .rightSideBar,
+  .carouselWrapper {
+    width: 100%;
+  }
+
+  .rightSideBar {
+    order: 3;
+  }
+
+  .sidebar {
+    order: 1;
+  }
+
+  .carouselWrapper {
+    order: 2;
+  }
+}
+
+/* ✅ Mobile view */
+@media (max-width: 600px) {
+  .mainLayout {
+    padding: 10px;
+  }
+
+  .sidebar,
+  .carouselWrapper,
+  .rightSideBar {
+    padding: 10px;
+    border-radius: 10px;
+  }
+}
+  
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .header p {
+        font-size: 0.9rem;
+    }
+
+    .productCard {
+        width: 95%;
+        max-width: 280px;
+    }
+
+    .footer {
+        padding: 10px;
+    }
+
+    .mainLayout {
+        flex-direction: column;
+        padding: 10px;
+    }
+}
+

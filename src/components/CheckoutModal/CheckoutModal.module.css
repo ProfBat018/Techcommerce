@@ -1,0 +1,348 @@
+/* Modal Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1300;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Modal Container */
+.checkoutModal {
+  background: white;
+  width: 100%;
+  max-width: 700px;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.4s ease;
+  position: relative;
+  box-sizing: border-box;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+/* Close Button */
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #555;
+  transition: color 0.3s;
+}
+
+.closeButton:hover {
+  color: red;
+}
+
+/* Modal Title */
+.checkoutTitle {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #024455;
+}
+
+/* Layout: Left & Right Column */
+.checkoutContent {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.checkoutLeft,
+.checkoutRight {
+  flex: 1 1 300px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.checkoutRight {
+  background: #f5f7f9;
+  border-radius: 8px;
+}
+
+/* Section Titles */
+.checkoutSection {
+  margin-bottom: 20px;
+}
+
+.checkoutSection h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #024455;
+}
+
+/* Promo Code */
+.promoForm {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inputField {
+  flex: 1 1 180px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+}
+
+.applyButton {
+  background-color: #024455;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.applyButton:hover {
+  background-color: #01303b;
+}
+
+/* Order Summary */
+.orderDetails p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  margin: 6px 0;
+  color: #333;
+}
+
+.totalPrice {
+  font-weight: bold;
+  font-size: 18px;
+  color: #024455;
+  margin-top: 12px;
+}
+
+/* Checkout Button */
+.checkoutButtonFinal {
+  background-color: #ffffff;
+  display: flex;
+  width: 100%;
+  max-width: 470px;
+  height: 120px;
+  position: relative;
+  border-radius: 10px;
+  transition: transform 0.3s ease-in-out;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  margin: 24px auto 0;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.checkoutButtonFinal:hover {
+  transform: scale(1.03);
+}
+
+.checkoutButtonFinal:hover .leftside {
+  width: 100%;
+}
+
+.leftside {
+  background-color: #024455;
+  width: 130px;
+  height: 120px;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.rightside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+}
+
+.new {
+  font-size: 22px;
+  font-family: "Lexend Deca", sans-serif;
+  font-weight: 600;
+  color: #024455;
+  text-align: center;
+}
+
+/* Animation Effects */
+.card, .post {
+  position: absolute;
+  z-index: 10;
+}
+
+.card {
+  width: 70px;
+  height: 46px;
+  background-color: #024d60;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 9px 9px 9px -2px rgba(1, 90, 95, 0.72);
+}
+
+.cardline {
+  width: 65px;
+  height: 13px;
+  background-color: #024455;
+  border-radius: 2px;
+  margin-top: 7px;
+}
+
+.buttons {
+  width: 8px;
+  height: 8px;
+  background-color: #024455;
+  box-shadow: 0 -10px 0 0 #012e3a, 0 10px 0 0 #024455;
+  border-radius: 50%;
+  margin: 10px 0 0 -30px;
+  transform: rotate(90deg);
+}
+
+.post {
+  width: 63px;
+  height: 75px;
+  background-color: #dddde0;
+  bottom: 10px;
+  top: 120px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.postline {
+  width: 47px;
+  height: 9px;
+  background-color: #545354;
+  position: absolute;
+  border-radius: 0 0 3px 3px;
+  right: 8px;
+  top: 8px;
+}
+
+.screen {
+  width: 47px;
+  height: 23px;
+  background-color: #ffffff;
+  position: absolute;
+  top: 22px;
+  right: 8px;
+  border-radius: 3px;
+}
+
+.dollar {
+  position: absolute;
+  font-size: 16px;
+  font-family: "Lexend Deca", sans-serif;
+  width: 100%;
+  left: 0;
+  top: 0;
+  color: #4b953b;
+  text-align: center;
+}
+
+.numbers, .numbersline2 {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  position: absolute;
+  transform: rotate(90deg);
+}
+
+.numbers {
+  background-color: #838183;
+  box-shadow: 0 -18px 0 0 #838183, 0 18px 0 0 #838183;
+  left: 25px;
+  top: 52px;
+}
+
+.numbersline2 {
+  background-color: #aaa9ab;
+  box-shadow: 0 -18px 0 0 #aaa9ab, 0 18px 0 0 #aaa9ab;
+  left: 25px;
+  top: 68px;
+}
+
+/* Animations */
+.checkoutButtonFinal:hover .card {
+  animation: slide-top 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+.checkoutButtonFinal:hover .post {
+  animation: slide-post 1s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+}
+
+.checkoutButtonFinal:hover .dollar {
+  animation: fade-in-fwd 0.3s 1s backwards;
+}
+
+@keyframes slide-top {
+  0% { transform: translateY(0); }
+  50%, 60% { transform: translateY(-70px) rotate(90deg); }
+  100% { transform: translateY(-8px) rotate(90deg); }
+}
+
+@keyframes slide-post {
+  50% { transform: translateY(0); }
+  100% { transform: translateY(-70px); }
+}
+
+@keyframes fade-in-fwd {
+  0% { opacity: 0; transform: translateY(-5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .checkoutContent {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .checkoutModal {
+    padding: 16px;
+  }
+
+  .checkoutButtonFinal {
+    height: 120px;
+  }
+
+  .new {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkoutButtonFinal {
+    transform: scale(0.95);
+  }
+}

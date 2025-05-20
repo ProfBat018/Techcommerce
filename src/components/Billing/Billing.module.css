@@ -1,0 +1,470 @@
+/* Modern & Responsive Billing Styles with Card UI */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f5f7fa, #ffffff);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+.h1 {
+  font-size: 32px;
+  color: #024455;
+  margin-bottom: 8px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.p {
+  font-size: 17px;
+  color: #555;
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 600px;
+}
+
+.visualCard {
+  width: 100%;
+  max-width: 400px;
+  height: 220px;
+  background: linear-gradient(135deg, #2d2d2d, #1e1e1e);
+  border-radius: 16px;
+  color: white;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: 'Courier New', Courier, monospace;
+  animation: cardPop 0.7s ease-in-out;
+  text-align: center;
+  gap: 10px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.visualCard .cardNumber {
+  font-size: 20px;
+  letter-spacing: 2px;
+  word-spacing: 12px;
+  text-align: center;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  
+}
+
+.visualCard .cardHolder,
+.visualCard .expiryDate {
+  font-size: 14px;
+  color: #ddd;
+  text-align: center;
+}
+
+.visualCardForm {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(135deg, #2d2d2d, #1e1e1e);
+  border-radius: 16px;
+  color: white;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: 'Courier New', Courier, monospace;
+  animation: cardPop 0.7s ease-in-out;
+  text-align: center;
+  gap: 14px;
+   box-sizing: border-box;
+}
+
+.visualCardForm input {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 15px;
+  padding: 10px 0;
+  outline: none;
+  width: 100%;
+  text-align: center;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.visualCardForm input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.visualCardForm input:focus {
+  border-bottom: 1px solid #00c0a0;
+}
+
+.visualCardForm .cardInputRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.visualCardForm .actions {
+  margin-top: 14px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.visualCardForm .saveButton {
+  padding: 12px;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #024455;
+  color: white;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+}
+
+.visualCardForm .saveButton:hover {
+  background-color: #036273;
+}
+
+
+/* .cardForm {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  background: linear-gradient(135deg, #2d2d2d, #1e1e1e);
+  border-radius: 16px;
+  color: white;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: 'Courier New', Courier, monospace;
+  animation: cardPop 0.7s ease-in-out;
+  text-align: center;
+  gap: 14px;
+}
+
+.CardForm input {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 15px;
+  padding: 10px 0;
+  outline: none;
+  width: 100%;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+.CardForm input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.CardForm input:focus {
+  border-bottom: 1px solid #00c0a0;
+}
+ */
+
+
+.input {
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: #f9f9f9;
+  color: #333;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #024455;
+  box-shadow: 0 0 6px rgba(2, 68, 85, 0.3);
+  outline: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.row input {
+  width: 60px;
+  text-align: center;
+}
+
+.slash {
+  font-size: 18px;
+  color: #333;
+  font-weight: bold;
+  line-height: 1;
+  user-select: none;
+}
+
+.error {
+  font-size: 12px;
+  color: #e74c3c;
+  margin-top: -10px;
+  margin-bottom: 5px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.saveButton,
+.deleteButton {
+  flex: 1;
+  padding: 12px;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.saveButton {
+  background-color: #024455;
+  color: white;
+}
+
+.saveButton:hover {
+  background-color: #036273;
+}
+
+.deleteButton {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.deleteButton:hover {
+  background-color: #c0392b;
+}
+
+.savedCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+  animation: fadeIn 0.5s ease-in-out;
+  margin-bottom: 20px;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.savedCards .visualCard {
+  position: relative;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+}
+
+.savedCards .visualCard:hover {
+  transform: translateY(-5px);
+}
+
+.savedCards .cardHolder,
+.savedCards .expiryDate {
+  word-break: break-word;
+  text-align: center;
+}
+
+.savedCards .deleteButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(231, 76, 60, 0.8);
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  z-index: 2;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.savedCards .deleteButton:hover {
+  background-color: rgba(192, 57, 43, 0.9);
+}
+
+.primaryButton {
+  background-color: transparent;
+  color: #00c0a0;
+  border: 1px solid #01a085;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 8px;
+  margin-top: auto;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  width: calc(100% - 20px);
+}
+
+.primaryButton:hover {
+  background-color: #017965;
+  color: white;
+}
+
+
+.visualCard {
+  background: radial-gradient(circle at top left, #333, #111);
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.visualCard:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  transform: translateY(-6px);
+}
+
+.visualCard[data-primary="true"] {
+  border: 2px solid #00c0a0;
+  background: linear-gradient(135deg, #01363e, #001b1f);
+}
+
+
+
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .visualCardForm {
+    padding: 20px;
+    max-width: 360px;
+  }
+
+  .visualCardForm input {
+    font-size: 15px;
+  }
+
+  .visualCardForm .saveButton {
+    font-size: 15px;
+    padding: 11px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .h1 {
+    font-size: 28px;
+  }
+
+  .p {
+    font-size: 15px;
+  }
+
+  .visualCard,
+  .visualCardForm {
+    padding: 20px;
+  }
+
+  .visualCard .cardNumber {
+    font-size: 18px;
+  }
+
+  .savedCards {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  .deleteButton,
+  .primaryButton {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .h1 {
+    font-size: 24px;
+  }
+
+  .p {
+    font-size: 14px;
+  }
+
+  .visualCard,
+  .visualCardForm {
+    padding: 16px;
+  }
+
+  .visualCard .cardNumber {
+    font-size: 16px;
+  }
+
+  .deleteButton,
+  .primaryButton {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+
+  .visualCardForm input {
+    font-size: 14px;
+  }
+
+  .visualCardForm .saveButton {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
