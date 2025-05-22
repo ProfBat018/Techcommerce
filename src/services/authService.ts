@@ -8,11 +8,13 @@ import {
   ResetPasswordRequest,
 } from "../types/authDTOs";
 import {
+  AddressResponse,
   LoginResponse,
   LogOutResponse,
   RefreshTokenResponse,
   Result,
 } from "../types/responseDTOs";
+import { CreateAddressRequest, DeleteAddressRequest, UpdateAddressRequest } from "@/types/adressDTOs";
 
 const API_URL = process.env.NEXT_PUBLIC_AUTH_API_URL || "http://localhost:5001";
 
@@ -80,4 +82,37 @@ export const getProfile = async (): Promise<any> => {
   const response = await api.get("/api/v1/Account/Profile");
   return response.data;
 };
+
+export const getAddresses = async (): Promise<Result<AddressResponse[]>> => {
+  const response = await api.get("/api/v1/Address/All");
+  return response.data;
+};
+
+export const addAddress = async (data: CreateAddressRequest): Promise<Result<AddressResponse>> => {
+  const response = await api.post("/api/v1/Address/Add", data);
+  return response.data;
+};
+
+export const updateAddress = async (data: UpdateAddressRequest): Promise<Result<AddressResponse>> => {
+  const response = await api.post("/api/v1/Address/Update", data);
+  return response.data;
+};
+
+export const removeAddress = async (data: DeleteAddressRequest): Promise<Result<AddressResponse>> => {
+  const response = await api.post("/api/v1/Address/Remove", { data });
+  return response.data;
+};
+
+export const uploadAvatar = async (file: File): Promise<Result<string>> => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await api.post("/api/v1/Account/Avatar/Upload", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+
+  return response.data;
+}
 

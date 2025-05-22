@@ -1,239 +1,113 @@
-import React, { useEffect } from "react";
-import styles from "./AccountSettings.module.css";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { useAccountSettings } from "@/hooks/useAccountSettings";
+// AccountSettings.tsx
+import React, { useEffect, useState } from "react";
+import { FaEdit } from "react-icons/fa";
+import { getAddresses, getProfile } from "@/services/authService";
 import Image from "next/image";
-import { getProfile } from "@/services/authService";
-import { setUserDetails } from "@/store/accountSettingsSlice";
+import { UserInfoResponse, AddressResponse } from "@/types/responseDTOs";
+import ChangeAvatarModal from "../modals/ChangeAvatarModal";
+import ChangeEmailModal from "../modals/ChangeEmailModal";
+import ChangePasswordModal from "../modals/ChangePasswordModal";
+import ChangeUsernameModal from "../modals/ChangeUsernameModal";
+import AddAddressModal from "../modals/AddAddressModal";
+import styles from "./AccountSettings.module.css";
 
 const AccountSettings = () => {
-  const {
-    userDetails,
-    tempUserDetails,
-    profileImage,
-    isEditing,
-    isPasswordVisible,
-    isMenuOpen,
-    isModalOpen,
-    errors,
-    isLoaded,
-    handleChange,
-    saveChanges,
-    resetToDefault,
-    handleImageChange,
-    toggleModal,
-    toggleMenu,
-    toggleEdit,
-    togglePassword,
-    setTempUserDetails,
-    addAddress,
-    removeAddress,
-    updateAddress,
-    setLoaded,
-    setPrimaryAddress,
-    menuRef,
-  } = useAccountSettings();
-
-  const fields: (keyof typeof userDetails)[] = ["name", "email", "password"];
+  const [profile, setProfile] = useState<UserInfoResponse | null>(null);
+  const [addresses, setAddresses] = useState<AddressResponse[]>([]);
+  const [avatarModal, setAvatarModal] = useState(false);
+  const [emailModal, setEmailModal] = useState(false);
+  const [passwordModal, setPasswordModal] = useState(false);
+  const [usernameModal, setUsernameModal] = useState(false);
+  const [addressModal, setAddressModal] = useState(false);
 
   useEffect(() => {
     const loadProfile = async () => {
-      try {
-        const result = await getProfile();
-        setUserDetails(result.data);
-    setLoaded(true); 
-
-      } catch {
-       setLoaded(true); 
-
-      }
+      const res = await getProfile();
+      const addresses = await getAddresses();
+      setProfile(res.data);
+      console.log(addresses);
+      setAddresses(res.data.addresses || []);
     };
-
     loadProfile();
   }, []);
 
-  if (!isLoaded) {
-    return <div className={styles.loading}>Loading profile...</div>;
-  }
+  if (!profile) return <div className={styles.loading}>Загрузка профиля...</div>;
 
   return (
     <div className={styles.container}>
       <div className={styles.main}>
+        <h2 className="text-2xl font-semibold mb-4">Профиль</h2>
         <div className={styles.profileHeader}>
           <div className={styles.profilePictureOuter}>
-            <div className={styles.profilePictureContainer} onClick={toggleMenu}>
+            <div className={styles.profilePictureContainer}>
               <Image
-                src={profileImage || "/EF ecommerce-2.png"}
-                alt="Profile"
-                className={styles.profilePicture}
+                src="/EF ecommerce-2.png"
+                alt="Avatar"
                 fill
-                sizes="130px"
+                sizes="128px"
+                className={styles.profilePicture}
                 priority
               />
               <div className={styles.avatarOverlay}>
-                <button className={styles.overlayButton} onClick={() => toggleModal(true)}>
-                  👁 View
+                <button className={styles.overlayButton} onClick={() => setAvatarModal(true)}>
+                  👁 Изменить
                 </button>
-                <label className={styles.overlayButton}>
-                  🖼 Change
-                  <input
-                    type="file"
-                    accept="image/png"
-                    onChange={(e) =>
-                      e.target.files && handleImageChange(e.target.files[0])
-                    }
-                    className={styles.fileInput}
-                  />
-                </label>
               </div>
             </div>
           </div>
 
+
           <div className={styles.profileDetails}>
-            {fields.map((field) => (
-              <p key={field}>
-                {isEditing ? (
-                  <>
-                    {field === "password" ? (
-                      <div className={styles.passwordContainer}>
-                        <input
-                          type={isPasswordVisible ? "text" : "password"}
-                          name={field}
-                          value={tempUserDetails[field]}
-                          onChange={(e) => handleChange(field, e.target.value)}
-                          className={styles.inputField}
-                        />
-                        {isPasswordVisible ? (
-                          <FaEye onClick={togglePassword} className={styles.eyeIcon} />
-                        ) : (
-                          <FaEyeSlash onClick={togglePassword} className={styles.eyeIcon} />
-                        )}
-                      </div>
-                    ) : (
-                      <input
-                        type={field === "email" ? "email" : "text"}
-                        name={field}
-                        value={tempUserDetails[field]}
-                        onChange={(e) => handleChange(field, e.target.value)}
-                        className={styles.inputField}
-                      />
-                    )}
-                    {errors[field] && <span className={styles.error}>{errors[field]}</span>}
-                  </>
-                ) : (
-                  field === "password" ? "********" : userDetails[field]
-                )}
-              </p>
-            ))}
-
-            <div className={styles.addressSection}>
-              <label className={styles.label}>Addresses:</label>
-              {isEditing ? (
-                <>
-                  {tempUserDetails.address.map((addr, idx) => (
-                    <div key={idx} className={styles.addressRow}>
-                      <div className={styles.inputWrapper}>
-                        <input
-                          type="text"
-                          value={addr}
-                          onChange={(e) =>
-                            handleChange("address", { index: idx, value: e.target.value })
-                          }
-                          className={styles.inputField}
-                        />
-                        {errors[`address-${idx}`] && (
-                          <span className={styles.error}>{errors[`address-${idx}`]}</span>
-                        )}
-                        <button
-                          onClick={() => removeAddress(idx)}
-                          className={styles.addressButtons}
-                        >
-                          ✖
-                        </button>
-                        <button
-                          onClick={() => setPrimaryAddress(idx)}
-                          className={styles.primaryButton}
-                          disabled={tempUserDetails.primaryAddressIndex === idx}
-                        >
-                          {tempUserDetails.primaryAddressIndex === idx
-                            ? "Primary"
-                            : "Set as Primary"}
-                        </button>
-                      </div>
-
-                    </div>
-                  ))}
-
-                  <button onClick={() => addAddress("")} className={styles.addButton}>+ Add Address</button>
-                </>
-              ) : (
-                <ul className={styles.addressList}>
-                  {Array.isArray(userDetails.address) &&
-                    userDetails.address.map((addr, idx) => (
-                      <li key={idx}>
-                        {addr}
-                        {idx === userDetails.primaryAddressIndex && (
-                          <span className={styles.primaryBadge}> (Primary)</span>
-                        )}
-                      </li>
-                    ))}
-                </ul>
-              )}
+            <div className="flex items-center space-x-2">
+              <span className="text-lg font-medium">{profile.username}</span>
+              <FaEdit
+                className="cursor-pointer text-gray-500"
+                onClick={() => setUsernameModal(true)}
+              />
             </div>
-
-            <div className={styles.buttonContainer}>
-              {!isEditing ? (
-                <button onClick={() => toggleEdit(true)} className={styles.buttonPrimary}>
-                  Edit Profile
-                </button>
-              ) : (
-                <>
-                  <button
-                    onClick={() => {
-                      toggleEdit(false);
-                      setTempUserDetails(userDetails);
-                    }}
-                    className={styles.buttonCancel}
-                  >
-                    Cancel
-                  </button>
-                  <button onClick={resetToDefault} className={styles.buttonCancel}>
-                    Reset to Default
-                  </button>
-                  <button onClick={saveChanges} className={styles.buttonPrimary}>
-                    Save Changes
-                  </button>
-                </>
-              )}
+            <div className="flex items-center space-x-2">
+              <span className="text-gray-600">{profile.email}</span>
+              <FaEdit
+                className="cursor-pointer text-gray-500"
+                onClick={() => setEmailModal(true)}
+              />
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-gray-600">********</span>
+              <FaEdit
+                className="cursor-pointer text-gray-500"
+                onClick={() => setPasswordModal(true)}
+              />
             </div>
           </div>
         </div>
 
-        {isModalOpen && (
-          <div className={styles.modal}>
-            <div className={styles.modalContent}>
-              <div className={styles.modalHeader}>
-                <button className={styles.closeModal} onClick={() => toggleModal(false)}>
-                  ✖
-                </button>
-              </div>
-              <Image
-                src={profileImage || "/EF ecommerce-2.png"}
-                alt="Modal View"
-                className={styles.modalImage}
-                fill
-                priority
-              />
-            </div>
-          </div>
-        )}
+        <div className={styles.addressSection}>
+          <label className={styles.label}>Адреса доставки</label>
+          <button
+            onClick={() => setAddressModal(true)}
+            className={styles.addButton}
+          >
+            + Добавить адрес
+          </button>
+          <ul className={styles.addressList}>
+            {addresses.map((addr, idx) => (
+              <li key={idx}>
+                <strong>{addr.country}</strong>, {addr.city}, {addr.street}, {addr.postalCode}
+                {addr.isDefault && <span className="ml-2 text-green-600">(Основной)</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {avatarModal && <ChangeAvatarModal onClose={() => setAvatarModal(false)} />}
+        {emailModal && <ChangeEmailModal onClose={() => setEmailModal(false)} />}
+        {passwordModal && <ChangePasswordModal onClose={() => setPasswordModal(false)} />}
+        {usernameModal && <ChangeUsernameModal onClose={() => setUsernameModal(false)} />}
+        {addressModal && <AddAddressModal onClose={() => setAddressModal(false)} />}
       </div>
     </div>
   );
 };
 
 export default AccountSettings;
-
-function dispatch(arg0: any) {
-  throw new Error("Function not implemented.");
-}

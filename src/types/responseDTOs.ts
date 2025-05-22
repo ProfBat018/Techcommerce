@@ -17,3 +17,20 @@ export interface RefreshTokenResponse {
 export interface LogOutResponse {
   username: string;
 }
+
+export interface AddressResponse {
+  id: string;
+  country: string;
+  city: string;
+  street: string;
+  postalCode: string;
+  isDefault: boolean;
+}
+
+export interface UserInfoResponse {
+  username: string;
+  email: string;
+  avatarUrl: string;
+  roles: string[];
+}
+
