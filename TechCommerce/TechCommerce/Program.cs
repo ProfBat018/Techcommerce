@@ -7,7 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.ConfigureKestrel(opts =>
 {
-    opts.ListenAnyIP(80);
+    if(builder.Environment.IsDevelopment())
+        opts.ListenAnyIP(5002);
+    else
+        opts.ListenAnyIP(80);
 });
 
 var startup = new Startup(builder.Configuration);
