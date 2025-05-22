@@ -23,7 +23,7 @@ public class AddressController : ControllerBase
     public async Task<IActionResult> AddAddressAsync(CreateAddressRequest request)
     {
         var userId = User.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value;
-
+        
         var res = await _addressService.AddAddressAsync(userId, request);
         
         return Ok(Result<AddressResponse>.Success(res, "Address added successfully"));

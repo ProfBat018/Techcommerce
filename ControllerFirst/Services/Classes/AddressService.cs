@@ -24,6 +24,13 @@ public class AddressService : IAddressService
     {
         var user = await _context.Users.FindAsync(Guid.Parse(userId));
 
+        var addressCount = _context.UserAddresses.Count(x => x.UserId == Guid.Parse(userId));
+        
+        if (addressCount >= 5)
+        {
+            throw new ArgumentException("User already has 5 addresses");
+        }
+        
         if (user == null)
         {
             throw new ArgumentException("User not found");
@@ -37,7 +44,7 @@ public class AddressService : IAddressService
 
         await _context.SaveChangesAsync();
 
-        return new AddressResponse(request.country, request.city, request.street, request.zipCode, request.isDefault);
+        return new AddressResponse(address.Id.ToString(), request.country, request.city, request.street, request.zipCode, request.isDefault);
     }
 
     public async Task<List<AddressResponse>> GetAddressesAsync(string userId)
@@ -45,8 +52,9 @@ public class AddressService : IAddressService
         var parsedId = Guid.Parse(userId);
 
         var userAddresses = await _context.UserAddresses.Where(x => x.UserId == parsedId)
-            .Select(x => new AddressResponse(x.Country, x.City, x.Street, x.PostalCode, x.IsPrimary)).ToListAsync();
+            .Select(x => new AddressResponse(x.Id.ToString(), x.Country, x.City, x.Street, x.PostalCode, x.IsPrimary)).ToListAsync();
 
+        
         if (userAddresses == null || userAddresses.Count == 0)
         {
             throw new ArgumentException("No addresses found for this user");
@@ -58,17 +66,17 @@ public class AddressService : IAddressService
     public async Task<AddressResponse> UpdateAddressAsync(string userId, string addressId, UpdateAddressRequest request)
     {
         var address = await _context.UserAddresses.FindAsync(addressId);
-
+        
         if (address == null)
         {
             throw new ArgumentException("Address not found");
         }
-
+        
         if (address.UserId != Guid.Parse(userId))
         {
             throw new ArgumentException("This address does not belong to this user");
         }
-
+        
 
         if (request.isDefault)
         {
@@ -85,7 +93,7 @@ public class AddressService : IAddressService
 
         await _context.SaveChangesAsync();
         
-        return new AddressResponse(request.country, request.city, request.street, request.zipCode, request.isDefault);
+        return new AddressResponse(request.addressId, request.country, request.city, request.street, request.zipCode, request.isDefault);
     }
 
     public async Task<AddressResponse> DeleteAddressAsync(string userId, string addressId)
@@ -112,6 +120,6 @@ public class AddressService : IAddressService
 
         await _context.SaveChangesAsync();
 
-        return new AddressResponse(address.Country, address.City, address.Street, address.PostalCode, address.IsPrimary);
+        return new AddressResponse(address.Id.ToString(), address.Country, address.City, address.Street, address.PostalCode, address.IsPrimary);
     }
 }

@@ -12,8 +12,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>xsj9o4w6ix</Fingerprint>
-      <Integrity>gfSV95qSW9RH1S+MTKftzLlRwtcIJhtMuIfsFaU8j20=</Integrity>
+      <Fingerprint>lop0d77si0</Fingerprint>
+      <Integrity>+2SdixSmoWGehU5cY19cClg9qe/Y5dGdg7no6viRV3M=</Integrity>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\email.html'))</OriginalItemSpec>
@@ -30,8 +30,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>w27tpakyh8</Fingerprint>
-      <Integrity>6FV9oC9VmGjLH7gY6JATQ9YTQNGwJgZWFZ8+jXIsxIM=</Integrity>
+      <Fingerprint>ugqy9c8rke</Fingerprint>
+      <Integrity>flMkbYKnxMpnmNkEiZp+nqdz8GU98myv7UJzF3oHPJ4=</Integrity>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\reset.html'))</OriginalItemSpec>

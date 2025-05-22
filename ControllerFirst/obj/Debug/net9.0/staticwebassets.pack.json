@@ -1,31 +1,31 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\email.html",
-      "PackagePath": "staticwebassets\\email.html"
+      "Id": "/Users/wayne/Desktop/Techcommerce/ControllerFirst/wwwroot/email.html",
+      "PackagePath": "staticwebassets/email.html"
     },
     {
-      "Id": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\ControllerFirst\\wwwroot\\reset.html",
-      "PackagePath": "staticwebassets\\reset.html"
+      "Id": "/Users/wayne/Desktop/Techcommerce/ControllerFirst/wwwroot/reset.html",
+      "PackagePath": "staticwebassets/reset.html"
     },
     {
-      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.ControllerFirst.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.ControllerFirst.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
       "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
     },
     {
-      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.ControllerFirst.Microsoft.AspNetCore.StaticWebAssets.props",
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.ControllerFirst.Microsoft.AspNetCore.StaticWebAssets.props",
       "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
     },
     {
-      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.build.ControllerFirst.props",
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.build.ControllerFirst.props",
       "PackagePath": "build\\ControllerFirst.props"
     },
     {
-      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildMultiTargeting.ControllerFirst.props",
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.buildMultiTargeting.ControllerFirst.props",
       "PackagePath": "buildMultiTargeting\\ControllerFirst.props"
     },
     {
-      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildTransitive.ControllerFirst.props",
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.buildTransitive.ControllerFirst.props",
       "PackagePath": "buildTransitive\\ControllerFirst.props"
     }
   ],

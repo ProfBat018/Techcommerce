@@ -1,32 +1,26 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\TechCommerce\\DataLayer\\DataLayer.csproj": {}
+    "/Users/wayne/Desktop/Techcommerce/TechCommerce/DataLayer/DataLayer.csproj": {}
   },
   "projects": {
-    "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\TechCommerce\\DataLayer\\DataLayer.csproj": {
+    "/Users/wayne/Desktop/Techcommerce/TechCommerce/DataLayer/DataLayer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\TechCommerce\\DataLayer\\DataLayer.csproj",
+        "projectUniqueName": "/Users/wayne/Desktop/Techcommerce/TechCommerce/DataLayer/DataLayer.csproj",
         "projectName": "DataLayer",
-        "projectPath": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\TechCommerce\\DataLayer\\DataLayer.csproj",
-        "packagesPath": "C:\\Users\\WAYNE\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\WAYNE\\Desktop\\Techcommerce\\TechCommerce\\DataLayer\\obj\\",
+        "projectPath": "/Users/wayne/Desktop/Techcommerce/TechCommerce/DataLayer/DataLayer.csproj",
+        "packagesPath": "/Users/wayne/.nuget/packages/",
+        "outputPath": "/Users/wayne/Desktop/Techcommerce/TechCommerce/DataLayer/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\WAYNE\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/wayne/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
+          "/opt/homebrew/Cellar/dotnet/9.0.4/libexec/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -45,7 +39,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net9.0": {
@@ -88,7 +82,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/opt/homebrew/Cellar/dotnet/9.0.4/libexec/sdk/9.0.105/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
