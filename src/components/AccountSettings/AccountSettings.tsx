@@ -19,19 +19,20 @@ const AccountSettings = () => {
   const [passwordModal, setPasswordModal] = useState(false);
   const [usernameModal, setUsernameModal] = useState(false);
   const [addressModal, setAddressModal] = useState(false);
+  const [addressToEdit, setAddressToEdit] = useState<any | null>(null);
 
   useEffect(() => {
     const loadProfile = async () => {
-      const res = await getProfile();
-      const addresses = await getAddresses();
-      setProfile(res.data);
-      console.log(addresses);
-      setAddresses(res.data.addresses || []);
+      const profileRes = await getProfile();
+      const addressRes = await getAddresses();
+      setProfile(profileRes.data);
+      setAddresses(addressRes.data);
     };
     loadProfile();
   }, []);
 
-  if (!profile) return <div className={styles.loading}>Загрузка профиля...</div>;
+  if (!profile)
+    return <div className={styles.loading}>Загрузка профиля...</div>;
 
   return (
     <div className={styles.container}>
@@ -49,13 +50,15 @@ const AccountSettings = () => {
                 priority
               />
               <div className={styles.avatarOverlay}>
-                <button className={styles.overlayButton} onClick={() => setAvatarModal(true)}>
+                <button
+                  className={styles.overlayButton}
+                  onClick={() => setAvatarModal(true)}
+                >
                   👁 Изменить
                 </button>
               </div>
             </div>
           </div>
-
 
           <div className={styles.profileDetails}>
             <div className="flex items-center space-x-2">
@@ -84,27 +87,75 @@ const AccountSettings = () => {
 
         <div className={styles.addressSection}>
           <label className={styles.label}>Адреса доставки</label>
-          <button
-            onClick={() => setAddressModal(true)}
-            className={styles.addButton}
-          >
-            + Добавить адрес
-          </button>
-          <ul className={styles.addressList}>
-            {addresses.map((addr, idx) => (
-              <li key={idx}>
-                <strong>{addr.country}</strong>, {addr.city}, {addr.street}, {addr.postalCode}
-                {addr.isDefault && <span className="ml-2 text-green-600">(Основной)</span>}
-              </li>
+          {addresses.length < 5 ? (
+            <button
+              onClick={() => {
+                setAddressToEdit(null);
+                setAddressModal(true);
+              }}
+              className={styles.addButton}
+            >
+              + Добавить адрес
+            </button>
+          ) : (
+            <p className="text-center text-sm text-red-500 font-medium mb-4">
+              Максимум 5 адресов. Удалите один, чтобы добавить новый.
+            </p>
+          )}
+
+          <div className={styles.addressList}>
+            {addresses.map((addr: any, idx) => (
+              <div key={idx} className={styles.addressCard}>
+                <p className={styles.addressText}>
+                  <strong>{addr.country}</strong>, {addr.city}, {addr.street},{" "}
+                  {addr.zipCode}
+                  {addr.isDefault && (
+                    <span className="ml-2 text-green-600">(Основной)</span>
+                  )}
+                </p>
+                <div className={styles.addressActions}>
+                  <button
+                    className={styles.editButton}
+                    onClick={() => {
+                      setAddressToEdit({ ...addr, addressId: addr.addressId });
+                      setAddressModal(true);
+                    }}
+                  >
+                    Редактировать
+                  </button>
+                  <button
+                    className={styles.deleteButton}
+                    disabled={addr.isDefault}
+                  >
+                    Удалить
+                  </button>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
 
-        {avatarModal && <ChangeAvatarModal onClose={() => setAvatarModal(false)} />}
-        {emailModal && <ChangeEmailModal onClose={() => setEmailModal(false)} />}
-        {passwordModal && <ChangePasswordModal onClose={() => setPasswordModal(false)} />}
-        {usernameModal && <ChangeUsernameModal onClose={() => setUsernameModal(false)} />}
-        {addressModal && <AddAddressModal onClose={() => setAddressModal(false)} />}
+        {avatarModal && (
+          <ChangeAvatarModal onClose={() => setAvatarModal(false)} />
+        )}
+        {emailModal && (
+          <ChangeEmailModal onClose={() => setEmailModal(false)} />
+        )}
+        {passwordModal && (
+          <ChangePasswordModal onClose={() => setPasswordModal(false)} />
+        )}
+        {usernameModal && (
+          <ChangeUsernameModal onClose={() => setUsernameModal(false)} />
+        )}
+        {addressModal && (
+          <AddAddressModal
+            onClose={() => {
+              setAddressModal(false);
+              setAddressToEdit(null);
+            }}
+            addressToEdit={addressToEdit!}
+          />
+        )}
       </div>
     </div>
   );

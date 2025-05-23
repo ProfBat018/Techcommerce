@@ -2,19 +2,19 @@
 
 .container {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   padding: 40px;
   background-color: #ffffff;
   min-height: 100vh;
+  width: 100%;
 }
 
 .main {
   background: white;
-  padding: 30px;
+  padding: 30px 60px;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   width: 100%;
   animation: fadeIn 0.4s ease-in-out forwards;
 }
@@ -92,19 +92,21 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  width: 100%;
 }
 
 .addressSection {
-  margin-top: 30px;
-  text-align: center;
+  margin-top: 40px;
+  width: 100%;
 }
 
 .label {
   display: block;
   font-weight: 600;
   color: #024455;
-  margin-bottom: 8px;
-  font-size: 16px;
+  margin-bottom: 16px;
+  font-size: 18px;
+  text-align: center;
 }
 
 .addButton {
@@ -112,9 +114,10 @@
   color: white;
   border: none;
   border-radius: 6px;
-  padding: 6px 12px;
+  padding: 8px 16px;
   cursor: pointer;
-  margin-bottom: 16px;
+  margin: 0 auto 20px;
+  display: block;
   font-size: 14px;
 }
 
@@ -123,14 +126,61 @@
 }
 
 .addressList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  font-size: 15px;
-  color: #333;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 16px;
+  width: 100%;
+}
+
+.addressCard {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f9f9f9;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.addressText {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.addressActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.editButton,
+.deleteButton {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.editButton {
+  background-color: #eeeeee;
+  color: #024455;
+}
+
+.editButton:hover {
+  background-color: #ddd;
+}
+
+.deleteButton {
+  background-color: #ff4d4f;
+  color: white;
+}
+
+.deleteButton:disabled {
+  background-color: #999;
+  cursor: not-allowed;
 }
 
 @keyframes fadeIn {

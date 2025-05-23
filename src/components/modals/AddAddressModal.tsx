@@ -1,14 +1,22 @@
 // AddAddressModal.tsx
-import React, { useState } from "react";
-import { addAddress } from "@/services/authService";
+import React, { useEffect, useState } from "react";
+import { addAddress, updateAddress } from "@/services/authService";
 import { toast } from "react-toastify";
 import styles from "./Modals.module.css";
 
 interface Props {
   onClose: () => void;
+  addressToEdit?: {
+    addressId: string;
+    country: string;
+    city: string;
+    street: string;
+    zipCode: string;
+    isDefault: boolean;
+  };
 }
 
-const AddAddressModal: React.FC<Props> = ({ onClose }) => {
+const AddAddressModal: React.FC<Props> = ({ onClose, addressToEdit }) => {
   const [form, setForm] = useState({
     country: "",
     city: "",
@@ -17,6 +25,13 @@ const AddAddressModal: React.FC<Props> = ({ onClose }) => {
     isDefault: false,
   });
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (addressToEdit) {
+      const { country, city, street, zipCode, isDefault } = addressToEdit;
+      setForm({ country, city, street, zipCode, isDefault });
+    }
+  }, [addressToEdit]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -29,11 +44,16 @@ const AddAddressModal: React.FC<Props> = ({ onClose }) => {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      await addAddress(form);
-      toast.success("Адрес добавлен");
+      if (addressToEdit) {
+        await updateAddress({ addressId: addressToEdit.addressId, ...form });
+        toast.success("Адрес обновлён");
+      } else {
+        await addAddress(form);
+        toast.success("Адрес добавлен");
+      }
       onClose();
     } catch (e) {
-      toast.error("Не удалось добавить адрес");
+      toast.error("Не удалось сохранить адрес");
     } finally {
       setLoading(false);
     }
@@ -42,7 +62,9 @@ const AddAddressModal: React.FC<Props> = ({ onClose }) => {
   return (
     <div className={styles.modalOverlay}>
       <div className={styles.modalBox}>
-        <h2 className={styles.modalTitle}>Добавить адрес</h2>
+        <h2 className={styles.modalTitle}>
+          {addressToEdit ? "Редактировать адрес" : "Добавить адрес"}
+        </h2>
         <input
           type="text"
           name="country"
@@ -92,7 +114,13 @@ const AddAddressModal: React.FC<Props> = ({ onClose }) => {
           <button
             onClick={handleSubmit}
             className={styles.modalConfirm}
-            disabled={loading || !form.country || !form.city || !form.street || !form.zipCode}
+            disabled={
+              loading ||
+              !form.country ||
+              !form.city ||
+              !form.street ||
+              !form.zipCode
+            }
           >
             Сохранить
           </button>
