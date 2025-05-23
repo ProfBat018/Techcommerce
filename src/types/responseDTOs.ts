@@ -30,7 +30,7 @@ export interface AddressResponse {
 export interface UserInfoResponse {
   username: string;
   email: string;
-  avatarUrl: string;
+  avatarPath: string;
   roles: string[];
 }
 

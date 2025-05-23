@@ -1,8 +1,9 @@
 // ChangeUsernameModal.tsx
 import React, { useState } from "react";
-import { changeUsername } from "@/services/authService";
+import { changeUsername, logout, refreshToken } from "@/services/authService";
 import { toast } from "react-toastify";
 import styles from "./Modals.module.css";
+import router from "next/router";
 
 interface Props {
   onClose: () => void;
@@ -17,6 +18,8 @@ const ChangeUsernameModal: React.FC<Props> = ({ onClose }) => {
     try {
       await changeUsername({ newUsername });
       toast.success("Имя пользователя изменено");
+     await logout();
+      router.push("/signIn");
       onClose();
     } catch (e) {
       toast.error("Не удалось изменить имя пользователя");

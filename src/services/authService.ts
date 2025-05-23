@@ -42,6 +42,7 @@ export const logout = async (): Promise<Result<LogOutResponse>> => {
 
 export const refreshToken = async (): Promise<Result<RefreshTokenResponse>> => {
   const response = await api.post("/api/v1/Auth/Refresh");
+  console.log(response);
   return response.data;
 };
 
@@ -97,12 +98,13 @@ export const changeUsername = async (
 
 export const getProfile = async (): Promise<any> => {
   const response = await api.get("/api/v1/Account/Profile");
+  console.log(response.data);
+  
   return response.data;
 };
 
 export const getAddresses = async (): Promise<Result<AddressResponse[]>> => {
   const response = await api.get("/api/v1/Address/All");
-  console.log(response.data);
 
   return response.data;
 };
@@ -119,7 +121,6 @@ export const updateAddress = async (
 ): Promise<Result<AddressResponse>> => {
   const response = await api.post("/api/v1/Address/Update", data);
 
-  console.log("updateAddress", response.data);
 
   return response.data;
 };
@@ -127,19 +128,18 @@ export const updateAddress = async (
 export const removeAddress = async (
   data: DeleteAddressRequest
 ): Promise<Result<AddressResponse>> => {
-  const response = await api.post("/api/v1/Address/Remove", { data });
+  const response = await api.delete("/api/v1/Address/Delete", { data });
+  console.log(response.data);
   return response.data;
 };
 
-export const uploadAvatar = async (file: File): Promise<Result<string>> => {
-  const formData = new FormData();
-  formData.append("file", file);
 
-  const response = await api.post("/api/v1/Account/Avatar/Upload", formData, {
+export const uploadAvatar = async (formData: FormData): Promise<void> => {
+ const response =  await api.post("/api/v1/Account/Image/Change", formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
   });
-
+    console.log(response.data);
   return response.data;
 };

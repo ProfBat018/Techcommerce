@@ -1,8 +1,8 @@
-// AddAddressModal.tsx
 import React, { useEffect, useState } from "react";
 import { addAddress, updateAddress } from "@/services/authService";
 import { toast } from "react-toastify";
 import styles from "./Modals.module.css";
+import { useAddresses } from "@/hooks/useAddresses";
 
 interface Props {
   onClose: () => void;
@@ -11,7 +11,7 @@ interface Props {
     country: string;
     city: string;
     street: string;
-    zipCode: string;
+    postalCode: string;
     isDefault: boolean;
   };
 }
@@ -21,15 +21,16 @@ const AddAddressModal: React.FC<Props> = ({ onClose, addressToEdit }) => {
     country: "",
     city: "",
     street: "",
-    zipCode: "",
+    postalCode: "",
     isDefault: false,
   });
   const [loading, setLoading] = useState(false);
+const { addresses, mutateAddresses } = useAddresses();
 
   useEffect(() => {
     if (addressToEdit) {
-      const { country, city, street, zipCode, isDefault } = addressToEdit;
-      setForm({ country, city, street, zipCode, isDefault });
+      const { country, city, street, postalCode, isDefault } = addressToEdit;
+      setForm({ country, city, street, postalCode, isDefault });
     }
   }, [addressToEdit]);
 
@@ -46,9 +47,11 @@ const AddAddressModal: React.FC<Props> = ({ onClose, addressToEdit }) => {
     try {
       if (addressToEdit) {
         await updateAddress({ addressId: addressToEdit.addressId, ...form });
+        await mutateAddresses(); 
         toast.success("Адрес обновлён");
       } else {
         await addAddress(form);
+        await mutateAddresses(); 
         toast.success("Адрес добавлен");
       }
       onClose();
@@ -91,9 +94,9 @@ const AddAddressModal: React.FC<Props> = ({ onClose, addressToEdit }) => {
         />
         <input
           type="text"
-          name="zipCode"
+          name="postalCode"
           placeholder="Почтовый индекс"
-          value={form.zipCode}
+          value={form.postalCode}
           onChange={handleChange}
           className={styles.modalInput}
         />
@@ -119,7 +122,7 @@ const AddAddressModal: React.FC<Props> = ({ onClose, addressToEdit }) => {
               !form.country ||
               !form.city ||
               !form.street ||
-              !form.zipCode
+              !form.postalCode
             }
           >
             Сохранить

@@ -5,14 +5,19 @@ import { store } from "@/store/store";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { SWRConfig } from "swr";
+import axios from "axios";
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>
       <AuthProvider>
-        <Component {...pageProps} />
+          <SWRConfig value={{ fetcher: (url) => axios.get(url).then(res => res.data) }}>
+              <Component {...pageProps} />
+          </SWRConfig>
         <ToastContainer position="top-right" autoClose={3000} />
       </AuthProvider>
+
     </Provider>
   );
 }

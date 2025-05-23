@@ -1,37 +1,42 @@
 // AccountSettings.tsx
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { FaEdit } from "react-icons/fa";
-import { getAddresses, getProfile } from "@/services/authService";
 import Image from "next/image";
-import { UserInfoResponse, AddressResponse } from "@/types/responseDTOs";
 import ChangeAvatarModal from "../modals/ChangeAvatarModal";
 import ChangeEmailModal from "../modals/ChangeEmailModal";
 import ChangePasswordModal from "../modals/ChangePasswordModal";
 import ChangeUsernameModal from "../modals/ChangeUsernameModal";
 import AddAddressModal from "../modals/AddAddressModal";
+import { useProfile } from "@/hooks/useProfile";
+import { useAddresses } from "@/hooks/useAddresses";
 import styles from "./AccountSettings.module.css";
+import { AddressResponse } from "@/types/responseDTOs";
+import { refreshToken } from "@/services/authService";
+import DeleteAddressModal from "../modals/DeleteAddressModal";
 
 const AccountSettings = () => {
-  const [profile, setProfile] = useState<UserInfoResponse | null>(null);
-  const [addresses, setAddresses] = useState<AddressResponse[]>([]);
+
+//   useEffect(() => {
+//     const testRefreshToken = async () => {
+//       const res = await refreshToken();
+      
+//   };
+//   testRefreshToken();
+//   }, []
+// );
+
   const [avatarModal, setAvatarModal] = useState(false);
   const [emailModal, setEmailModal] = useState(false);
   const [passwordModal, setPasswordModal] = useState(false);
   const [usernameModal, setUsernameModal] = useState(false);
   const [addressModal, setAddressModal] = useState(false);
-  const [addressToEdit, setAddressToEdit] = useState<any | null>(null);
+  const [addressToEdit, setAddressToEdit] = useState<null | (AddressResponse & { addressId: string })>(null);
+ const [addressToDelete, setAddressToDelete] = useState<null | (AddressResponse & { addressId: string })>(null);
 
-  useEffect(() => {
-    const loadProfile = async () => {
-      const profileRes = await getProfile();
-      const addressRes = await getAddresses();
-      setProfile(profileRes.data);
-      setAddresses(addressRes.data);
-    };
-    loadProfile();
-  }, []);
+  const { profile, isLoading: loadingProfile } = useProfile();
+  const { addresses, isLoading: loadingAddresses, mutateAddresses } = useAddresses();
 
-  if (!profile)
+  if (loadingProfile || loadingAddresses || !profile)
     return <div className={styles.loading}>Загрузка профиля...</div>;
 
   return (
@@ -42,7 +47,7 @@ const AccountSettings = () => {
           <div className={styles.profilePictureOuter}>
             <div className={styles.profilePictureContainer}>
               <Image
-                src="/EF ecommerce-2.png"
+                src={profile.avatarPath || "/EF ecommerce-2.png"}
                 alt="Avatar"
                 fill
                 sizes="128px"
@@ -87,6 +92,7 @@ const AccountSettings = () => {
 
         <div className={styles.addressSection}>
           <label className={styles.label}>Адреса доставки</label>
+
           {addresses.length < 5 ? (
             <button
               onClick={() => {
@@ -104,11 +110,10 @@ const AccountSettings = () => {
           )}
 
           <div className={styles.addressList}>
-            {addresses.map((addr: any, idx) => (
+            {addresses.map((addr, idx) => (
               <div key={idx} className={styles.addressCard}>
                 <p className={styles.addressText}>
-                  <strong>{addr.country}</strong>, {addr.city}, {addr.street},{" "}
-                  {addr.zipCode}
+                  <strong>{addr.country}</strong>, {addr.city}, {addr.street}, {addr.postalCode}
                   {addr.isDefault && (
                     <span className="ml-2 text-green-600">(Основной)</span>
                   )}
@@ -117,15 +122,18 @@ const AccountSettings = () => {
                   <button
                     className={styles.editButton}
                     onClick={() => {
-                      setAddressToEdit({ ...addr, addressId: addr.addressId });
+                      setAddressToEdit({ ...addr, addressId: (addr as any).addressId });
                       setAddressModal(true);
                     }}
                   >
                     Редактировать
                   </button>
-                  <button
+           <button
                     className={styles.deleteButton}
                     disabled={addr.isDefault}
+                    onClick={() => {
+                      setAddressToDelete({ ...addr, addressId: (addr as any).addressId });
+                    }}
                   >
                     Удалить
                   </button>
@@ -135,18 +143,10 @@ const AccountSettings = () => {
           </div>
         </div>
 
-        {avatarModal && (
-          <ChangeAvatarModal onClose={() => setAvatarModal(false)} />
-        )}
-        {emailModal && (
-          <ChangeEmailModal onClose={() => setEmailModal(false)} />
-        )}
-        {passwordModal && (
-          <ChangePasswordModal onClose={() => setPasswordModal(false)} />
-        )}
-        {usernameModal && (
-          <ChangeUsernameModal onClose={() => setUsernameModal(false)} />
-        )}
+        {avatarModal && <ChangeAvatarModal onClose={() => setAvatarModal(false)} />}
+        {emailModal && <ChangeEmailModal onClose={() => setEmailModal(false)} />}
+        {passwordModal && <ChangePasswordModal onClose={() => setPasswordModal(false)} />}
+        {usernameModal && <ChangeUsernameModal onClose={() => setUsernameModal(false)} />}
         {addressModal && (
           <AddAddressModal
             onClose={() => {
@@ -154,6 +154,14 @@ const AccountSettings = () => {
               setAddressToEdit(null);
             }}
             addressToEdit={addressToEdit!}
+            mutateAddresses={mutateAddresses}
+          />
+        )}
+          {addressToDelete && (
+          <DeleteAddressModal
+            address={addressToDelete}
+            onClose={() => setAddressToDelete(null)}
+            mutateAddresses={mutateAddresses}
           />
         )}
       </div>

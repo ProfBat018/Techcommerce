@@ -3,7 +3,7 @@ export interface CreateAddressRequest
     country: string;
     city: string;
     street: string;
-    zipCode: string;
+    postalCode: string;
     isDefault: boolean;
 }
 
@@ -13,7 +13,7 @@ export interface UpdateAddressRequest
     country: string;
     city: string;
     street: string;
-    zipCode: string;
+    postalCode: string;
     isDefault: boolean;
 }
 
