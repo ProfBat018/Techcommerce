@@ -98,7 +98,6 @@ export const changeUsername = async (
 
 export const getProfile = async (): Promise<any> => {
   const response = await api.get("/api/v1/Account/Profile");
-  console.log(response.data);
   
   return response.data;
 };

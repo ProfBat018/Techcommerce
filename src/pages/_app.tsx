@@ -15,7 +15,7 @@ export default function App({ Component, pageProps }: AppProps) {
           <SWRConfig value={{ fetcher: (url) => axios.get(url).then(res => res.data) }}>
               <Component {...pageProps} />
           </SWRConfig>
-        <ToastContainer position="top-right" autoClose={3000} />
+        <ToastContainer position="top-right" autoClose={1000} />
       </AuthProvider>
 
     </Provider>

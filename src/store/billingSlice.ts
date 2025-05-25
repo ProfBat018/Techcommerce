@@ -8,7 +8,7 @@ export interface CardData {
   cvv: string;
   firstName: string;
   lastName: string;
-  isPrimary?: boolean
+  isDefault?: boolean; 
 }
 
 interface BillingState {
@@ -20,6 +20,7 @@ interface BillingState {
   lastName: string;
   isEditing: boolean;
   isCvvFocused: boolean;
+  isDefault: boolean; 
   errors: { [key: string]: string };
   cards: CardData[];
 }
@@ -27,14 +28,15 @@ interface BillingState {
 const LOCAL_STORAGE_KEY = "cardData";
 
 const initialState: BillingState = {
-  cardNumber: '',
-  expiryMonth: '',
-  expiryYear: '',
-  cvv: '',
-  firstName: '',
-  lastName: '',
+  cardNumber: "",
+  expiryMonth: "",
+  expiryYear: "",
+  cvv: "",
+  firstName: "",
+  lastName: "",
   isEditing: false,
   isCvvFocused: false,
+  isDefault: false, // 👈 добавь это
   errors: {},
   cards: [],
 };
@@ -74,6 +76,10 @@ const billingSlice = createSlice({
       state.cards.push(action.payload);
       localStorage.setItem("billingCards", JSON.stringify(state.cards));
     },
+    setIsDefault: (state, action: PayloadAction<boolean>) => {
+  state.isDefault = action.payload;
+},
+
     setCardsFromStorage: (state, action: PayloadAction<CardData[]>) => {
       state.cards = action.payload;
     },
@@ -112,6 +118,7 @@ export const {
   setIsCvvFocused,
   setErrors,
   addCard,
+   setIsDefault,
   setCardsFromStorage,
   setPrimaryCard,
   clearBillingData

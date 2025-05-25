@@ -33,4 +33,10 @@ export interface UserInfoResponse {
   avatarPath: string;
   roles: string[];
 }
-
+export interface CardResponse {
+  id: string;
+  cardHolder: string;
+  isDefault: boolean;
+  last4: string;
+  cardType: string;
+}

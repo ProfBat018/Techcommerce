@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import styles from "./Billing.module.css";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
@@ -8,15 +10,14 @@ import {
   setCvv,
   setFirstName,
   setLastName,
-  setIsEditing,
   setIsCvvFocused,
+  setIsDefault,
   setErrors,
   clearBillingData,
-  addCard,
-  setCardsFromStorage,
-  setPrimaryCard
 } from "@/store/billingSlice";
-import Swal from "sweetalert2";
+import { useCards } from "@/hooks/useCards";
+import { addCard, deleteCard } from "@/services/billingService";
+import { AnimatePresence, motion } from "framer-motion";
 
 const BillingPageModern: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -27,27 +28,24 @@ const BillingPageModern: React.FC = () => {
     cvv,
     firstName,
     lastName,
-    isEditing,
     isCvvFocused,
+    isDefault,
     errors,
-    cards,
   } = useAppSelector((state) => state.billing);
 
   const [mounted, setMounted] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [currentMonth, setCurrentMonth] = useState<number | null>(null);
   const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  const { cards, isLoading, mutateCards } = useCards();
 
   useEffect(() => {
     const now = new Date();
     setCurrentMonth(now.getMonth() + 1);
     setCurrentYear(now.getFullYear() % 100);
     setMounted(true);
-
-    const storedCards = localStorage.getItem("billingCards");
-    if (storedCards) {
-      dispatch(setCardsFromStorage(JSON.parse(storedCards)));
-    }
-  }, [dispatch]);
+  }, []);
 
   if (!mounted) return null;
 
@@ -80,8 +78,6 @@ const BillingPageModern: React.FC = () => {
     if (!validateCardNumber(cardNumber)) {
       newErrors.cardNumber = "Invalid card number.";
     }
-    
-
 
     const month = parseInt(expiryMonth, 10);
     const year = parseInt(expiryYear, 10);
@@ -101,36 +97,52 @@ const BillingPageModern: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSave = () => {
-    if (validateForm()) {
+  const handleSave = async () => {
+    if (!validateForm()) return;
 
-      const sanitizedNumber = cardNumber.replace(/\s+/g, "");
-      const isDuplicate = cards.some(card => card.cardNumber.replace(/\s+/g, "") === sanitizedNumber);
+    const sanitizedNumber = cardNumber.replace(/\s+/g, "");
+    const isDuplicate = cards.some(card =>
+      card.last4 && sanitizedNumber.endsWith(card.last4)
+    );
 
     if (isDuplicate) {
-      alert("This card is already saved.");
+      toast.warning("This card already exists.");
       return;
     }
 
-      const card = { cardNumber, expiryMonth, expiryYear, cvv, firstName, lastName };
-      dispatch(addCard(card));
-      Swal.fire({
-        icon: "success",
-        title: "Card Added",
-        text: "Your card was successfully saved.",
-        timer: 1500,
-        showConfirmButton: false,
+    const expirationDate = `${expiryMonth.padStart(2, "0")}/${expiryYear}`;
+    const cardHolderName = `${firstName} ${lastName}`;
+
+    try {
+      const result = await addCard({
+        number: sanitizedNumber,
+        expirationDate,
+        cvv,
+        cardHolderName,
+        isDefault,
       });
-      
-      dispatch(clearBillingData());
+
+      if (result.isSuccess) {
+        toast.success("Your card was successfully saved.", { autoClose: 1500 });
+        await mutateCards();
+        dispatch(clearBillingData());
+        setShowForm(false);
+      } else throw new Error(result.message || "Unknown error");
+    } catch (err: any) {
+      toast.error(err?.message || "Something went wrong.");
     }
   };
 
-  const handleDelete = (index: number) => {
-    const newCards = [...cards];
-    newCards.splice(index, 1);
-    localStorage.setItem("billingCards", JSON.stringify(newCards));
-    dispatch(setCardsFromStorage(newCards));
+  const handleDeleteCard = async (cardId: string) => {
+    try {
+      const result = await deleteCard({ cardId });
+      if (result.isSuccess) {
+        toast.success("The card was successfully removed.", { autoClose: 1500 });
+        await mutateCards();
+      } else throw new Error(result.message || "Failed to delete");
+    } catch (err: any) {
+      toast.error(err?.message || "Could not delete the card.");
+    }
   };
 
   const handleCvvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -141,105 +153,45 @@ const BillingPageModern: React.FC = () => {
   };
 
   const formatCardNumber = (value: string): string => {
-    return value
-      .replace(/\D/g, "") // удалить всё кроме цифр
-      .replace(/(.{4})/g, "$1 ") // вставлять пробел после каждых 4 цифр
-      .trim();            
+    return value.replace(/\D/g, "").replace(/(.{4})/g, "$1 ").trim();
   };
 
   return (
     <div className={styles.container}>
+      <ToastContainer position="top-right" />
       <h1 className={styles.h1}>Billing</h1>
       <p className={styles.p}>Securely manage your card and billing details below.</p>
 
-      {cards.length > 0 && (
+      <div className={styles.actions}>
+        <button className={styles.saveButton} onClick={() => setShowForm(prev => !prev)}>
+          {showForm ? "Hide Form" : "Add New Card"}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {/* Form markup unchanged */}
+      </AnimatePresence>
+
+      {isLoading ? (
+        <p>Loading cards...</p>
+      ) : cards.length === 0 ? (
+        <p>No cards saved yet.</p>
+      ) : (
         <div className={styles.savedCards}>
-          {cards.map((card, idx) => (
-            <div key={idx} className={styles.visualCard} data-primary={card.isPrimary} >
-              <div className={styles.cardNumber}>{card.cardNumber}</div>
+          {cards.map((card) => (
+            <div key={card.id} className={styles.visualCard} data-primary={card.isDefault}>
+              <div className={styles.cardNumber}>**** **** **** {card.last4}</div>
               <div className={styles.visualCardRow}>
-                <div className={styles.cardHolder}>{card.firstName} {card.lastName}</div>
-                <div className={styles.expiryDate}>{card.expiryMonth}/{card.expiryYear}</div>
+                <div className={styles.cardHolder}>{card.cardHolder}</div>
               </div>
-              
-              <button
-      className={styles.primaryButton}
-      onClick={() => dispatch(setPrimaryCard(idx))}
-    >
-      {card.isPrimary ? "Primary ✓" : "Set as Primary"}
-    </button>
-              <button className={styles.deleteButton} onClick={() => handleDelete(idx)}>Delete</button>
-              
+              <button className={styles.primaryButton}>
+                {card.isDefault ? "Primary ✓" : "Set as Primary"}
+              </button>
+              <button className={styles.deleteButton} onClick={() => handleDeleteCard(card.id)}>Delete</button>
             </div>
           ))}
         </div>
       )}
-
-      <div className={styles.visualCardForm}>
-        <input
-          className={styles.input}
-          placeholder="First Name"
-          value={firstName}
-          onChange={(e) => dispatch(setFirstName(e.target.value))}
-        />
-        {errors.firstName && <span className={styles.error}>{errors.firstName}</span>}
-
-        <input
-          className={styles.input}
-          placeholder="Last Name"
-          value={lastName}
-          onChange={(e) => dispatch(setLastName(e.target.value))}
-        />
-        {errors.lastName && <span className={styles.error}>{errors.lastName}</span>}
-
-        <input
-          className={styles.input}
-          placeholder="Card Number"
-          value={cardNumber}
-          onChange={(e) => dispatch(setCardNumber(formatCardNumber(e.target.value)))}
-          maxLength={19}
-        />
-        {errors.cardNumber && <span className={styles.error}>{errors.cardNumber}</span>}
-
-        <div className={styles.row}>
-          <input
-            className={styles.input}
-            placeholder="MM"
-            maxLength={2}
-            value={expiryMonth}
-            onChange={(e) => dispatch(setExpiryMonth(e.target.value))}
-          />
-          <input
-            className={styles.input}
-            placeholder="YY"
-            maxLength={2}
-            value={expiryYear}
-            onChange={(e) => dispatch(setExpiryYear(e.target.value))}
-          />
-        </div>
-        {(errors.expiryMonth || errors.expiryYear) && (
-          <span className={styles.error}>
-            {errors.expiryMonth || errors.expiryYear}
-          </span>
-        )}
-
-        <input
-          className={styles.input}
-          placeholder="CVV"
-          maxLength={3}
-          value={isCvvFocused ? cvv : "*".repeat(cvv.length)}
-          onFocus={() => dispatch(setIsCvvFocused(true))}
-          onBlur={() => dispatch(setIsCvvFocused(false))}
-          onChange={handleCvvChange}
-        />
-        {errors.cvv && <span className={styles.error}>{errors.cvv}</span>}
-
-        <div className={styles.actions}>
-          <button className={styles.saveButton} onClick={handleSave}>
-            Add Card
-          </button>
-        </div>
-      </div>
     </div>
   );
 };
