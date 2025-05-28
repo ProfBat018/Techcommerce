@@ -1,7 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import styles from './OrderDetails.module.css';
-import DeliveryTracker from '../DeliveryTracker/DeliveryTracker'; // путь может быть другим
+import DeliveryTracker from '../DeliveryTracker/DeliveryTracker';
+import { useTranslation } from 'react-i18next';
 
 interface Product {
   id: string;
@@ -9,6 +10,7 @@ interface Product {
   description: string;
   price: number;
   image: string;
+  quantity?: number;
   progress: number;
 }
 
@@ -29,21 +31,119 @@ interface OrderDetailsProps {
   orderNumber: string;
   orderDate: string;
   totalPrice: number;
+  discount: number;
+  tax: number;
+  deliveryFee: number;
   products: Product[];
   delivery: DeliveryInfo;
 }
 
-
-
 const OrderDetails: React.FC<OrderDetailsProps> = ({
   orderNumber,
   orderDate,
-  products = [],
   totalPrice,
+  discount,
+  tax,
+  deliveryFee,
+  products = [],
   delivery,
 }) => {
+  const { t, i18n } = useTranslation();
 
-  // const handleDownload = async () => {
+  const formatCurrency = (value: number) =>
+    new Intl.NumberFormat(i18n.language, {
+      style: 'currency',
+      currency: 'USD',
+    }).format(value);
+
+  const finalTotal = totalPrice - discount + tax + deliveryFee;
+
+  return (
+    <section className={styles.container}>
+      <div className={styles.card}>
+        <div className={styles.cardheader}>
+          <h2>{t('order.thankYou')}</h2>
+          <p>
+            {t('order.placedOn')} <strong>{orderDate}</strong>
+          </p>
+        </div>
+
+        <div className={styles.cardbody}>
+          <div className={styles.orderinfo}>
+            <h4 className={styles.sectionTitle}>{t('order.orderSummary')}</h4>
+            <p>
+              <strong>{t('order.orderNumber')}:</strong> {orderNumber}
+            </p>
+          </div>
+
+          <div className={styles.deliveryinfo}>
+            <h4 className={styles.sectionTitle}>{t('order.deliveryDetails')}</h4>
+            <p>
+              <strong>{t('order.address')}:</strong> {delivery.address}
+            </p>
+            <p>
+              <strong>{t('order.method')}:</strong> {delivery.method}
+            </p>
+            <p>
+              <strong>{t('order.expectedDate')}:</strong> {delivery.expectedDate}
+            </p>
+          </div>
+
+          <div className={styles.orderhistoryContainer}>
+            {products.map((product) => (
+              <div key={product.id} className={styles.orderitem}>
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  width={100}
+                  height={100}
+                  className={styles.productImage}
+                />
+                <div className={styles.orderitemdetails}>
+                  <p className={styles.productName}>{product.name}</p>
+                  <p className={styles.productDesc}>{product.description}</p>
+                  <p className={styles.productQty}>
+                    {t('order.qty')}: {product.quantity ?? 1}
+                  </p>
+                </div>
+                <div className={styles.orderitemprice}>
+                  {formatCurrency(product.price)}
+                </div>
+                <DeliveryTracker steps={delivery.steps} />
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.ordersummary}>
+            <h4 className={styles.sectionTitle}>{t('order.paymentInfo')}</h4>
+            <p>
+              <strong>{t('order.subtotal')}:</strong> {formatCurrency(totalPrice)}
+            </p>
+            <p>
+              <strong>{t('order.discount')}:</strong> -{formatCurrency(discount)}
+            </p>
+            <p>
+              <strong>{t('order.tax')}:</strong> {formatCurrency(tax)}
+            </p>
+            <p>
+              <strong>{t('order.deliveryCharges')}:</strong>{' '}
+              {deliveryFee === 0 ? t('order.free') : formatCurrency(deliveryFee)}
+            </p>
+            <hr />
+            <p className={styles.total}>
+              <strong>{t('order.totalPaid')}:</strong> {formatCurrency(finalTotal)}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default OrderDetails;
+
+
+// const handleDownload = async () => {
   //   const token = localStorage.getItem('jwt'); // или из Redux/Auth контекста
   
   //   if (!token) {
@@ -82,69 +182,3 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({
   //   link.click();
   // };
      // для скачивания пдф, после подключения бэка
-  
-
-  
-  return (
-    <section className={styles.container}>
-      <div className={styles.card}>
-        <div className={styles.cardheader}>
-          <h2>Thank you for your order!</h2>
-          <p>Order placed on <strong>{orderDate}</strong></p>
-        </div>
-
-        <div className={styles.cardbody}>
-          {/* Order Info */}
-          <div className={styles.orderinfo}>
-            <h4 className={styles.sectionTitle}>Order Summary</h4>
-            <p><strong>Order Number:</strong> {orderNumber}</p>
-          </div>
-
-          {/* Delivery Details */}
-          <div className={styles.deliveryinfo}>
-            <h4 className={styles.sectionTitle}>Delivery Details</h4>
-            <p><strong>Address:</strong> {delivery.address}</p>
-            <p><strong>Method:</strong> {delivery.method}</p>
-            <p><strong>Expected Date:</strong> {delivery.expectedDate}</p>
-          </div>
-
-     
-          <div className={styles.orderhistoryContainer}>
-            {products.map((product) => (
-              <div key={product.id} className={styles.orderitem}>
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  width={100}
-                  height={100}
-                  className={styles.productImage}
-                />
-                <div className={styles.orderitemdetails}>
-                  <p className={styles.productName}>{product.name}</p>
-                  <p className={styles.productDesc}>{product.description}</p>
-                  <p className={styles.productQty}>Qty: 1</p>
-                </div>
-                <div className={styles.orderitemprice}>
-                  ${product.price.toFixed(2)}
-                </div>
-                <DeliveryTracker steps={delivery.steps} />
-              </div>
-            ))}
-          </div>
-
-          <div className={styles.ordersummary}>
-            <h4 className={styles.sectionTitle}>Payment Info</h4>
-            <p><strong>Subtotal:</strong> ${totalPrice}</p>
-            <p><strong>Discount:</strong> -$19.00</p>
-            <p><strong>GST (18%):</strong> $123.00</p>
-            <p><strong>Delivery Charges:</strong> Free</p>
-            <hr />
-            <p className={styles.total}><strong>Total Paid:</strong> ${totalPrice}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default OrderDetails;

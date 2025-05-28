@@ -1,15 +1,15 @@
-// ChangeUsernameModal.tsx
 import React, { useState } from "react";
-import { changeUsername, logout, refreshToken } from "@/services/authService";
+import { changeUsername } from "@/services/authService";
 import { toast } from "react-toastify";
 import styles from "./Modals.module.css";
-import router from "next/router";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   onClose: () => void;
 }
 
 const ChangeUsernameModal: React.FC<Props> = ({ onClose }) => {
+  const { t } = useTranslation();
   const [newUsername, setNewUsername] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -17,12 +17,10 @@ const ChangeUsernameModal: React.FC<Props> = ({ onClose }) => {
     setLoading(true);
     try {
       await changeUsername({ newUsername });
-      toast.success("Имя пользователя изменено");
-     await logout();
-      router.push("/signIn");
+      toast.success(t("username.success"));
       onClose();
     } catch (e) {
-      toast.error("Не удалось изменить имя пользователя");
+      toast.error(t("username.error"));
     } finally {
       setLoading(false);
     }
@@ -31,24 +29,24 @@ const ChangeUsernameModal: React.FC<Props> = ({ onClose }) => {
   return (
     <div className={styles.modalOverlay}>
       <div className={styles.modalBox}>
-        <h2 className={styles.modalTitle}>Изменить имя пользователя</h2>
+        <h2 className={styles.modalTitle}>{t("username.title")}</h2>
         <input
           type="text"
-          placeholder="Новое имя пользователя"
+          placeholder={t("username.placeholder")}
           value={newUsername}
           onChange={(e) => setNewUsername(e.target.value)}
           className={styles.modalInput}
         />
         <div className={styles.modalButtons}>
           <button onClick={onClose} className={styles.modalCancel}>
-            Отмена
+            {t("username.cancel")}
           </button>
           <button
             onClick={handleSubmit}
             className={styles.modalConfirm}
             disabled={loading || !newUsername}
           >
-            Сохранить
+            {t("username.save")}
           </button>
         </div>
       </div>

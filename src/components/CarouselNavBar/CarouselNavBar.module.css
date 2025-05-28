@@ -1,37 +1,38 @@
-
 .navbar {
   width: 100%;
-  padding: 10px 0;
   background-color: #024455;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  overflow: hidden; 
+  overflow: hidden;
+  padding: 5px ;
 }
 
+.carouselWrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
 
 .carousel {
   display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 0;
-  margin: 0;
-  list-style-type: none;
-  position: relative;
   animation: scrollCarousel 20s linear infinite;
+  width: fit-content;
 }
 
 .brand {
-  font-size: 1.5rem;
+  flex-shrink: 0;
+  font-size: 1.3rem;
   color: white;
   font-weight: 550;
   margin: 0 20px;
-  opacity: 0.6; 
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .brand:hover {
-  opacity: 1; 
-  transform: scale(1.1); 
+  opacity: 1;
+  transform: scale(1.1);
 }
 
 @keyframes scrollCarousel {
@@ -39,7 +40,6 @@
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-50%); 
+    transform: translateX(-50%);
   }
 }
-

@@ -2,8 +2,16 @@ import React from "react";
 import NavBar from "@/components/NavBar/NavBar";
 import Orders from "@/components/Orders/Orders";
 import AccountLayout from "@/Layout/AccountLayout/AccountLayout";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { GetStaticProps } from "next";
 
-const orders: React.FC = () => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
+const OrdersPage: React.FC = () => {
 
   return (
     <div>
@@ -15,4 +23,4 @@ const orders: React.FC = () => {
   );
 };
 
-export default orders;
+export default OrdersPage;

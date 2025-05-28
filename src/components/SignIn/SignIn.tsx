@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { toast } from "react-toastify";
@@ -6,6 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 import styles from "./SignIn.module.css";
 import { AuthContext } from "@/contexts/AuthContext";
 import { login, getProfile } from "@/services/authService";
+import { useTranslation } from "react-i18next";
 
 interface FormData {
   username: string;
@@ -13,10 +14,18 @@ interface FormData {
 }
 
 const SignIn = () => {
+  const { t } = useTranslation();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const [formData, setFormData] = useState<FormData>({
     username: "",
     password: "",
   });
+
   const { setIsAuthenticated } = useContext(AuthContext);
   const router = useRouter();
 
@@ -28,26 +37,34 @@ const SignIn = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await login(formData); // авторизация + cookie
-      await getProfile(); // проверка профиля
+      await login(formData);
+      await getProfile();
       setIsAuthenticated(true);
-      toast.success("Успешный вход");
+      toast.success(t("signin.success"));
       router.push("/");
     } catch (error: any) {
       const errorMessage =
-        error.response?.data?.message || error.message || "Ошибка входа";
-      toast.error(errorMessage);
+        error.response?.data?.message || error.message;
+      if (errorMessage) {
+        toast.error(errorMessage);
+      } else {
+        toast.error(t("signin.error"));
+      }
     }
   };
+
+  // 🔐 Защита от ошибки гидрации
+  if (!mounted) return null;
 
   return (
     <div className={styles.container}>
       <div className={styles.formwrapper}>
-        <h2 className={styles.title}>Sign In</h2>
+        <h2 className={styles.title}>{t("signin.title")}</h2>
         <form onSubmit={handleLogin} className={styles.form}>
           <div className={styles.inputgroup}>
-            <label>Username</label>
+            <label htmlFor="username">{t("signin.username")}</label>
             <input
+              id="username"
               name="username"
               value={formData.username}
               onChange={handleChange}
@@ -55,8 +72,9 @@ const SignIn = () => {
             />
           </div>
           <div className={styles.inputgroup}>
-            <label>Password</label>
+            <label htmlFor="password">{t("signin.password")}</label>
             <input
+              id="password"
               type="password"
               name="password"
               value={formData.password}
@@ -65,13 +83,16 @@ const SignIn = () => {
             />
           </div>
           <button type="submit" className={styles.submitbutton}>
-            Sign In
+            {t("signin.submit")}
           </button>
         </form>
         <p className={styles.footertext}>
-          Do not have an account? <Link href="/signUp">Sign up</Link>
+          {t("signin.noAccount")} <Link href="/signUp">{t("signin.signup")}</Link>
         </p>
       </div>
+      <button onClick={() => router.push("/")} className={styles.backButton}>
+        {t("signin.back")}
+      </button>
     </div>
   );
 };

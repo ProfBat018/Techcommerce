@@ -1,25 +1,26 @@
-// ChangeEmailModal.tsx
 import { changeEmail } from "@/services/authService";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import styles from "./Modals.module.css";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   onClose: () => void;
 }
 
 const ChangeEmailModal: React.FC<Props> = ({ onClose }) => {
+  const { t } = useTranslation();
   const [newEmail, setNewEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      await changeEmail({ id: "", newEmail }); // ID может быть получен из глобального state
-      toast.success("Email обновлён");
+      await changeEmail({ id: "", newEmail }); // ID можно получить из Redux или контекста
+      toast.success(t("email.success"));
       onClose();
     } catch (e) {
-      toast.error("Не удалось обновить email");
+      toast.error(t("email.error"));
     } finally {
       setLoading(false);
     }
@@ -28,24 +29,24 @@ const ChangeEmailModal: React.FC<Props> = ({ onClose }) => {
   return (
     <div className={styles.modalOverlay}>
       <div className={styles.modalBox}>
-        <h2 className={styles.modalTitle}>Изменить Email</h2>
+        <h2 className={styles.modalTitle}>{t("email.title")}</h2>
         <input
           type="email"
-          placeholder="Новый Email"
+          placeholder={t("email.placeholder")}
           value={newEmail}
           onChange={(e) => setNewEmail(e.target.value)}
           className={styles.modalInput}
         />
         <div className={styles.modalButtons}>
           <button onClick={onClose} className={styles.modalCancel}>
-            Отмена
+            {t("email.cancel")}
           </button>
           <button
             onClick={handleSubmit}
             className={styles.modalConfirm}
             disabled={loading || !newEmail}
           >
-            Сохранить
+            {t("email.save")}
           </button>
         </div>
       </div>

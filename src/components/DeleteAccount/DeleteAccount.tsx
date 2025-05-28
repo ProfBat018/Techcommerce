@@ -4,11 +4,12 @@ import styles from "./DeleteAccount.module.css";
 import { useDeleteAccount } from "@/hooks/useDeleteAccount";
 import { useAppSelector } from "@/store/hooks";
 import { useAccountSettings } from "@/hooks/useAccountSettings";
+import { useTranslation } from "react-i18next";
 
 const DeleteAccount = () => {
+  const { t } = useTranslation();
 
-
-const { userDetails, profileImage, isLoaded } = useAppSelector((state) => state.accountSettings);
+  const { userDetails, profileImage, isLoaded } = useAppSelector((state) => state.accountSettings);
   const { isDeleting, error, confirmAndDelete } = useDeleteAccount();
   useAccountSettings();
   
@@ -22,8 +23,9 @@ const { userDetails, profileImage, isLoaded } = useAppSelector((state) => state.
   }, []);
 
   if (!isLoaded) {
-    return <div className={styles.loading}>Loading account data...</div>;
+    return <div className={styles.loading}>{t("deleteAccount.loading")}</div>;
   }
+  
   
 
 
@@ -80,28 +82,30 @@ const { userDetails, profileImage, isLoaded } = useAppSelector((state) => state.
 
           {/* Delete Account Section */}
           <div className={styles.deleteAccountSection}>
-            <h2>Delete Account</h2>
-            <p className={styles.confirmationText} >Are you sure you want to delete your account? This action is irreversible.</p>
-            <label className={styles.labelAcc}>
-  <input
-    type="checkbox"
-    checked={isConfirmed}
-    onChange={(e) => setIsConfirmed(e.target.checked)}
-    ref={checkboxRef}
-  />
-  <span> I confirm that I want to delete my account. </span>
+          <h2>{t("deleteAccountSection.title")}</h2>
+          <p className={styles.confirmationText}>{t("deleteAccountSection.confirmText")}</p>
+          <label className={styles.labelAcc}>
+            <input
+              type="checkbox"
+              checked={isConfirmed}
+              onChange={(e) => setIsConfirmed(e.target.checked)}
+              ref={checkboxRef}/>
+          <span>{t("deleteAccountSection.checkboxLabel")}</span>
 </label>
-
-
-            {error && <p style={{ color: "red" }}>{error}</p>}
-
-            <button
-  onClick={confirmAndDelete}
+    {error && <p style={{ color: "red" }}>{error}</p>}
+    <button
+  onClick={() => {
+    if (!isDeleting && isConfirmed) {
+      confirmAndDelete();
+    }
+  }}
   disabled={isDeleting || !isConfirmed}
   className={styles.buttonDelete}
 >
-  {isDeleting ? "Deleting..." : "Delete My Account"}
+  {isDeleting ? t("deleteAccountSection.deleting") : t("deleteAccountSection.deleteButton")}
 </button>
+
+
 
           </div>
         </div>

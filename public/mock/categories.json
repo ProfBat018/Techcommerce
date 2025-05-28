@@ -1,60 +1,60 @@
-[{
-  "title": "Electronics",
-  "subcategories": [
-    "Smartphones",
-    "Laptops",
-    "Tablets",
-    "Smartwatches",
-    "Gaming Consoles",
-    "Headphones",
-    "Bluetooth Speakers",
-    "TVs & Monitors",
-    "Cameras & Drones",
-    "Wearable Tech",
-    "Smart Home Devices"
-  ]
-},{
-  "title": "Accessories",
-  "subcategories": [
-    "Chargers & Cables",
-    "Phone Cases",
-    "Laptop Bags & Sleeves",
-    "Screen Protectors",
-    "USB Hubs",
-    "Stands & Holders",
-    "Power Banks",
-    "Styluses",
-    "Mounts & Tripods"
-  ]
-},
-{
-  "title": "Accessories",
-  "subcategories": [
-    "Chargers & Cables",
-    "Phone Cases",
-    "Laptop Bags & Sleeves",
-    "Screen Protectors",
-    "USB Hubs",
-    "Stands & Holders",
-    "Power Banks",
-    "Styluses",
-    "Mounts & Tripods"
-  ]
-}, {
-  "title": "Components",
-  "subcategories": [
-    "Graphics Cards",
-    "Processors (CPUs)",
-    "Motherboards",
-    "RAM (Memory)",
-    "Storage (HDD/SSD)",
-    "Cooling Systems",
-    "Power Supplies",
-    "Cases & Towers",
-    "Internal Cables & Adapters"
-  ]
-}
-
-
-  ]
-  
+[
+  {
+    "title": "Electronics",
+    "subcategories": [
+      "Smartphones",
+      "Laptops",
+      "Tablets",
+      "Smartwatches",
+      "Gaming Consoles",
+      "Headphones",
+      "Bluetooth Speakers",
+      "TVs & Monitors",
+      "Cameras & Drones",
+      "Wearable Tech",
+      "Smart Home Devices"
+    ]
+  },
+  {
+    "title": "Accessories",
+    "subcategories": [
+      "Chargers & Cables",
+      "Phone Cases",
+      "Laptop Bags & Sleeves",
+      "Screen Protectors",
+      "USB Hubs",
+      "Stands & Holders",
+      "Power Banks",
+      "Styluses",
+      "Mounts & Tripods"
+    ]
+  },
+  {
+    "title": "Office Equipment",
+    "subcategories": [
+      "Printers & Scanners",
+      "Laminators",
+      "Shredders",
+      "Projectors",
+      "Office Chairs",
+      "Desks",
+      "Stationery",
+      "Telephones",
+      "Office Lighting"
+    ]
+  },
+  {
+    "title": "Components",
+    "subcategories": [
+      "Graphics Cards",
+      "Processors (CPUs)",
+      "Motherboards",
+      "RAM (Memory)",
+      "Storage (HDD/SSD)",
+      "Cooling Systems",
+      "Power Supplies",
+      "Cases & Towers",
+      "Internal Cables & Adapters"
+    ]
+  }
+]

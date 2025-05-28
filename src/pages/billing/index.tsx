@@ -2,8 +2,16 @@ import React from "react";
 import NavBar from "@/components/NavBar/NavBar";
 import Billing from "@/components/Billing/Billing";
 import AccountLayout from "@/Layout/AccountLayout/AccountLayout";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { GetStaticProps } from "next";
 
-const billing: React.FC = () => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
+const BillingPage: React.FC = () => {
   return (
     <div>
       <NavBar/>
@@ -14,4 +22,4 @@ const billing: React.FC = () => {
   );
 };
 
-export default billing;
+export default BillingPage;

@@ -16,28 +16,39 @@ import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import CheckoutModal from "../CheckoutModal/CheckoutModal";
+import { useTranslation } from "react-i18next";
 
 config.autoAddCss = false;
 
 const Cart: React.FC = () => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
+
   const cartItems = useAppSelector(selectCartItems);
   const totalPrice = useAppSelector(selectTotalPrice);
   const isLoaded = useAppSelector(selectIsCartLoaded);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
-  // Загрузка из localStorage один раз при монтировании
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
-    const saved = localStorage.getItem("cart");
-    if (saved) {
-      try {
-        dispatch(loadFromStorage(JSON.parse(saved)));
-      } catch (e) {
-        console.error("Failed to parse cart from storage:", e);
+    setMounted(true);
+  }, []);
+
+  // Безопасная загрузка из localStorage
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("cart");
+      if (saved) {
+        try {
+          dispatch(loadFromStorage(JSON.parse(saved)));
+        } catch (e) {
+          console.error("Failed to parse cart from storage:", e);
+          dispatch(loadFromStorage([]));
+        }
+      } else {
         dispatch(loadFromStorage([]));
       }
-    } else {
-      dispatch(loadFromStorage([]));
     }
   }, [dispatch]);
 
@@ -45,7 +56,9 @@ const Cart: React.FC = () => {
   useEffect(() => {
     if (isLoaded) {
       dispatch(calculateTotal());
-      localStorage.setItem("cart", JSON.stringify(cartItems));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("cart", JSON.stringify(cartItems));
+      }
     }
   }, [cartItems, dispatch, isLoaded]);
 
@@ -63,14 +76,14 @@ const Cart: React.FC = () => {
     dispatch(removeFromCart(id));
   };
 
-  // Показ загрузки, пока корзина не готова
-  if (!isLoaded) {
-    return <div className={styles.loading}>Loading cart...</div>;
+  if (!mounted || !isLoaded) {
+    return <div className={styles.loading}>{t("cart.loading")}</div>;
   }
 
   return (
     <div className={styles.cartContainer}>
-      <h2 className={styles.title}>Your Cart</h2>
+      <h2 className={styles.title}>{t("cart.title")}</h2>
+
       {cartItems.length > 0 ? (
         <>
           {cartItems.map((item) => (
@@ -84,9 +97,11 @@ const Cart: React.FC = () => {
                 priority
               />
               <h4>{item.product.name}</h4>
-              <p className={styles.price}>Price: ${item.product.price.toFixed(2)}</p>
+              <p className={styles.price}>
+                {t("cart.price")}: ${item.product.price.toFixed(2)}
+              </p>
               <p className={styles.subtotalPrice}>
-                Subtotal: ${(item.product.price * item.quantity).toFixed(2)}
+                {t("cart.subtotal")}: ${(item.product.price * item.quantity).toFixed(2)}
               </p>
 
               <div className={styles.quantityControls}>
@@ -105,7 +120,7 @@ const Cart: React.FC = () => {
           ))}
 
           <div className={styles.totalPriceContainer}>
-            <h3>Total Price: ${totalPrice.toFixed(2)}</h3>
+            <h3>{t("cart.totalPrice")}: ${totalPrice.toFixed(2)}</h3>
             <button className={styles.CartBtn} onClick={() => setIsCheckoutOpen(true)}>
               <span className={styles.IconContainer}>
                 <svg
@@ -118,7 +133,7 @@ const Cart: React.FC = () => {
                   <path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"></path>
                 </svg>
               </span>
-              <p className={styles.text}>Checkout</p>
+              <p className={styles.text}>{t("cart.checkout")}</p>
             </button>
 
             <CheckoutModal
@@ -129,7 +144,7 @@ const Cart: React.FC = () => {
           </div>
         </>
       ) : (
-        <p className={styles.emptyCart}>Your cart is empty.</p>
+        <p className={styles.emptyCart}>{t("cart.empty")}</p>
       )}
     </div>
   );

@@ -2,8 +2,16 @@ import React from "react";
 import NavBar from "@/components/NavBar/NavBar";
 import AccountSettings from "@/components/AccountSettings/AccountSettings";
 import AccountLayout from "@/Layout/AccountLayout/AccountLayout";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { GetStaticProps } from "next";
 
-const accountSettings: React.FC = () => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
+const AccountSettingsPage: React.FC = () => {
   return (
 
     <div>
@@ -15,4 +23,4 @@ const accountSettings: React.FC = () => {
   );
 };
 
-export default accountSettings;
+export default AccountSettingsPage;

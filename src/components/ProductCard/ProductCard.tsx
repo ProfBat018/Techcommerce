@@ -11,7 +11,9 @@ import {
   removeFavorite,
   selectFavorites,
 } from "@/store/favoritesSlice";
-// в обоих файлах
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
+
 import type { Product } from "@/types/Product";
 
 interface ProductProps {
@@ -23,6 +25,7 @@ const ProductCard: React.FC<ProductProps> = ({ product }) => {
   const favorites = useAppSelector(selectFavorites);
   const isFavorite = favorites.some((fav) => fav.id === product.id);
   const favoriteBtnRef = useRef<HTMLButtonElement | null>(null);
+  const { t } = useTranslation();
 
   const toggleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -47,6 +50,7 @@ const ProductCard: React.FC<ProductProps> = ({ product }) => {
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
     dispatch(addToCart(product));
+    toast.success(t("cart.cardAddedText"));
   };
 
   return (
@@ -67,13 +71,13 @@ const ProductCard: React.FC<ProductProps> = ({ product }) => {
         ref={favoriteBtnRef}
         className={`${styles.favoriteBtn} ${isFavorite ? styles.favorited : ""}`}
         onClick={toggleFavorite}
-        aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+        aria-label={isFavorite ? t("product.removeFavorite") : t("product.addFavorite")}
       >
         <FontAwesomeIcon icon={faHeart} color={isFavorite ? "red" : "gray"} />
       </button>
 
       <button className={styles.addToCartBtn} onClick={handleAddToCart}>
-        Add to Cart
+        {t("product.addToCart")}
       </button>
     </div>
   );

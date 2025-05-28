@@ -1,28 +1,30 @@
 import React from "react";
 import styles from "./CarouselNavBar.module.css";
 
-const CarouselNavbar: React.FC = () => {
-  const brands = [
-    "Nike",
-    "Adidas",
-    "Apple",
-    "Samsung",
-    "Sony",
-    "Dell",
-    "Microsoft",
-    "LG",
-    "Canon",
-  ];
+const brands = [
+  "Nike",
+  "Adidas",
+  "Apple",
+  "Samsung",
+  "Sony",
+  "Dell",
+  "Microsoft",
+  "LG",
+  "Canon",
+];
 
+const CarouselNavbar: React.FC = () => {
   return (
     <nav className={styles.navbar}>
-      <ul className={styles.carousel}>
-        {brands.concat(brands).map((brand, index) => (
-          <li key={index} className={styles.brand}>
-            {brand}
-          </li>
-        ))}
-      </ul>
+      <div className={styles.carouselWrapper}>
+        <ul className={styles.carousel}>
+          {[...brands, ...brands].map((brand, i) => (
+            <li key={i} className={styles.brand}>
+              {brand}
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 };

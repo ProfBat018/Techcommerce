@@ -7,11 +7,21 @@ import CarouselNavbar from "@/components/CarouselNavBar/CarouselNavBar";
 import RightSideBar from "@/components/RightSideBar/RightSideBar";
 import styles from "/src/styles/Home.module.css"
 import ItemsCarousel from "@/components/ItemsCarousel/ItemsCarousel";
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+import { GetStaticProps } from "next";
+
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
 
 const Home: React.FC = () => {
 
   return (
-    <div className={styles.container}>
+    <div >
       <NavBar />
       <CarouselNavbar/>
       

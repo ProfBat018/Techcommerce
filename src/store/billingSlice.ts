@@ -1,5 +1,5 @@
 // billingSlice.ts
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface CardData {
   cardNumber: string;
@@ -8,7 +8,7 @@ export interface CardData {
   cvv: string;
   firstName: string;
   lastName: string;
-  isDefault?: boolean; 
+  isDefault?: boolean;
 }
 
 interface BillingState {
@@ -20,7 +20,7 @@ interface BillingState {
   lastName: string;
   isEditing: boolean;
   isCvvFocused: boolean;
-  isDefault: boolean; 
+  isDefault: boolean;
   errors: { [key: string]: string };
   cards: CardData[];
 }
@@ -42,7 +42,7 @@ const initialState: BillingState = {
 };
 
 const billingSlice = createSlice({
-  name: 'billing',
+  name: "billing",
   initialState,
   reducers: {
     setCardNumber: (state, action: PayloadAction<string>) => {
@@ -77,19 +77,19 @@ const billingSlice = createSlice({
       localStorage.setItem("billingCards", JSON.stringify(state.cards));
     },
     setIsDefault: (state, action: PayloadAction<boolean>) => {
-  state.isDefault = action.payload;
-},
+      state.isDefault = action.payload;
+    },
 
     setCardsFromStorage: (state, action: PayloadAction<CardData[]>) => {
       state.cards = action.payload;
     },
     clearBillingData: (state) => {
-      state.cardNumber = '';
-      state.expiryMonth = '';
-      state.expiryYear = '';
-      state.cvv = '';
-      state.firstName = '';
-      state.lastName = '';
+      state.cardNumber = "";
+      state.expiryMonth = "";
+      state.expiryYear = "";
+      state.cvv = "";
+      state.firstName = "";
+      state.lastName = "";
       state.errors = {};
       state.isEditing = false;
       state.isCvvFocused = false;
@@ -103,7 +103,6 @@ const billingSlice = createSlice({
       }));
       localStorage.setItem("billingCards", JSON.stringify(state.cards));
     },
-    
   },
 });
 
@@ -118,10 +117,10 @@ export const {
   setIsCvvFocused,
   setErrors,
   addCard,
-   setIsDefault,
+  setIsDefault,
   setCardsFromStorage,
   setPrimaryCard,
-  clearBillingData
+  clearBillingData,
 } = billingSlice.actions;
 
 export default billingSlice.reducer;

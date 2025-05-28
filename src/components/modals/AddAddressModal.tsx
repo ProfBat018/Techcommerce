@@ -1,38 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { addAddress, updateAddress } from "@/services/authService";
+import React, { useState } from "react";
+import { addAddress } from "@/services/authService";
 import { toast } from "react-toastify";
 import styles from "./Modals.module.css";
-import { useAddresses } from "@/hooks/useAddresses";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   onClose: () => void;
-  addressToEdit?: {
-    addressId: string;
-    country: string;
-    city: string;
-    street: string;
-    postalCode: string;
-    isDefault: boolean;
-  };
 }
 
-const AddAddressModal: React.FC<Props> = ({ onClose, addressToEdit }) => {
+const AddAddressModal: React.FC<Props> = ({ onClose }) => {
+  const { t } = useTranslation();
+  
   const [form, setForm] = useState({
     country: "",
     city: "",
     street: "",
-    postalCode: "",
+    zipCode: "",
     isDefault: false,
   });
   const [loading, setLoading] = useState(false);
-const { addresses, mutateAddresses } = useAddresses();
-
-  useEffect(() => {
-    if (addressToEdit) {
-      const { country, city, street, postalCode, isDefault } = addressToEdit;
-      setForm({ country, city, street, postalCode, isDefault });
-    }
-  }, [addressToEdit]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -45,18 +31,11 @@ const { addresses, mutateAddresses } = useAddresses();
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      if (addressToEdit) {
-        await updateAddress({ addressId: addressToEdit.addressId, ...form });
-        await mutateAddresses(); 
-        toast.success("Адрес обновлён");
-      } else {
-        await addAddress(form);
-        await mutateAddresses(); 
-        toast.success("Адрес добавлен");
-      }
+      await addAddress(form);
+      toast.success(t("addAddress.success"));
       onClose();
     } catch (e) {
-      toast.error("Не удалось сохранить адрес");
+      toast.error(t("addAddress.error"));
     } finally {
       setLoading(false);
     }
@@ -65,13 +44,11 @@ const { addresses, mutateAddresses } = useAddresses();
   return (
     <div className={styles.modalOverlay}>
       <div className={styles.modalBox}>
-        <h2 className={styles.modalTitle}>
-          {addressToEdit ? "Редактировать адрес" : "Добавить адрес"}
-        </h2>
+        <h2 className={styles.modalTitle}>{t("addAddress.title")}</h2>
         <input
           type="text"
           name="country"
-          placeholder="Страна"
+          placeholder={t("addAddress.country")}
           value={form.country}
           onChange={handleChange}
           className={styles.modalInput}
@@ -79,7 +56,7 @@ const { addresses, mutateAddresses } = useAddresses();
         <input
           type="text"
           name="city"
-          placeholder="Город"
+          placeholder={t("addAddress.city")}
           value={form.city}
           onChange={handleChange}
           className={styles.modalInput}
@@ -87,16 +64,16 @@ const { addresses, mutateAddresses } = useAddresses();
         <input
           type="text"
           name="street"
-          placeholder="Улица"
+          placeholder={t("addAddress.street")}
           value={form.street}
           onChange={handleChange}
           className={styles.modalInput}
         />
         <input
           type="text"
-          name="postalCode"
-          placeholder="Почтовый индекс"
-          value={form.postalCode}
+          name="zipCode"
+          placeholder={t("addAddress.zipCode")}
+          value={form.zipCode}
           onChange={handleChange}
           className={styles.modalInput}
         />
@@ -108,24 +85,18 @@ const { addresses, mutateAddresses } = useAddresses();
             onChange={handleChange}
             className="mr-2"
           />
-          Основной адрес
+          {t("addAddress.default")}
         </label>
         <div className={styles.modalButtons}>
           <button onClick={onClose} className={styles.modalCancel}>
-            Отмена
+            {t("addAddress.cancel")}
           </button>
           <button
             onClick={handleSubmit}
             className={styles.modalConfirm}
-            disabled={
-              loading ||
-              !form.country ||
-              !form.city ||
-              !form.street ||
-              !form.postalCode
-            }
+            disabled={loading || !form.country || !form.city || !form.street || !form.zipCode}
           >
-            Сохранить
+            {t("addAddress.save")}
           </button>
         </div>
       </div>

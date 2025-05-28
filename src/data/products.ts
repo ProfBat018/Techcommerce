@@ -1,0 +1,118 @@
+import { Product } from "@/store/productsSlice"; // или укажи путь до интерфейса Product
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: "Wireless Headphones",
+    price: 99.99,
+    image: "/images/pstzjnoxelm0rlqruxukz6hcuixfkji3.png",
+    description: "High-quality sound, noise-canceling wireless headphones.",
+    category: "Electronics",
+    additionalImages: [
+      "/images/pstzjnoxelm0rlqruxukz6hcuixfkji3.png",
+      "/images/AirPodsPro.jpeg",
+      "/images/AirPodrPro Charge.png",
+      "/images/AirPodsProFull.jpeg",
+    ],
+  },
+  {
+    id: 2,
+    name: "Smartwatch",
+    price: 149.99,
+    image: "/images/se44-midnight.jpg",
+    description: "Track your fitness and stay connected on the go.",
+    category: "Wearables",
+    additionalImages: [
+      "/images/se44-midnight.jpg",
+      "/images/apple-watch-se-2022-40-mm-mnt73ll-a_kod_802923-v1.jpg",
+      "/images/apple-watch-se-gps-44mm-midnight-aluminium-e5928-atsiliepimai_reference.webp",
+      "/images/AppleWatchFull.webp",
+    ],
+  },
+  {
+    id: 3,
+    name: "Iphone",
+    price: 669.99,
+    image: "/images/iPhone_16_Black_0-1000x1000.jpg",
+    description: "Track your fitness and stay connected on the go.",
+    category: "Smartphones",
+    additionalImages: [
+      "/images/iPhone_16_Black_0-1000x1000.jpg",
+      "/images/Apple_iPhone_16_Plus_black_back_side1.png",
+      "/images/Iphone16Charger.jpeg",
+      "/images/Iphone16s.webp",
+    ],
+  },
+  {
+    id: 4,
+    name: "Ipad",
+    price: 355.99,
+    image: "/images/air-sg.jpg",
+    description: "Track your fitness and stay connected on the go.",
+    category: "Tablets",
+    additionalImages: [
+      "/images/air-sg.jpg",
+      "/images/Ipad Air 5.jpeg",
+      "/images/iPad_Air_Cellular_Space_Gray_PDP_Image_Position-7_5G__en-US.jpg.webp",
+      "/images/apple-ipad-air-2024-space-grey-5-800x800.png",
+    ],
+  },
+  {
+    id: 5,
+    name: "Macbook",
+    price: 999.99,
+    image: "/images/refurb-mba13-m3-midnight-202405.jpg",
+    description: "Track your fitness and stay connected on the go.",
+    category: "Laptops",
+    additionalImages: [
+      "/images/refurb-mba13-m3-midnight-202405.jpg",
+      "/images/apple-macbook-air-13-m2-8jadrove-cpu-8jadrove-gpu-8gb-256gb-ssd-cz-temne-inkoustova_ien266423.jpg",
+      "/images/019B6ClRyAnAN24qsDDI50I-3.webp",
+      "/images/Apple-MacBook-Air-15-M2-Space-Gray-MC-Solution-BD.webp",
+    ],
+  },
+  {
+    id: 6,
+    name: "PlayStation",
+    price: 755.99,
+    image: "/images/cfi2016b01_102-7237-000125_p-img_4_.jpg",
+    description: "Track your fitness and stay connected on the go.",
+    category: "Gaming",
+    additionalImages: [
+      "/images/cfi2016b01_102-7237-000125_p-img_4_.jpg",
+      "/images/PS5-Digital-Hero1.webp",
+      "/images/10252887-PS5_Slim_Digital.jpg",
+      "/images/PS5 charger.png",
+    ],
+  },
+  {
+    id: 7,
+    name: "VR",
+    price: 569.99,
+    image: "/images/apple-vr-headset-february-2021-2.jpg",
+    description: "Track your fitness and stay connected on the go.",
+    category: "Accessories",
+    additionalImages: [
+      "/images/apple-vr-headset-february-2021-2.jpg",
+      "/images/headset.webp",
+      "/images/apple-xr-headset.avif",
+      "/images/air-sg.jpg",
+    ],
+  },
+  {
+    id: 8,
+    name: "Imac",
+    price: 999.99,
+    image: "/images/6515350d907e1d1894347c6d-apple-imac-all-in-one-desktop-27-inch.jpg",
+    description: "High-quality sound",
+    category: "Desktops",
+    additionalImages: [
+      "/images/6515350d907e1d1894347c6d-apple-imac-all-in-one-desktop-27-inch.jpg",
+      "/images/imac-og-202410_GEO_AE.jpeg",
+      "/images/Imac.jpeg",
+      "/images/Apple-iMac-M4-25.jpg.webp",
+    ],
+  },
+];
+
+export default products;

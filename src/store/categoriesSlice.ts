@@ -15,8 +15,12 @@ const initialState: CategoriesState = {
 
 export const fetchCategoriesAsync = createAsyncThunk(
   'categories/fetchCategories',
-  async () => {
-    return await fetchCategories();
+  async (_, thunkAPI) => {
+    try {
+      return await fetchCategories();
+    } catch (error: any) {
+      return thunkAPI.rejectWithValue('categories.fetchFailed');
+    }
   }
 );
 
@@ -36,7 +40,7 @@ const categoriesSlice = createSlice({
       })
       .addCase(fetchCategoriesAsync.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || 'Failed to fetch categories';
+        state.error = action.payload as string;
       });
   },
 });

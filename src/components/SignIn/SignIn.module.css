@@ -128,6 +128,25 @@
   color: #026666;
 }
 
+.backButton {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: #024455;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+}
+
+.backButton:hover {
+  background-color: #013944;
+}
+
 
 
 @keyframes slideUp {

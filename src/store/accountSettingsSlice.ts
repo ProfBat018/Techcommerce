@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { validateAddressWithAPI } from '@/utils/addressValidator';
+//import { validateAddressWithAPI } from '@/utils/addressValidator';
+
 
 interface UserDetails {
   name: string;
@@ -97,40 +98,40 @@ export const saveChangesAsync = createAsyncThunk(
     const newErrors: { [key: string]: string } = {};
     let hasErrors = false;
 
-    for (let idx = 0; idx < state.tempUserDetails.address.length; idx++) {
-      const addr = state.tempUserDetails.address[idx];
-      if (!addr.trim()) {
-        newErrors[`address-${idx}`] = "Address cannot be empty";
-        hasErrors = true;
-      } else {
-        const isValid = await validateAddressWithAPI(addr);
-        if (!isValid) {
-          newErrors[`address-${idx}`] = "Address does not exist";
-          hasErrors = true;
-        }
-      }
-    }
+    // for (let idx = 0; idx < state.tempUserDetails.address.length; idx++) {
+    //   const addr = state.tempUserDetails.address[idx];
+    //   if (!addr.trim()) {
+    //     newErrors[`address-${idx}`] = 'addressEmpty';
+    //     hasErrors = true;
+    //   } else {
+    //     const isValid = await validateAddressWithAPI(addr);
+    //     if (!isValid) {
+    //       newErrors[`address-${idx}`] = 'addressInvalid';
+    //       hasErrors = true;
+    //     }
+    //   }
+    // }
 
     if (
       state.tempUserDetails.address.length > 1 &&
       (state.tempUserDetails.primaryAddressIndex === undefined ||
         state.tempUserDetails.primaryAddressIndex === null)
     ) {
-      return rejectWithValue("Please select a primary address.");
+      return rejectWithValue('selectPrimary');
     }
 
     if (hasErrors) {
       dispatch(setErrors(newErrors));
-      return rejectWithValue("Validation errors occurred.");
+      return rejectWithValue('validationError');
     }
 
     dispatch(setUserDetails(state.tempUserDetails));
-    localStorage.setItem("userDetails", JSON.stringify(state.tempUserDetails));
+    localStorage.setItem('userDetails', JSON.stringify(state.tempUserDetails));
     dispatch(setEditing(false));
     dispatch(setPasswordVisible(false));
     return true;
   }
-);
+)
 
 export const {
   setUserDetails,
@@ -147,8 +148,6 @@ export const {
   updateAddress,
   setPrimaryAddress
 } = accountSettingsSlice.actions;
-
-
 
 export const defaultUserDetails = defaultDetails;
 export default accountSettingsSlice.reducer;

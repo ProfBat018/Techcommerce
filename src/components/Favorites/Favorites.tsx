@@ -6,15 +6,22 @@ import {
   selectFavorites,
   selectFavoritesLoaded,
   removeFavorite,
+  addToFavoritesStorage,
 } from "@/store/favoritesSlice";
 import { addToCart } from "@/store/cartSlice";
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
 
 const Favorites: React.FC = () => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const favorites = useAppSelector(selectFavorites);
   const isLoaded = useAppSelector(selectFavoritesLoaded);
+
+  const [mounted, setMounted] = useState(false);
   const [removingIds, setRemovingIds] = useState<number[]>([]);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const saved = localStorage.getItem("favorites");
@@ -31,9 +38,9 @@ const Favorites: React.FC = () => {
 
   useEffect(() => {
     if (isLoaded) {
-      localStorage.setItem("favorites", JSON.stringify(favorites));
+      dispatch(addToFavoritesStorage(favorites));
     }
-  }, [favorites, isLoaded]);
+  }, [favorites, isLoaded, dispatch]);
 
   const handleRemove = (id: number) => {
     setRemovingIds((prev) => [...prev, id]);
@@ -49,28 +56,32 @@ const Favorites: React.FC = () => {
 
   return (
     <div className={styles.favoritesContainer}>
-      <h1 className={styles.h1}>Your Favorites</h1>
+      {mounted && <h1 className={styles.h1}>{t("favorites.title")}</h1>}
+
       {favorites.length > 0 ? (
         <div className={styles.favoriteList}>
           {favorites.map((product) => (
-            <div key={product.id} className={styles.favoriteItem}>
-              <Image src={product.image} alt={product.name} width={160} height={150} />
+            <div
+              key={product.id}
+              className={`${styles.favoriteItem} ${removingIds.includes(product.id) ? styles.removing : ""}`}
+            >
+              <Image src={product.image} alt={product.name} width={160} height={150} className={styles.image} />
               <h3>{product.name}</h3>
-              <p>${product.price.toFixed(2)}</p>
-              <p>{product.description}</p>
+              <p className={styles.price}>${product.price.toFixed(2)}</p>
+              <p className={styles.description}>{product.description}</p>
               <div className={styles.buttonGroup}>
                 <button onClick={() => handleRemove(product.id)} className={styles.removeButton}>
-                  Remove
+                  {t("favorites.remove")}
                 </button>
                 <button onClick={() => handleAddToCart(product)} className={styles.addToCartBtn}>
-                  Add to Cart
+                  {t("favorites.addToCart")}
                 </button>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <p className={styles.empty}>You have no favorite products yet.</p>
+        mounted && <p className={styles.empty}>{t("favorites.empty")}</p>
       )}
     </div>
   );

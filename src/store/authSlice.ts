@@ -30,7 +30,7 @@ export const loginAsync = createAsyncThunk(
       return token;
     } catch (error: any) {
       return thunkAPI.rejectWithValue(
-        error.response?.data?.message || "Login failed"
+        error.response?.data?.message || "auth.loginFailed"
       );
     }
   }
@@ -55,7 +55,7 @@ export const registerAsync = createAsyncThunk(
       return token;
     } catch (error: any) {
       return thunkAPI.rejectWithValue(
-        error.response?.data?.message || "Registration failed"
+        error.response?.data?.message || "auth.registrationFailed"
       );
     }
   }

@@ -30,9 +30,10 @@ export interface AddressResponse {
 export interface UserInfoResponse {
   username: string;
   email: string;
-  avatarPath: string;
+  avatarUrl: string;
   roles: string[];
 }
+
 export interface CardResponse {
   id: string;
   cardHolder: string;

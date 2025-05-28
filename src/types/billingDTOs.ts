@@ -18,3 +18,7 @@ export interface UpdateCardRequest {
   cvv: string;
   isDefault: boolean;
 }
+
+export interface SetAsPrimaryRequest {
+  cardId: string;
+}

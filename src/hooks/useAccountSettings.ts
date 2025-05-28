@@ -19,6 +19,7 @@ import {
 import imageCompression from "browser-image-compression";
 import Swal from "sweetalert2";
 import { getProfile } from "@/services/authService";
+import { useTranslation } from "react-i18next";
 
 const LOCAL_STORAGE_KEY = "userDetails";
 
@@ -27,6 +28,7 @@ type FieldName = "name" | "email" | "password" | "address";
 type ValidationValue = string | AddressUpdate;
 
 export const useAccountSettings = () => {
+  const { t } = useTranslation();
   const state = useAppSelector((state) => state.accountSettings);
   const dispatch = useAppDispatch();
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -48,7 +50,7 @@ export const useAccountSettings = () => {
         dispatch(setUserDetails(formattedUser));
         dispatch(setTempUserDetails(formattedUser));
       } catch (err) {
-        console.error("Ошибка загрузки профиля:", err);
+        console.error("Profile load error:", err);
       } finally {
         dispatch(setLoaded(true));
       }
@@ -79,32 +81,31 @@ export const useAccountSettings = () => {
   }, [state.isMenuOpen, dispatch]);
 
   const validateField = (name: FieldName, value: ValidationValue): string => {
-    const val = typeof value === "object" && value !== null ? value.value : value;
+    const val = typeof value === "object" ? value.value : value;
     let error = "";
 
     if (name === "name") {
-      if (!val.trim()) error = "Name is required";
-      else if (!/^[A-Za-z\s]+$/.test(val)) error = "Name should not contain numbers or symbols";
-      else if (val.length <= 2) error = "Name should be more than 2 characters";
+      if (!val.trim()) error = t("validation.nameRequired");
+      else if (!/^[A-Za-z\s]+$/.test(val)) error = t("validation.nameInvalid");
+      else if (val.length <= 2) error = t("validation.nameTooShort");
     }
 
     if (name === "email") {
-      if (!val.trim()) error = "Email is required";
-      else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val))
-        error = "Enter a valid email address";
+      if (!val.trim()) error = t("validation.emailRequired");
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))
+        error = t("validation.emailInvalid");
     }
 
     if (name === "password") {
-      if (!val) error = "Password is required";
-      else if (
-        !/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]).{8,}$/.test(val)
-      )
-        error = "Password must be at least 8 characters, include an uppercase, lowercase, number & symbol";
+      if (!val) error = t("validation.passwordRequired");
+      else if (!/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]).{8,}$/.test(val))
+        error = t("validation.passwordWeak");
     }
 
     if (name === "address") {
-      if (!val.trim()) error = "Address cannot be empty";
-      else if (!/^([A-Za-z0-9\s,.'-]{5,})$/.test(val)) error = "Enter a valid address (min 5 characters, letters, numbers, spaces, ,.'-)";
+      if (!val.trim()) error = t("validation.addressRequired");
+      else if (!/^([A-Za-z0-9\s,.'-]{5,})$/.test(val))
+        error = t("validation.addressInvalid");
     }
 
     return error;
@@ -128,7 +129,7 @@ export const useAccountSettings = () => {
 
   const handleImageChange = async (file: File) => {
     if (!file || file.type !== "image/png") {
-      alert("Please upload a valid PNG image.");
+      alert(t("validation.pngOnly"));
       return;
     }
 
@@ -145,7 +146,7 @@ export const useAccountSettings = () => {
       dispatch(setMenuOpen(false));
     } catch (err) {
       console.error("Image compression failed:", err);
-      alert("Failed to process image. Try a smaller PNG.");
+      alert(t("validation.imageError"));
     }
   };
 
@@ -170,8 +171,8 @@ export const useAccountSettings = () => {
     ) {
       Swal.fire({
         icon: "warning",
-        title: "Primary address not set",
-        text: "Please select a primary address before saving.",
+        title: t("validation.primaryAddressTitle"),
+        text: t("validation.primaryAddressText"),
         confirmButtonColor: "#024455",
       });
       return;
@@ -183,8 +184,8 @@ export const useAccountSettings = () => {
     ) {
       Swal.fire({
         icon: "error",
-        title: "Address Required",
-        text: "Please provide a valid address before saving.",
+        title: t("validation.addressMissingTitle"),
+        text: t("validation.addressMissingText"),
         confirmButtonColor: "#024455",
       });
       return;
@@ -194,8 +195,8 @@ export const useAccountSettings = () => {
       dispatch(setErrors(newErrors));
       Swal.fire({
         icon: "error",
-        title: "Validation Error",
-        text: "Please correct the highlighted errors before saving.",
+        title: t("validation.errorTitle"),
+        text: t("validation.errorText"),
         confirmButtonColor: "#024455",
       });
       return;
@@ -208,21 +209,21 @@ export const useAccountSettings = () => {
 
     Swal.fire({
       icon: "success",
-      title: "Changes Saved!",
-      text: "Your profile has been updated successfully.",
+      title: t("validation.saveSuccessTitle"),
+      text: t("validation.saveSuccessText"),
       confirmButtonColor: "#024455",
     });
   };
 
   const resetToDefault = () => {
     Swal.fire({
-      title: "Are you sure?",
-      text: "This will reset your profile to default values.",
+      title: t("validation.resetConfirmTitle"),
+      text: t("validation.resetConfirmText"),
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#024455",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, reset it!",
+      confirmButtonText: t("validation.resetConfirmButton"),
     }).then((result) => {
       if (result.isConfirmed) {
         dispatch(setTempUserDetails(defaultUserDetails));
@@ -232,8 +233,8 @@ export const useAccountSettings = () => {
         localStorage.removeItem("profileImage");
         Swal.fire({
           icon: "info",
-          title: "Reset Successful",
-          text: "Your profile has been reset to default values.",
+          title: t("validation.resetConfirmed"),
+          text: t("validation.resetSuccess"),
           confirmButtonColor: "#024455",
         });
       }

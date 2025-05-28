@@ -1,39 +1,60 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { FaTrashAlt, FaBell, FaPlus, FaBroom } from "react-icons/fa";
 import styles from "./Notifications.module.css";
+import { useTranslation } from "react-i18next";
+
+type NotificationType = "success" | "info" | "warning" | "error";
 
 interface Notification {
   id: number;
   message: string;
-  type: "success" | "info" | "warning" | "error";
+  type: NotificationType;
   timestamp: string;
 }
 
 const LOCAL_STORAGE_KEY = "userNotifications";
 
+// ✅ Type guard для безопасного чтения localStorage
+const isValidNotification = (item: any): item is Notification => {
+  const validTypes = ["success", "info", "warning", "error"];
+  return (
+    typeof item.id === "number" &&
+    typeof item.message === "string" &&
+    validTypes.includes(item.type) &&
+    typeof item.timestamp === "string"
+  );
+};
+
 const Notifications = () => {
+  const { t } = useTranslation();
   const [notifications, setNotifications] = useState<Notification[]>([]);
+
+  const defaultNotifications: Notification[] = useMemo(() => [
+    { id: 1, message: t("notificationsSection.default.shipped"), type: "success", timestamp: t("notificationsSection.timestamp.10min") },
+    { id: 2, message: t("notificationsSection.default.update"), type: "info", timestamp: t("notificationsSection.timestamp.1hour") },
+    { id: 3, message: t("notificationsSection.default.failed"), type: "error", timestamp: t("notificationsSection.timestamp.2hours") },
+    { id: 4, message: t("notificationsSection.default.offer"), type: "warning", timestamp: t("notificationsSection.timestamp.1day") },
+  ], [t]);
 
   useEffect(() => {
     const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (stored) {
       try {
-        setNotifications(JSON.parse(stored));
+        const parsed = JSON.parse(stored);
+        const validated: Notification[] = Array.isArray(parsed)
+          ? parsed.filter(isValidNotification)
+          : [];
+        setNotifications(validated);
       } catch {
-        console.warn("Invalid notifications data");
-        localStorage.removeItem(LOCAL_STORAGE_KEY);
+        console.warn("Invalid data, resetting to default");
+        setNotifications(defaultNotifications);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(defaultNotifications));
       }
     } else {
-      const defaultNotifications: Notification[] = [
-        { id: 1, message: "Your order has been shipped!", type: "success", timestamp: "10 mins ago" },
-        { id: 2, message: "New product updates available.", type: "info", timestamp: "1 hour ago" },
-        { id: 3, message: "Your payment failed. Please retry.", type: "error", timestamp: "2 hours ago" },
-        { id: 4, message: "Limited-time offer! Get 20% off.", type: "warning", timestamp: "1 day ago" },
-      ];
       setNotifications(defaultNotifications);
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(defaultNotifications));
     }
-  }, []);
+  }, [defaultNotifications]);
 
   const saveToLocalStorage = (data: Notification[]) => {
     setNotifications(data);
@@ -50,14 +71,14 @@ const Notifications = () => {
   };
 
   const handleAddTest = () => {
-    const types: Notification["type"][] = ["success", "info", "warning", "error"];
+    const types: NotificationType[] = ["success", "info", "warning", "error"];
     const randomType = types[Math.floor(Math.random() * types.length)];
 
     const newNotification: Notification = {
       id: Date.now(),
-      message: `Test ${randomType} notification`,
+      message: t(`notificationsSection.test.${randomType}`),
       type: randomType,
-      timestamp: "Just now",
+      timestamp: t("notificationsSection.timestamp.now"),
     };
 
     const updated = [newNotification, ...notifications];
@@ -67,21 +88,21 @@ const Notifications = () => {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.h1}><FaBell style={{ marginRight: "8px" }} /> Notifications</h1>
-        <p className={styles.p}>Manage your notifications here.</p>
+        <h1 className={styles.h1}><FaBell style={{ marginRight: "8px" }} /> {t("notificationsSection.title")}</h1>
+        <p className={styles.p}>{t("notificationsSection.description")}</p>
         <div className={styles.actions}>
           <button className={styles.addButton} onClick={handleAddTest}>
-            <FaPlus /> Add Test
+            <FaPlus /> {t("notificationsSection.add")}
           </button>
           <button className={styles.clearButton} onClick={handleClearAll}>
-            <FaBroom /> Clear All
+            <FaBroom /> {t("notificationsSection.clear")}
           </button>
         </div>
       </div>
 
       <div className={styles.notificationsList}>
         {notifications.length === 0 ? (
-          <p className={styles.noNotifications}>No new notifications.</p>
+          <p className={styles.noNotifications}>{t("notificationsSection.empty")}</p>
         ) : (
           notifications.map((notif) => (
             <div key={notif.id} className={`${styles.notification} ${styles[notif.type]}`}>

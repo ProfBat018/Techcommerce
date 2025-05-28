@@ -1,8 +1,16 @@
 import React from "react";
 import Favorites from "@/components/Favorites/Favorites";
 import NavBar from "@/components/NavBar/NavBar";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { GetStaticProps } from "next";
 
-const Favorite: React.FC = () => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
+const FavoritePage: React.FC = () => {
   return (
     <div>
       <NavBar/>
@@ -11,4 +19,4 @@ const Favorite: React.FC = () => {
   );
 };
 
-export default Favorite;
+export default FavoritePage;

@@ -3,8 +3,11 @@ import React, { useEffect, useState } from 'react';
 import OrderDetails from '@/components/OrderDetails/OrderDetails';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setOrder, updateDeliveryStep } from '@/store/orderSlice';
+import { useTranslation } from "react-i18next";
 
 const Orders: React.FC = () => {
+  const { t } = useTranslation();
+
   const dispatch = useAppDispatch();
   const order = useAppSelector((state) => state.order);
   const [currentStep, setCurrentStep] = useState(0)
@@ -35,20 +38,20 @@ const Orders: React.FC = () => {
         },
       ],
       delivery: {
-        address: '123 Main St, Baku, Azerbaijan',
-        method: 'Express Delivery',
-        expectedDate: '2025-03-20',
+        address: t("order.deliveryAddress"),
+        method: t("order.deliveryMethod"),
+        expectedDate: t("order.expectedDate"),
         steps: [
-          { title: 'Order Placed', description: 'We received your order.', completed: true },
-          { title: 'Processing', description: 'Packing and preparing your items.', completed: true },
-          { title: 'Shipped', description: 'Your order is on the way.', completed: false },
-          { title: 'Out for Delivery', description: 'Courier is delivering your order.', completed: false },
-          { title: 'Delivered', description: 'Order delivered to your address.', completed: false }
+          { title: t("deliverySteps.placed.title"), description: t("deliverySteps.placed.desc"), completed: true },
+      { title: t("deliverySteps.processing.title"), description: t("deliverySteps.processing.desc"), completed: true },
+      { title: t("deliverySteps.shipped.title"), description: t("deliverySteps.shipped.desc"), completed: false },
+      { title: t("deliverySteps.out.title"), description: t("deliverySteps.out.desc"), completed: false },
+      { title: t("deliverySteps.done.title"), description: t("deliverySteps.done.desc"), completed: false }
         ]
       }
     }));
     
-  }, [dispatch]);
+  }, [dispatch, t]);
   
 
   useEffect(() => {
@@ -78,8 +81,7 @@ const Orders: React.FC = () => {
         orderDate={order.orderDate}
         totalPrice={order.totalPrice}
         products={order.products}
-        delivery={order.delivery}
-      />
+        delivery={order.delivery} discount={0} tax={0} deliveryFee={0}      />
     </div>
   );
 };

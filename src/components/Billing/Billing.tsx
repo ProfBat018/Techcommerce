@@ -16,7 +16,7 @@ import {
   clearBillingData,
 } from "@/store/billingSlice";
 import { useCards } from "@/hooks/useCards";
-import { addCard, deleteCard } from "@/services/billingService";
+import { addCard, deleteCard, setAsPrimary } from "@/services/billingService";
 import { AnimatePresence, motion } from "framer-motion";
 
 const BillingPageModern: React.FC = () => {
@@ -83,7 +83,10 @@ const BillingPageModern: React.FC = () => {
     const year = parseInt(expiryYear, 10);
     if (!month || month < 1 || month > 12) {
       newErrors.expiryMonth = "Month must be 01-12.";
-    } else if ((year === currentYear && month < currentMonth) || year < currentYear) {
+    } else if (
+      (year === currentYear && month < currentMonth) ||
+      year < currentYear
+    ) {
       newErrors.expiryMonth = "Card expired.";
     }
     if (!expiryYear || expiryYear.length !== 2 || year < currentYear) {
@@ -101,8 +104,8 @@ const BillingPageModern: React.FC = () => {
     if (!validateForm()) return;
 
     const sanitizedNumber = cardNumber.replace(/\s+/g, "");
-    const isDuplicate = cards.some(card =>
-      card.last4 && sanitizedNumber.endsWith(card.last4)
+    const isDuplicate = cards.some(
+      (card) => card.last4 && sanitizedNumber.endsWith(card.last4)
     );
 
     if (isDuplicate) {
@@ -133,11 +136,27 @@ const BillingPageModern: React.FC = () => {
     }
   };
 
+  const handleSetPrimary = async (cardId: string) => {
+    try {
+      const result = await setAsPrimary({ cardId });
+      if (result.isSuccess) {
+        toast.success("Card set as primary.");
+        await mutateCards(); // обновляем список
+      } else {
+        toast.error(result.message || "Failed to set as primary.");
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Something went wrong.");
+    }
+  };
+
   const handleDeleteCard = async (cardId: string) => {
     try {
       const result = await deleteCard({ cardId });
       if (result.isSuccess) {
-        toast.success("The card was successfully removed.", { autoClose: 1500 });
+        toast.success("The card was successfully removed.", {
+          autoClose: 1500,
+        });
         await mutateCards();
       } else throw new Error(result.message || "Failed to delete");
     } catch (err: any) {
@@ -153,23 +172,124 @@ const BillingPageModern: React.FC = () => {
   };
 
   const formatCardNumber = (value: string): string => {
-    return value.replace(/\D/g, "").replace(/(.{4})/g, "$1 ").trim();
+    return value
+      .replace(/\D/g, "")
+      .replace(/(.{4})/g, "$1 ")
+      .trim();
   };
 
   return (
     <div className={styles.container}>
       <ToastContainer position="top-right" />
       <h1 className={styles.h1}>Billing</h1>
-      <p className={styles.p}>Securely manage your card and billing details below.</p>
+      <p className={styles.p}>
+        Securely manage your card and billing details below.
+      </p>
 
       <div className={styles.actions}>
-        <button className={styles.saveButton} onClick={() => setShowForm(prev => !prev)}>
+        <button
+          className={styles.saveButton}
+          onClick={() => setShowForm((prev) => !prev)}
+        >
           {showForm ? "Hide Form" : "Add New Card"}
         </button>
       </div>
 
       <AnimatePresence>
-        {/* Form markup unchanged */}
+        {showForm && (
+          <motion.div
+            className={styles.visualCardForm}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto", scale: 1.05 }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <input
+              className={styles.input}
+              placeholder="First Name"
+              value={firstName}
+              onChange={(e) => dispatch(setFirstName(e.target.value))}
+            />
+            {errors.firstName && (
+              <span className={styles.error}>{errors.firstName}</span>
+            )}
+
+            <input
+              className={styles.input}
+              placeholder="Last Name"
+              value={lastName}
+              onChange={(e) => dispatch(setLastName(e.target.value))}
+            />
+            {errors.lastName && (
+              <span className={styles.error}>{errors.lastName}</span>
+            )}
+
+            <input
+              className={styles.input}
+              placeholder="Card Number"
+              value={cardNumber}
+              onChange={(e) =>
+                dispatch(setCardNumber(formatCardNumber(e.target.value)))
+              }
+              maxLength={19}
+            />
+            {errors.cardNumber && (
+              <span className={styles.error}>{errors.cardNumber}</span>
+            )}
+
+            <div className={styles.row}>
+              <input
+                className={styles.input}
+                placeholder="MM"
+                maxLength={2}
+                value={expiryMonth}
+                onChange={(e) => dispatch(setExpiryMonth(e.target.value))}
+              />
+              <input
+                className={styles.input}
+                placeholder="YY"
+                maxLength={2}
+                value={expiryYear}
+                onChange={(e) => dispatch(setExpiryYear(e.target.value))}
+              />
+            </div>
+            {(errors.expiryMonth || errors.expiryYear) && (
+              <span className={styles.error}>
+                {errors.expiryMonth || errors.expiryYear}
+              </span>
+            )}
+
+            <input
+              className={styles.input}
+              placeholder="CVV"
+              maxLength={3}
+              value={isCvvFocused ? cvv : "*".repeat(cvv.length)}
+              onFocus={() => dispatch(setIsCvvFocused(true))}
+              onBlur={() => dispatch(setIsCvvFocused(false))}
+              onChange={handleCvvChange}
+            />
+            {errors.cvv && <span className={styles.error}>{errors.cvv}</span>}
+
+            <label className={styles.checkboxLabel}>
+              <span className={styles.customCheckboxWrapper}>
+                <input
+                  type="checkbox"
+                  checked={isDefault}
+                  onChange={(e) => dispatch(setIsDefault(e.target.checked))}
+                  className={styles.customCheckbox}
+                />
+                <span className={styles.checkmark}></span>
+              </span>
+              Make this card default
+            </label>
+
+            <div className={styles.actions}>
+              <button className={styles.saveButton} onClick={handleSave}>
+                Add Card
+              </button>
+            </div>
+          </motion.div>
+        )}
       </AnimatePresence>
 
       {isLoading ? (
@@ -179,15 +299,29 @@ const BillingPageModern: React.FC = () => {
       ) : (
         <div className={styles.savedCards}>
           {cards.map((card) => (
-            <div key={card.id} className={styles.visualCard} data-primary={card.isDefault}>
-              <div className={styles.cardNumber}>**** **** **** {card.last4}</div>
+            <div
+              key={card.id}
+              className={styles.visualCard}
+              data-primary={card.isDefault}
+            >
+              <div className={styles.cardNumber}>
+                **** **** **** {card.last4}
+              </div>
               <div className={styles.visualCardRow}>
                 <div className={styles.cardHolder}>{card.cardHolder}</div>
               </div>
-              <button className={styles.primaryButton}>
+              <button
+                className={styles.primaryButton}
+                onClick={() => handleSetPrimary(card.id)}
+              >
                 {card.isDefault ? "Primary ✓" : "Set as Primary"}
               </button>
-              <button className={styles.deleteButton} onClick={() => handleDeleteCard(card.id)}>Delete</button>
+              <button
+                className={styles.deleteButton}
+                onClick={() => handleDeleteCard(card.id)}
+              >
+                Delete
+              </button>
             </div>
           ))}
         </div>

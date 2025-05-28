@@ -34,10 +34,14 @@ const favoritesSlice = createSlice({
       state.items = action.payload;
       state.isLoaded = true;
     },
+    addToFavoritesStorage(state, action: PayloadAction<Product[]>) {
+      localStorage.setItem("favorites", JSON.stringify(action.payload));
+    }
+    
   },
 });
 
-export const { addFavorite, removeFavorite, loadFavorites } = favoritesSlice.actions;
+export const { addFavorite, removeFavorite, loadFavorites, addToFavoritesStorage } = favoritesSlice.actions;
 export const selectFavorites = (state: RootState) => state.favorites.items;
 export const selectFavoritesLoaded = (state: RootState) => state.favorites.isLoaded;
 export default favoritesSlice.reducer;

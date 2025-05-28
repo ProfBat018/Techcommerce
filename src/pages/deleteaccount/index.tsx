@@ -2,8 +2,16 @@ import React from "react";
 import NavBar from "@/components/NavBar/NavBar";
 import AccountLayout from "@/Layout/AccountLayout/AccountLayout";
 import DeleteAccount from "@/components/DeleteAccount/DeleteAccount";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { GetStaticProps } from "next";
 
-const deleteaccount: React.FC = () => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
+const DeleteAccountPage: React.FC = () => {
   return (
     <div>
       <NavBar/>
@@ -14,4 +22,4 @@ const deleteaccount: React.FC = () => {
   );
 };
 
-export default deleteaccount;
+export default DeleteAccountPage;

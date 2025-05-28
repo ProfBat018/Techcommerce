@@ -1,7 +1,15 @@
 import React from "react";
 import CarouselNavbar from "@/components/CarouselNavBar//CarouselNavBar";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { GetStaticProps } from "next";
 
-const carouselNavbar: React.FC = () => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
+const CarouselNavbarPage: React.FC = () => {
   return (
     <div>
       <CarouselNavbar />
@@ -9,4 +17,4 @@ const carouselNavbar: React.FC = () => {
   );
 };
 
-export default carouselNavbar;
+export default CarouselNavbarPage;

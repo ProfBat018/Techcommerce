@@ -1,15 +1,22 @@
 import React from "react";
 import NavBar from "@/components/NavBar/NavBar";
-import AccountLayout from "@/Layout/AccountLayout/AccountLayout";
 import Contact from "@/components/Contact/Contact";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { GetStaticProps } from "next";
 
-const logout: React.FC = () => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale ?? "en", ["common"])),
+  },
+});
+
+const ContactPage: React.FC = () => {
   return (
     <div>
-      <NavBar/>
-        <Contact/>
+      <NavBar />
+      <Contact />
     </div>
   );
 };
 
-export default logout;
+export default ContactPage;

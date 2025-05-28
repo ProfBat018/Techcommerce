@@ -124,8 +124,24 @@ const initialState: ProductsState = {
         "/images/air-sg.jpg",
       ],
     },
+      {
+        id: 8,
+        name: "Imac",
+        price: 999.99,
+        image: "/images/6515350d907e1d1894347c6d-apple-imac-all-in-one-desktop-27-inch.jpg",
+        description: "High-quality sound",
+        additionalImages: [
+          "/images/6515350d907e1d1894347c6d-apple-imac-all-in-one-desktop-27-inch.jpg",
+          "/images/imac-og-202410_GEO_AE.jpeg",
+          "/images/Imac.jpeg",
+          "/images/Apple-iMac-M4-25.jpg.webp"
+        ],
+      },
+      
   ],
-};
+};   
+
+
 
 const productsSlice = createSlice({
   name: "products",
