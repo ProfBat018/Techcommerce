@@ -7,10 +7,10 @@ namespace ControllerFirst.Services.Interfaces;
 public interface ICardService
 {
     public Task<CardResponse> CreateCardAsync(ClaimsPrincipal userClaimsPrincipal, CreateCardRequest request);
-    public Task<CardResponse> UpdateCardAsync (ClaimsPrincipal userClaimsPrincipal,UpdateCardRequest request);
     public Task<CardResponse> DeleteCardAsync(ClaimsPrincipal userClaimsPrincipal,DeleteCardRequest request);
+    public Task<CardResponse> SetAsPrimaryAsync(ClaimsPrincipal useClaimsPrincipal, SetAsPrimaryRequest request);
     
-    public Task<CardResponse> GetCardAsync(string cardId);
+    public Task<List<CardResponse>> GetCardsAsync(ClaimsPrincipal userClaimsPrincipal);
     
     
     

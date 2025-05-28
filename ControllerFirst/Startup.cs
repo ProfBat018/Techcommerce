@@ -151,16 +151,21 @@ public class Startup
     public void Configure(WebApplication app)
     {
         app.UseCors("DefaultPolicy");
-
+        
         app.UseMiddleware<JwtRefreshMiddleware>();
+        
         app.UseAuthentication();
+
         app.UseAuthorization();
-
+        
         app.UseHttpsRedirection();
-
+        
         app.MapControllers();
+        
         app.MapHub<UserNotificationHub>("/hubs/notification");
+        
         app.MapOpenApi();
+        
         app.MapScalarApiReference();
 
         // using (var scope = app.Services.CreateScope())

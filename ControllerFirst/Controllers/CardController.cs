@@ -22,7 +22,9 @@ public class CardController : ControllerBase
     [HttpGet("All")]
     public async Task<IActionResult> GetCardsAsync()
     {
-        throw new NotImplementedException();
+        var res = await _cardService.GetCardsAsync(User);
+        
+        return Ok(Result<List<CardResponse>>.Success(res, "Cards retrieved successfully"));
     }
 
 
@@ -42,11 +44,12 @@ public class CardController : ControllerBase
         return Ok(Result<CardResponse>.Success(res, "Card deleted successfully"));
     }
 
-    [HttpPost("Update")]
-    public async Task<IActionResult> UpdateCardAsync([FromBody] UpdateCardRequest request)
+    [HttpPost("SetAsPrimary")]
+    public async Task<IActionResult> SetAsPrimaryAsync([FromBody] SetAsPrimaryRequest request)
     {
-        var res = await _cardService.UpdateCardAsync(User, request);
+        var res = await _cardService.SetAsPrimaryAsync(User, request);
         
-        return Ok(Result<CardResponse>.Success(res, "Card updated successfully"));
+        return Ok(Result<CardResponse>.Success(res, "Card set as primary successfully"));
     }
+   
 }
