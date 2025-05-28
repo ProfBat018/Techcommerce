@@ -1,0 +1,354 @@
+{
+    "home": "Home",
+    "products": "Products",
+    "search": "Search",
+    "language": "Language",
+    "language_en": "English",
+    "language_ru": "Russian",
+    "language_az": "Azerbaijani",
+    "profile": "Profile",
+    "change": "Change",
+    "deliveryAddresses": "Delivery Addresses",
+    "success": "Message sent successfully!",
+    "billing": "Billing",
+    "addAddress": {
+      "title": "Add Address",
+      "country": "Country",
+      "city": "City",
+      "street": "Street",
+      "zipCode": "ZIP Code",
+      "default": "Default Address",
+      "cancel": "Cancel",
+      "save": "Save",
+      "success": "Address added",
+      "error": "Failed to add address"
+    },
+    "primary": "Primary",
+    "loadingProfile": "Loading profile",
+    "orders": "Orders",
+    "notifications": "Notifications",
+    "accountSettings": "Account Settings",
+    "deleteAccountSection": {
+      "title": "Delete Account",
+      "confirmText": "Are you sure you want to delete your account? This action is irreversible.",
+      "checkboxLabel": "I confirm that I want to delete my account.",
+      "deleteButton": "Delete My Account",
+      "deleting": "Deleting...",
+      "loading": "Loading account data..."
+    },
+    "billingForm": {
+      "title": "Billing",
+      "description": "Securely manage your card and billing details below.",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "cardNumber": "Card Number",
+      "addCard": "Add Card",
+      "primary": "Primary ✓",
+      "setPrimary": "Set as Primary",
+      "delete": "Delete",
+      "firstNamePlaceholder": "First Name",
+      "lastNamePlaceholder": "Last Name",
+      "cardNumberPlaceholder": "Card Number",
+      "monthPlaceholder": "MM",
+      "yearPlaceholder": "YY",
+      "cvvPlaceholder": "CVV"
+    },
+    "cart": {
+      "title": "Your Cart",
+      "loading": "Loading cart...",
+      "price": "Price",
+      "subtotal": "Subtotal",
+      "totalPrice": "Total Price",
+      "checkout": "Checkout",
+      "empty": "Your cart is empty.",
+      "cardAddedTitle": "Card added",
+      "cardAddedText": "Cart successfully saved"
+
+    },
+    "checkout": {
+      "title": "Checkout",
+      "shippingAddress": "Shipping Address",
+      "paymentMethod": "Payment Method",
+      "promoCode": "Promo Code",
+      "enterPromo": "Enter a Promo Code",
+      "apply": "Apply",
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "total": "Total",
+      "purchase": "Purchase",
+      "deliveryAddress": "221B Baker Street, W1U 8ED",
+      "deliveryLocation": "London, United Kingdom"
+    },
+    "contactSection": {
+      "getInTouch": "Get In Touch",
+      "description": "Feel free to ask us any questions or send your feedback!",
+      "yourName": "Your Name",
+      "yourEmail": "Your Email",
+      "yourMessage": "Your Message",
+      "sendMessage": "Send Message",
+      "contactDetails": "Contact Details",
+      "address": "123 Street, City, Country",
+      "phone": "+123 456 7890",
+      "email": "contact@domain.com"
+    },
+    
+    "favorites": {
+      "title": "Your Favorites",
+      "remove": "Remove",
+      "addToCart": "Add to Cart",
+      "empty": "You have no favorite products yet."
+    },
+    "footer": {
+      "copyright": "© 2024 eCommerce Inc. All rights reserved."
+    },
+    "avatar": {
+      "title": "Change Avatar",
+      "cancel": "Cancel",
+      "upload": "Upload",
+      "success": "Avatar updated",
+      "error": "Failed to upload avatar"
+    },
+   "signin": {
+  "title": "Sign In",
+  "username": "Username",
+  "password": "Password",
+  "submit": "Sign In",
+  "noAccount": "Don't have an account?",
+  "signup": "Sign Up",
+  "back": "Back",
+  "success": "Successfully signed in",
+  "error": "Sign in error"
+},
+"signup": {
+  "title": "Sign Up",
+  "button": "Sign Up",
+  "registering": "Registering...",
+  "alreadyAccount": "Already have an account?",
+  "signIn": "Sign In",
+  "back": "Back",
+  "fields": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password"
+  },
+  "success": "Registration successful",
+  "errors": {
+    "firstNameRequired": "First name is required",
+    "firstNameInvalid": "First name must not contain numbers or symbols",
+    "firstNameShort": "First name must be more than 2 characters",
+    "lastNameRequired": "Last name is required",
+    "lastNameInvalid": "Last name must not contain numbers or symbols",
+    "lastNameShort": "Last name must be more than 2 characters",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Please enter a valid email",
+    "passwordRequired": "Password is required",
+    "passwordWeak": "Password must be at least 8 characters long, including uppercase, lowercase, numbers, and special characters",
+    "confirmPasswordRequired": "Confirm password is required",
+    "passwordMismatch": "Passwords do not match",
+    "fixValidation": "Please fix validation errors"
+  }
+},
+    "validation": {
+      "nameRequired": "Name is required",
+      "nameInvalid": "Name should not contain numbers or symbols",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Password is required",
+      "passwordWeak": "Password must be at least 8 characters, include an uppercase, lowercase, number & symbol",
+      "addressRequired": "Address cannot be empty",
+      "addressInvalid": "Enter a valid address (min 5 characters)",
+      "errorTitle": "Validation Error",
+      "errorText": "Please correct the highlighted errors before saving.",
+      "addressMissingTitle": "Address Required",
+      "addressMissingText": "Please provide a valid address before saving.",
+      "primaryAddressTitle": "Primary address not set",
+      "primaryAddressText": "Please select a primary address before saving.",
+      "resetSuccess": "Your profile has been reset to default values.",
+      "resetConfirmed": "Reset Successful",
+      "resetConfirmText": "This will reset your profile to default values.",
+      "resetConfirmButton": "Yes, reset it!",
+      "nameTooShort": "First name must be at least 3 characters long",
+      "cardNumberInvalid": "Invalid card number",
+      "invalidMonth": "Month must be between 01 and 12",
+      "cardExpired": "Card has expired",
+      "invalidYear": "Invalid expiry year",
+      "cvvInvalid": "CVV must be 3 digits"
+    },
+    "delete": {
+      "confirmTitle": "Are you sure?",
+      "confirmText": "This action cannot be undone. Your account will be permanently deleted.",
+      "confirmButton": "Yes, delete it",
+      "successTitle": "Account deleted",
+      "successText": "Your account has been permanently deleted.",
+      "error": "An error occurred while deleting the account."
+    },
+    "verifyEmail": {
+      "greeting": "Dear {{name}}!",
+      "instructions": "Please verify your email by clicking below. So you can access all the features of our platform.",
+      "verifyButton": "Verify email",
+      "contact": "If you have any questions/issues regarding the process, feel free to contact us at",
+      "terms": "Terms of use | Privacy Policy"
+    },
+    "order": {
+      "thankYou": "Thank you for your order!",
+      "placedOn": "Order placed on",
+      "orderSummary": "Order Summary",
+      "orderNumber": "Order Number",
+      "deliveryDetails": "Delivery Details",
+      "address": "Address",
+      "method": "Method",
+      "expectedDate": "March 20, 2025",
+      "paymentInfo": "Payment Info",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "tax": "GST (18%)",
+      "deliveryCharges": "Delivery Charges",
+      "totalPaid": "Total Paid",
+      "qty": "Qty",
+      "free": "Free",
+      "deliveryAddress": "123 Main St, Baku, Azerbaijan",
+      "deliveryMethod": "Express Delivery"
+    },
+    "deliverySteps": {
+      "placed": {
+        "title": "Order Placed",
+        "desc": "We received your order."
+      },
+      "processing": {
+        "title": "Processing",
+        "desc": "Packing and preparing your items."
+      },
+      "shipped": {
+        "title": "Shipped",
+        "desc": "Your order is on the way."
+      },
+      "out": {
+        "title": "Out for Delivery",
+        "desc": "Courier is delivering your order."
+      },
+      "done": {
+        "title": "Delivered",
+        "desc": "Order delivered to your address."
+      }
+    },
+    "product": {
+      "addToCart": "Add to Cart",
+      "addFavorite": "Add to favorites",
+      "removeFavorite": "Remove from favorites",
+      "characteristics": "Specifications",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "display": "Display",
+      "memory": "Memory",
+      "processor": "Processor",
+      "color": "Color",
+      "condition": "Condition",
+      "delivery": "Delivery",
+      "deliveryInfo": "Free delivery across Azerbaijan within 2–3 business days.",
+      "guarantee": "Guarantee",
+      "guaranteeInfo": "Return within 14 days. 1-year manufacturer warranty.",
+      "rateAndComment": "Rate and Comment",
+      "submitReview": "Submit Review",
+      "reviewSubmitted": "Your review has been submitted!",
+      "reviewError": "Please provide a rating and comment.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "reviews": "Reviews",
+      "hideReviews": "Hide Reviews",
+      "showReviews": "Show Reviews",
+      "added": "Added!",
+      "similarProducts": "Similar Products",
+      "loading": "Loading product...",
+      "leaveComment": "Leave comment please "
+    },
+      "categories": {
+        "Electronics": "Electronics",
+        "Accessories": "Accessories",
+        "Office Equipment": "Office Equipment",
+        "Components": "Components",
+        "subcategories": {
+          "Smartphones": "Smartphones",
+          "Laptops": "Laptops",
+          "Tablets": "Tablets",
+          "Smartwatches": "Smartwatches",
+          "Gaming Consoles": "Gaming Consoles",
+          "Headphones": "Headphones",
+          "Bluetooth Speakers": "Bluetooth Speakers",
+          "TVs & Monitors": "TVs & Monitors",
+          "Cameras & Drones": "Cameras & Drones",
+          "Wearable Tech": "Wearable Tech",
+          "Smart Home Devices": "Smart Home Devices",
+    
+          "Chargers & Cables": "Chargers & Cables",
+          "Phone Cases": "Phone Cases",
+          "Laptop Bags & Sleeves": "Laptop Bags & Sleeves",
+          "Screen Protectors": "Screen Protectors",
+          "USB Hubs": "USB Hubs",
+          "Stands & Holders": "Stands & Holders",
+          "Power Banks": "Power Banks",
+          "Styluses": "Styluses",
+          "Mounts & Tripods": "Mounts & Tripods",
+    
+          "Printers & Scanners": "Printers & Scanners",
+          "Laminators": "Laminators",
+          "Shredders": "Shredders",
+          "Projectors": "Projectors",
+          "Office Chairs": "Office Chairs",
+          "Desks": "Desks",
+          "Stationery": "Stationery",
+          "Telephones": "Telephones",
+          "Office Lighting": "Office Lighting",
+    
+          "Graphics Cards": "Graphics Cards",
+          "Processors (CPUs)": "Processors (CPUs)",
+          "Motherboards": "Motherboards",
+          "RAM (Memory)": "RAM (Memory)",
+          "Storage (HDD/SSD)": "Storage (HDD/SSD)",
+          "Cooling Systems": "Cooling Systems",
+          "Power Supplies": "Power Supplies",
+          "Cases & Towers": "Cases & Towers",
+          "Internal Cables & Adapters": "Internal Cables & Adapters"
+        }
+      },    
+    "sidebar": {
+      "loading": "Loading...",
+      "error": "Error: {{error}}",
+      "categories": "Categories",
+      "empty": "No categories available."
+    },
+    "rightSidebar": {
+    "title": "Sale 50%",
+    "timer": "{{days}}d / {{hours}}h / {{minutes}}m / {{seconds}}s"
+  },
+  "notificationsSection": {
+  "title": "Notifications",
+  "description": "Manage your notifications here.",
+  "add": "Add test",
+  "clear": "Clear all",
+  "empty": "No new notifications.",
+  "test": {
+    "success": "Test success notification",
+    "info": "Test info notification",
+    "warning": "Test warning notification",
+    "error": "Test error notification"
+  },
+  "default": {
+    "shipped": "Your order has been shipped!",
+    "update": "New product updates are available.",
+    "failed": "Payment failed. Please try again.",
+    "offer": "Limited offer! Get 20% off."
+  },
+  "timestamp": {
+    "10min": "10 minutes ago",
+    "1hour": "1 hour ago",
+    "2hours": "2 hours ago",
+    "1day": "1 day ago",
+    "now": "Just now"
+  }
+}
+
+  }

@@ -1,0 +1,377 @@
+{
+  "home": "Ana Səhifə",
+  "products": "Məhsullar",
+  "contact": "Əlaqə",
+  "search": "Axtarış",
+  "language": "Dil",
+  "profile": "Profil",
+  "change": "Dəyişdir",
+  "deliveryAddresses": "Çatdırılma Ünvanları",
+  "primary": "Əsas",
+  "billing":"Ödəniş",
+  "loadingProfile": "Profil yüklənir",
+  "orders": "Sifarişlər",
+  "notifications": "Bildirişlər",
+  "accountSettings": "Hesab Ayarları",
+  "deleteAccount": "Hesabı sil",
+  "signOutSuccess": "Hesabdan çıxış etdiniz",
+  "signOutError": "Çıxış zamanı xəta baş verdi",
+  "searchPlaceholder": "Axtarış",
+  "noResults": "Nəticə tapılmadı",
+  "success": "Mesaj uğurla göndərildi!",
+  "language_ru": "Rus dili",
+  "language_en": "İngilis dili",
+  "language_az": "Azərbaycan dili",
+    "categories": {
+      "Electronics": "Elektronika",
+      "Accessories": "Aksesuarlar",
+      "Office Equipment": "Ofis Avadanlıqları",
+      "Components": "Komponentlər",
+      "subcategories": {
+        "Smartphones": "Smartfonlar",
+        "Laptops": "Noutbuklar",
+        "Tablets": "Planşetlər",
+        "Smartwatches": "Ağıllı saatlar",
+        "Gaming Consoles": "Oyun konsolları",
+        "Headphones": "Qulaqlıqlar",
+        "Bluetooth Speakers": "Bluetooth Dinamiklər",
+        "TVs & Monitors": "Televizorlar və Monitorlar",
+        "Cameras & Drones": "Kameralar və Dronlar",
+        "Wearable Tech": "Geyilə bilən texnologiya",
+        "Smart Home Devices": "Ağıllı ev cihazları",
+  
+        "Chargers & Cables": "Şarj cihazları və kabellər",
+        "Phone Cases": "Telefon qabları",
+        "Laptop Bags & Sleeves": "Noutbuk çantaları və örtükləri",
+        "Screen Protectors": "Ekran qoruyucular",
+        "USB Hubs": "USB hub-lar",
+        "Stands & Holders": "Dayanacaqlar və tutacaqlar",
+        "Power Banks": "Enerji bankları",
+        "Styluses": "Stylus qələmlər",
+        "Mounts & Tripods": "Quraşdırmalar və tripodlar",
+  
+        "Printers & Scanners": "Printerlər və skanerlər",
+        "Laminators": "Laminatorlar",
+        "Shredders": "Kağız doğrayıcılar",
+        "Projectors": "Proyektorlar",
+        "Office Chairs": "Ofis kresloları",
+        "Desks": "Masaüstü stollar",
+        "Stationery": "Kanselariya ləvazimatları",
+        "Telephones": "Telefonlar",
+        "Office Lighting": "Ofis işıqlandırması",
+  
+        "Graphics Cards": "Qrafik kartlar",
+        "Processors (CPUs)": "Prosessorlar (CPU)",
+        "Motherboards": "Ana platalar",
+        "RAM (Memory)": "RAM (Yaddaş)",
+        "Storage (HDD/SSD)": "Yaddaş (HDD/SSD)",
+        "Cooling Systems": "Soyutma sistemləri",
+        "Power Supplies": "Güc mənbələri",
+        "Cases & Towers": "Korpuslar və qüllələr",
+        "Internal Cables & Adapters": "Daxili kabellər və adapterlər"
+      }
+    },
+  "auth": {
+    "loginFailed": "Giriş uğursuz oldu",
+    "registrationFailed": "Qeydiyyat uğursuz oldu"
+  },
+  "account": {
+    "addressEmpty": "Ünvan boş ola bilməz",
+    "addressInvalid": "Ünvan mövcud deyil",
+    "selectPrimary": "Zəhmət olmasa əsas ünvanı seçin.",
+    "validationError": "Doğrulama səhvləri baş verdi."
+  },
+  "product": {
+    "addToCart": "Səbətə əlavə et",
+    "addFavorite": "Seçilmişlərə əlavə et",
+    "removeFavorite": "Seçilmişlərdən sil",
+    "characteristics": "Xüsusiyyətlər",
+    "manufacturer": "İstehsalçı",
+    "model": "Model",
+    "display": "Ekran",
+    "memory": "Yaddaş",
+    "processor": "Prosessor",
+    "color": "Rəng",
+    "condition": "Vəziyyət",
+    "delivery": "Çatdırılma",
+    "deliveryInfo": "Azərbaycan daxilində 2–3 iş günü ərzində pulsuz çatdırılma.",
+    "guarantee": "Zəmanət",
+    "guaranteeInfo": "14 gün ərzində geri qaytarmaq imkanı. 1 il istehsalçı zəmanəti.",
+    "rateAndComment": "Qiymətləndirin və şərh yazın",
+    "submitReview": "Şərh göndər",
+    "reviewSubmitted": "Rəyiniz göndərildi!",
+    "reviewError": "Zəhmət olmasa, qiymət və şərh əlavə edin.",
+    "edit": "Redaktə et",
+    "delete": "Sil",
+    "reviews": "Şərhlər",
+    "hideReviews": "Şərhləri gizlət",
+    "showReviews": "Şərhləri göstər",
+    "added": "Əlavə olundu!",
+    "similarProducts": "Oxşar məhsullar",
+    "loading": "Məhsul yüklənir...",
+    "leaveComment": "Zəhmət olmasa şəhv yazın  "
+  },
+  "verifyEmail": {
+    "greeting": "Hörmətli {{name}}!",
+    "instructions": "Platformanın bütün funksiyalarına daxil olmaq üçün e-poçtunuzu təsdiqləyin.",
+    "verifyButton": "E-poçtu təsdiqlə",
+    "contact": "Əgər hər hansı sualınız varsa, bizimlə əlaqə saxlayın:",
+    "terms": "İstifadə şərtləri | Məxfilik siyasəti"
+  },
+  "validation": {
+    "nameRequired": "Ad mütləqdir",
+    "nameInvalid": "Ad rəqəm və simvol ehtiva etməməlidir",
+    "nameTooShort": "Ad ən azı 3 simvoldan ibarət olmalıdır",
+    "cardNumberInvalid": "Kart nömrəsi yanlışdır",
+    "invalidMonth": "Ay 01 ilə 12 arasında olmalıdır",
+    "cardExpired": "Kartın müddəti bitmişdir",
+    "invalidYear": "Yanlış etibarlılıq ili",
+    "cvvInvalid": "CVV 3 rəqəmdən ibarət olmalıdır",
+    "emailRequired": "Email tələb olunur",
+    "emailInvalid": "Zəhmət olmasa düzgün email daxil edin",
+    "passwordRequired": "Şifrə tələb olunur",
+    "passwordWeak": "Şifrə ən azı 8 simvol, böyük və kiçik hərf, rəqəm və xüsusi simvol ehtiva etməlidir",
+    "addressRequired": "Ünvan boş ola bilməz",
+    "addressInvalid": "Zəhmət olmasa düzgün ünvan daxil edin (ən azı 5 simvol, hərflər, rəqəmlər, boşluqlar, ,.'-)",
+    "primaryAddressTitle": "Əsas ünvan təyin edilməyib",
+    "primaryAddressText": "Xahiş edirik, saxlamadan əvvəl əsas ünvanı seçin.",
+    "addressMissingTitle": "Ünvan tələb olunur",
+    "addressMissingText": "Zəhmət olmasa, keçərli ünvan daxil edin.",
+    "errorTitle": "Doğrulama xətası",
+    "errorText": "Zəhmət olmasa, saxlamadan əvvəl xətaları düzəldin.",
+    "saveSuccessTitle": "Dəyişikliklər yadda saxlanıldı!",
+    "saveSuccessText": "Profiliniz uğurla yeniləndi.",
+    "resetConfirmTitle": "Əminsiniz?",
+    "resetConfirmText": "Bu, profilinizi standart dəyərlərə sıfırlayacaq.",
+    "resetConfirmButton": "Bəli, sıfırla",
+    "resetConfirmed": "Sıfırlama uğurludur",
+    "resetSuccess": "Profiliniz standart dəyərlərə sıfırlandı.",
+    "pngOnly": "Zəhmət olmasa PNG formatında şəkil yükləyin.",
+    "imageError": "Şəklin işlənməsi alınmadı. Daha kiçik PNG yoxlayın."
+  },
+  "delete": {
+    "confirmTitle": "Əminsiniz?",
+    "confirmText": "Bu əməliyyat geri qaytarıla bilməz. Hesabınız tamamilə silinəcək.",
+    "confirmButton": "Bəli, silin",
+    "successTitle": "Hesab silindi",
+    "successText": "Hesabınız uğurla silindi.",
+    "error": "Hesabın silinməsi zamanı xəta baş verdi."
+  },
+  "order": {
+    "thankYou": "Sifarişiniz üçün təşəkkür edirik!",
+    "placedOn": "Sifariş verilmə tarixi",
+    "orderSummary": "Sifariş xülasəsi",
+    "orderNumber": "Sifariş nömrəsi",
+    "deliveryDetails": "Çatdırılma məlumatları",
+    "address": "Ünvan",
+    "method": "Metod",
+    "expectedDate": "Gözlənilən tarix",
+    "paymentInfo": "Ödəniş məlumatları",
+    "subtotal": "Cəmi",
+    "discount": "Endirim",
+    "tax": "ƏDV (18%)",
+    "deliveryCharges": "Çatdırılma haqqı",
+    "free": "Pulsuz",
+    "totalPaid": "Ödənilən toplam məbləğ",
+    "qty": "Ədəd",
+    "deliveryAddress": "123 Main St, Baku, Azerbaycan",
+    "deliveryMethod": "Express çatdırılma"
+  },
+  "deliverySteps": {
+  "placed": {
+    "title": "Sifariş verildi",
+    "desc": "Sifarişiniz qəbul edildi."
+  },
+  "processing": {
+    "title": "Hazırlanır",
+    "desc": "Məhsullarınız qablaşdırılır və hazırlanır."
+  },
+  "shipped": {
+    "title": "Göndərildi",
+    "desc": "Sifarişiniz yoldadır."
+  },
+  "out": {
+    "title": "Çatdırılma gedir",
+    "desc": "Kuryer sifarişinizi çatdırır."
+  },
+  "done": {
+    "title": "Çatdırıldı",
+    "desc": "Sifarişiniz ünvana çatdırıldı."
+  }
+},
+ 
+  "sidebar": {
+    "categories": "Kateqoriyalar",
+    "empty": "Kateqoriya mövcud deyil.",
+    "loading": "Yüklənir...",
+    "error": "Xəta: {{error}}"
+  },
+  "contactSection": {
+    "getInTouch": "Əlaqə saxlayın",
+    "description": "Sual vermək və ya rəy bildirməkdən çəkinməyin!",
+    "yourName": "Adınız",
+    "yourEmail": "Email ünvanınız",
+    "yourMessage": "Mesajınız",
+    "sendMessage": "Mesaj göndər",
+    "contactDetails": "Əlaqə məlumatları",
+    "address": "123 Küçə, Şəhər, Ölkə",
+    "phone": "+123 456 7890",
+    "email": "contact@domain.com"
+  },
+  "avatar": {
+    "title": "Avatarı dəyiş",
+    "cancel": "Ləğv et",
+    "upload": "Yüklə",
+    "success": "Avatar yeniləndi",
+    "error": "Avatar yüklənə bilmədi"
+  },
+  "addAddressForm": {
+    "title": "Ünvan əlavə et",
+    "country": "Ölkə",
+    "city": "Şəhər",
+    "street": "Küçə",
+    "zipCode": "Poçt indeksi",
+    "default": "Əsas ünvan",
+    "cancel": "Ləğv et",
+    "save": "Yadda saxla",
+    "success": "Ünvan əlavə edildi",
+    "error": "Ünvan əlavə edilə bilmədi"
+  },
+  "deleteAccountSection": {
+    "title": "Hesabı sil",
+    "confirmText": "Hesabınızı silmək istədiyinizə əminsinizmi? Bu əməliyyat geri alına bilməz.",
+    "checkboxLabel": "Hesabımı silmək istədiyimi təsdiqləyirəm.",
+    "deleteButton": "Hesabımı sil",
+    "deleting": "Silinir...",
+    "loading": "Hesab məlumatları yüklənir..."
+  },
+  "notificationsSection": {
+    "title": "Bildirişlər",
+    "description": "Bildirişlərinizi burada idarə edin.",
+    "add": "Test əlavə et",
+    "clear": "Hamısını sil",
+    "empty": "Yeni bildiriş yoxdur.",
+    "test": {
+      "success": "Test uğurlu bildirişi",
+      "info": "Test məlumat bildirişi",
+      "warning": "Test xəbərdarlıq bildirişi",
+      "error": "Test xəta bildirişi"
+    },
+    "default": {
+      "shipped": "Sifarişiniz göndərildi!",
+      "update": "Yeni məhsul yeniləmələri mövcuddur.",
+      "failed": "Ödəniş uğursuz oldu. Zəhmət olmasa təkrar cəhd edin.",
+      "offer": "Məhdud təklif! 20% endirim əldə edin."
+    },
+    "timestamp": {
+      "10min": "10 dəqiqə əvvəl",
+      "1hour": "1 saat əvvəl",
+      "2hours": "2 saat əvvəl",
+      "1day": "1 gün əvvəl",
+      "now": "İndi"
+    }
+  },
+  "rightSidebar": {
+    "title": "50% Endirim",
+    "timer": "{{days}}g / {{hours}}s / {{minutes}}d / {{seconds}}s"
+  },
+  "categoriesFetch": {
+    "fetchFailed": "Kateqoriyalar yüklənmədi"
+  },
+  "cart": {
+    "title": "Səbətiniz",
+    "loading": "Səbət yüklənir...",
+    "price": "Qiymət",
+    "subtotal": "Aralıq cəm",
+    "totalPrice": "Ümumi məbləğ",
+    "checkout": "Sifariş et",
+    "empty": "Səbətiniz boşdur.",
+    "cardAddedTitle": "Kart əlavə edildi",
+    "cardAddedText": "Kart uğurla yadda saxlanıldı"
+  },
+  "billingForm": {
+  "title": "Ödəniş",
+  "description": "Kart və ödəniş məlumatlarınızı təhlükəsiz şəkildə idarə edin.",
+  "firstName": "Ad",
+  "lastName": "Soyad",
+  "cardNumber": "Kart Nömrəsi",
+  "addCard": "Kart əlavə et",
+  "primary": "Əsas ✓",
+  "setPrimary": "Əsas kimi təyin et",
+  "delete": "Sil",
+  "firstNamePlaceholder": "Ad",
+  "lastNamePlaceholder": "Soyad",
+  "cardNumberPlaceholder": "Kart nömrəsi",
+  "monthPlaceholder": "AA",
+  "yearPlaceholder": "İİ",
+  "cvvPlaceholder": "CVV"
+},
+  "checkout": {
+    "title": "Sifarişi rəsmiləşdir",
+    "shippingAddress": "Çatdırılma ünvanı",
+    "paymentMethod": "Ödəniş üsulu",
+    "promoCode": "Promo kod",
+    "enterPromo": "Promo kod daxil edin",
+    "apply": "Tətbiq et",
+    "orderSummary": "Sifariş xülasəsi",
+    "subtotal": "Ara cəm",
+    "shipping": "Çatdırılma",
+    "tax": "Vergi",
+    "total": "Cəmi",
+    "purchase": "Al",
+    "deliveryAddress": "Meyn küçəsi, 123",
+  "deliveryLocation": "Bakı, Azərbaycan"
+  },
+  "favorites": {
+    "title": "Seçilmişlər",
+    "remove": "Sil",
+    "addToCart": "Səbətə əlavə et",
+    "empty": "Hələ seçilmiş məhsulunuz yoxdur."
+  },
+  "footer": {
+    "copyright": "© 2024 eCommerce Inc. Bütün hüquqlar qorunur."
+  },
+  "signin": {
+  "title": "Daxil ol",
+  "username": "İstifadəçi adı",
+  "password": "Şifrə",
+  "submit": "Daxil ol",
+  "noAccount": "Hesabınız yoxdur?",
+  "signup": "Qeydiyyatdan keçin",
+  "back": "Geri",
+  "success": "Uğurla daxil oldunuz",
+  "error": "Daxil olma xətası"
+},
+"signup": {
+  "title": "Qeydiyyat",
+  "button": "Qeydiyyatdan keç",
+  "registering": "Qeydiyyatdan keçirilir...",
+  "alreadyAccount": "Artıq hesabınız var?",
+  "signIn": "Daxil ol",
+  "back": "Geri",
+  "fields": {
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "email": "Email",
+    "password": "Şifrə",
+    "confirmPassword": "Şifrəni təsdiqlə"
+  },
+  "success": "Qeydiyyat uğurla tamamlandı",
+  "errors": {
+    "firstNameRequired": "Ad mütləqdir",
+    "firstNameInvalid": "Ad rəqəm və simvol ehtiva etməməlidir",
+    "firstNameShort": "Ad ən azı 3 simvoldan ibarət olmalıdır",
+    "lastNameRequired": "Soyad mütləqdir",
+    "lastNameInvalid": "Soyad rəqəm və simvol ehtiva etməməlidir",
+    "lastNameShort": "Soyad ən azı 3 simvoldan ibarət olmalıdır",
+    "emailRequired": "Email tələb olunur",
+    "emailInvalid": "Zəhmət olmasa düzgün email daxil edin",
+    "passwordRequired": "Şifrə tələb olunur",
+    "passwordWeak": "Şifrə ən azı 8 simvol, böyük və kiçik hərf, rəqəm və xüsusi simvol ehtiva etməlidir",
+    "confirmPasswordRequired": "Şifrəni təsdiqləmək tələb olunur",
+    "passwordMismatch": "Şifrələr uyğun gəlmir",
+    "fixValidation": "Xahiş edirik, doğrulama səhvlərini düzəldin"
+  }
+}
+
+}

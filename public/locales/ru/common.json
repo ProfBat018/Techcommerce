@@ -1,9 +1,401 @@
-
 {
-    "home": "Главная",
-    "products": "Продукты",
-    "contact": "Контакты",
-    "search": "Поиск",
-    "language": "Язык"
+  "home": "Главная",
+  "products": "Продукты",
+  "contact": "Контакты",
+  "search": "Поиск",
+  "language": "Язык",
+  "language_ru": "Русский",
+  "language_en": "Английский",
+  "language_az": "Азербайджанский",
+  "profile": "Профиль",
+  "change": "Изменить",
+  "deliveryAddresses": "Адреса доставки",
+  "addAddress": "Добавить адрес",
+  "primary": "Основной",
+  "loadingProfile": "Загрузка профиля",
+  "orders": "Заказы",
+  "notifications": "Уведомления",
+  "accountSettings": "Настройки аккаунта",
+  "deleteAccount": "Удалить аккаунт",
+  "success": "Сообщение успешно отправлено!",
+  "billing": "Платежи",
+  "billingForm": {
+    "title": "Платежи",
+    "description": "Управляйте данными вашей карты и платежей безопасно.",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "cardNumber": "Номер карты",
+    "addCard": "Добавить карту",
+    "primary": "Основная ✓",
+    "setPrimary": "Сделать основной",
+    "delete": "Удалить",
+    "firstNamePlaceholder": "Имя",
+    "lastNamePlaceholder": "Фамилия",
+    "cardNumberPlaceholder": "Номер карты",
+    "monthPlaceholder": "ММ",
+    "yearPlaceholder": "ГГ",
+    "cvvPlaceholder": "CVV"
+  },
+  "cart": {
+    "title": "Ваша корзина",
+    "loading": "Загрузка корзины...",
+    "price": "Цена",
+    "subtotal": "Промежуточный итог",
+    "totalPrice": "Итоговая сумма",
+    "checkout": "Оформить заказ",
+    "empty": "Ваша корзина пуста.",
+    "cardAddedTitle": "Карта добавлена",
+    "cardAddedText": "Карта успешно сохранена"
+  },
+  "checkout": {
+    "title": "Оформление заказа",
+    "shippingAddress": "Адрес доставки",
+    "paymentMethod": "Способ оплаты",
+    "promoCode": "Промокод",
+    "enterPromo": "Введите промокод",
+    "apply": "Применить",
+    "orderSummary": "Сводка заказа",
+    "subtotal": "Промежуточный итог",
+    "shipping": "Доставка",
+    "tax": "Налог",
+    "total": "Итого",
+    "purchase": "Купить",
+  "deliveryAddress": "ул. Мейн, 123",
+  "deliveryLocation": "Баку, Азербайджан"
+
+  },
+  "contactSection": {
+    "getInTouch": "Свяжитесь с нами",
+    "description": "Не стесняйтесь задавать вопросы или отправлять обратную связь!",
+    "yourName": "Ваше имя",
+    "yourEmail": "Ваш email",
+    "yourMessage": "Ваше сообщение",
+    "sendMessage": "Отправить сообщение",
+    "contactDetails": "Контактные данные",
+    "address": "123 Улица, Город, Страна",
+    "phone": "+123 456 7890",
+    "email": "contact@domain.com"
+  },
+  "deleteAccountSection": {
+    "title": "Удалить аккаунт",
+    "confirmText": "Вы уверены, что хотите удалить свой аккаунт? Это действие необратимо.",
+    "checkboxLabel": "Я подтверждаю, что хочу удалить свой аккаунт.",
+    "deleteButton": "Удалить мой аккаунт",
+    "deleting": "Удаление...",
+    "loading": "Загрузка данных аккаунта..."
+  },
+  "favorites": {
+    "title": "Избранное",
+    "remove": "Удалить",
+    "addToCart": "В корзину",
+    "empty": "У вас пока нет избранных товаров."
+  },
+  "footer": {
+    "copyright": "© 2024 eCommerce Inc. Все права защищены."
+  },
+  "addAddressForm": {
+    "title": "Добавить адрес",
+    "country": "Страна",
+    "city": "Город",
+    "street": "Улица",
+    "zipCode": "Почтовый индекс",
+    "default": "Основной адрес",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "success": "Адрес добавлен",
+    "error": "Не удалось добавить адрес"
+  },
+  "avatar": {
+    "title": "Изменить аватар",
+    "cancel": "Отмена",
+    "upload": "Загрузить",
+    "success": "Аватар обновлён",
+    "error": "Не удалось загрузить аватар"
+  },
+  "email": {
+    "title": "Изменить Email",
+    "placeholder": "Новый Email",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "success": "Email обновлён",
+    "error": "Не удалось обновить email"
+  },
+  "password": {
+    "title": "Изменить пароль",
+    "old": "Старый пароль",
+    "new": "Новый пароль",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "success": "Пароль изменён",
+    "error": "Не удалось изменить пароль"
+  },
+  "username": {
+    "title": "Изменить имя пользователя",
+    "placeholder": "Новое имя пользователя",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "success": "Имя пользователя изменено",
+    "error": "Не удалось изменить имя пользователя"
+  },
+  "searchPlaceholder": "Поиск",
+  "noResults": "Ничего не найдено",
+  "signOutSuccess": "Вы вышли из аккаунта",
+  "signOutError": "Ошибка при выходе",
+  "notificationsSection": {
+    "title": "Уведомления",
+    "description": "Управляйте своими уведомлениями здесь.",
+    "add": "Добавить тест",
+    "clear": "Очистить всё",
+    "empty": "Новых уведомлений нет.",
+    "test": {
+      "success": "Тестовое успешное уведомление",
+      "info": "Тестовое информационное уведомление",
+      "warning": "Тестовое предупреждение",
+      "error": "Тестовая ошибка"
+    },
+    "default": {
+      "shipped": "Ваш заказ был отправлен!",
+      "update": "Доступны обновления продукта.",
+      "failed": "Ошибка оплаты. Повторите попытку.",
+      "offer": "Ограниченное предложение! Скидка 20%."
+    },
+    "timestamp": {
+      "10min": "10 минут назад",
+      "1hour": "1 час назад",
+      "2hours": "2 часа назад",
+      "1day": "1 день назад",
+      "now": "Только что"
+    }
+  },
+  "order": {
+    "thankYou": "Спасибо за ваш заказ!",
+    "placedOn": "Заказ оформлен",
+    "orderSummary": "Сводка заказа",
+    "orderNumber": "Номер заказа",
+    "deliveryDetails": "Детали доставки",
+    "address": "Адрес",
+    "method": "Метод",
+    "expectedDate": "Ожидаемая дата",
+    "paymentInfo": "Информация об оплате",
+    "subtotal": "Промежуточный итог",
+    "discount": "Скидка",
+    "tax": "НДС (18%)",
+    "deliveryCharges": "Стоимость доставки",
+    "totalPaid": "Итого оплачено",
+    "qty": "Кол-во",
+    "free": "Бесплатно",
+    "deliveryAddress": "ул. Мейн, 123, Баку, Азербайджан",
+    "deliveryMethod": "Экспресс-доставка"
+  },
+  "deliverySteps": {
+  "placed": {
+    "title": "Заказ оформлен",
+    "desc": "Мы получили ваш заказ."
+  },
+  "processing": {
+    "title": "Обработка",
+    "desc": "Упаковываем и готовим ваш заказ."
+  },
+  "shipped": {
+    "title": "Отправлен",
+    "desc": "Ваш заказ в пути."
+  },
+  "out": {
+    "title": "Доставка",
+    "desc": "Курьер доставляет ваш заказ."
+  },
+  "done": {
+    "title": "Доставлен",
+    "desc": "Заказ доставлен по вашему адресу."
   }
+},
+  "product": {
+    "characteristics": "Характеристики",
+    "manufacturer": "Производитель",
+    "model": "Модель",
+    "display": "Дисплей",
+    "memory": "Память",
+    "processor": "Процессор",
+    "color": "Цвет",
+    "condition": "Состояние",
+    "delivery": "Доставка",
+    "deliveryInfo": "Бесплатная доставка по Азербайджану в течение 2–3 рабочих дней.",
+    "guarantee": "Гарантия",
+    "guaranteeInfo": "Возврат товара в течение 14 дней. Гарантия производителя 1 год.",
+    "rateAndComment": "Оцените и оставьте отзыв",
+    "submitReview": "Отправить отзыв",
+    "reviewSubmitted": "Ваш отзыв отправлен!",
+    "reviewError": "Пожалуйста, укажите рейтинг и комментарий.",
+    "edit": "Редактировать",
+    "delete": "Удалить",
+    "reviews": "Отзывы",
+    "hideReviews": "Скрыть отзывы",
+    "showReviews": "Показать отзывы",
+    "added": "Добавлено!",
+    "addToCart": "Добавить в корзину",
+    "addFavorite": "Добавить в избранное",
+    "removeFavorite": "Удалить из избранного",
+    "similarProducts": "Похожие товары",
+    "loading": "Загрузка товара...",
+    "leaveComment": "Пожалуйста оставьте комментарий"
+  },
+  "rightSidebar": {
+    "title": "Скидка 50%",
+    "timer": "{{days}}д / {{hours}}ч / {{minutes}}м / {{seconds}}с"
+  },
+  "sidebar": {
+    "categories": "Категории",
+    "empty": "Нет доступных категорий.",
+    "loading": "Загрузка...",
+    "error": "Ошибка: {{error}}"
+  },
+    "categories": {
+      "Electronics": "Электроника",
+      "Accessories": "Аксессуары",
+      "Office Equipment": "Офисное оборудование",
+      "Components": "Компоненты",
+      "subcategories": {
+        "Smartphones": "Смартфоны",
+        "Laptops": "Ноутбуки",
+        "Tablets": "Планшеты",
+        "Smartwatches": "Умные часы",
+        "Gaming Consoles": "Игровые консоли",
+        "Headphones": "Наушники",
+        "Bluetooth Speakers": "Bluetooth-колонки",
+        "TVs & Monitors": "Телевизоры и мониторы",
+        "Cameras & Drones": "Камеры и дроны",
+        "Wearable Tech": "Носимая электроника",
+        "Smart Home Devices": "Устройства для умного дома",
+        
+        "Chargers & Cables": "Зарядные устройства и кабели",
+        "Phone Cases": "Чехлы для телефонов",
+        "Laptop Bags & Sleeves": "Сумки и чехлы для ноутбуков",
+        "Screen Protectors": "Защитные стекла и плёнки",
+        "USB Hubs": "USB-хабы",
+        "Stands & Holders": "Подставки и держатели",
+        "Power Banks": "Пауэрбанки",
+        "Styluses": "Стилусы",
+        "Mounts & Tripods": "Крепления и штативы",
   
+        "Printers & Scanners": "Принтеры и сканеры",
+        "Laminators": "Ламинаторы",
+        "Shredders": "Шредеры",
+        "Projectors": "Проекторы",
+        "Office Chairs": "Офисные кресла",
+        "Desks": "Письменные столы",
+        "Stationery": "Канцелярия",
+        "Telephones": "Телефоны",
+        "Office Lighting": "Освещение для офиса",
+        "Graphics Cards": "Видеокарты",
+        "Processors (CPUs)": "Процессоры (CPU)",
+        "Motherboards": "Материнские платы",
+        "RAM (Memory)": "Оперативная память (RAM)",
+        "Storage (HDD/SSD)": "Хранение данных (HDD/SSD)",
+        "Cooling Systems": "Системы охлаждения",
+        "Power Supplies": "Блоки питания",
+        "Cases & Towers": "Корпуса и башни",
+        "Internal Cables & Adapters": "Внутренние кабели и адаптеры"
+      }
+    }, 
+  "signin": {
+    "title": "Вход",
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "submit": "Войти",
+    "noAccount": "Нет аккаунта?",
+    "signup": "Зарегистрироваться",
+    "back": "Назад",
+    "success": "Успешный вход",
+    "error": "Ошибка входа"
+  },
+  "signup": {
+    "title": "Регистрация",
+    "button": "Зарегистрироваться",
+    "registering": "Регистрация...",
+    "alreadyAccount": "Уже есть аккаунт?",
+    "signIn": "Войти",
+    "back": "Назад",
+    "fields": {
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "email": "Электронная почта",
+      "password": "Пароль",
+      "confirmPassword": "Подтвердите пароль"
+    },
+    "success": "Регистрация прошла успешно",
+    "errors": {
+      "firstNameRequired": "Имя обязательно",
+      "firstNameInvalid": "Имя не должно содержать цифры или символы",
+      "firstNameShort": "Имя должно быть больше 2 символов",
+      "lastNameRequired": "Фамилия обязательна",
+      "lastNameInvalid": "Фамилия не должна содержать цифры или символы",
+      "lastNameShort": "Фамилия должна быть больше 2 символов",
+      "emailRequired": "Электронная почта обязательна",
+      "emailInvalid": "Введите корректную электронную почту",
+      "passwordRequired": "Пароль обязателен",
+      "passwordWeak": "Пароль должен содержать минимум 8 символов, заглавные и строчные буквы, цифры и специальные символы",
+      "confirmPasswordRequired": "Подтверждение пароля обязательно",
+      "passwordMismatch": "Пароли не совпадают",
+      "fixValidation": "Пожалуйста, исправьте ошибки валидации"
+    }
+  },
+  "validation": {
+    "nameRequired": "Имя обязательно",
+    "nameInvalid": "Имя не должно содержать цифры или символы",
+    "emailRequired": "Email обязателен",
+    "emailInvalid": "Введите корректный email адрес",
+    "passwordRequired": "Пароль обязателен",
+    "passwordWeak": "Пароль должен содержать минимум 8 символов, включая заглавные, строчные, цифры и специальные символы",
+    "addressRequired": "Адрес не может быть пустым",
+    "addressInvalid": "Введите корректный адрес (минимум 5 символов, буквы, цифры, пробелы, ,.'-)",
+    "primaryAddressTitle": "Основной адрес не указан",
+    "primaryAddressText": "Пожалуйста, выберите основной адрес перед сохранением.",
+    "addressMissingTitle": "Требуется адрес",
+    "addressMissingText": "Пожалуйста, укажите корректный адрес перед сохранением.",
+    "errorTitle": "Ошибка валидации",
+    "errorText": "Пожалуйста, исправьте ошибки перед сохранением.",
+    "saveSuccessTitle": "Изменения сохранены!",
+    "saveSuccessText": "Ваш профиль успешно обновлён.",
+    "resetConfirmTitle": "Вы уверены?",
+    "resetConfirmText": "Это действие сбросит ваш профиль до значений по умолчанию.",
+    "resetConfirmButton": "Да, сбросить",
+    "resetConfirmed": "Сброс выполнен",
+    "resetSuccess": "Ваш профиль был сброшен до значений по умолчанию.",
+    "pngOnly": "Пожалуйста, загрузите изображение в формате PNG.",
+    "imageError": "Не удалось обработать изображение. Попробуйте меньший PNG.",
+    "nameTooShort": "Имя должно содержать не менее 3 букв",
+    "cardNumberInvalid": "Неверный номер карты",
+    "invalidMonth": "Месяц должен быть от 01 до 12",
+    "cardExpired": "Карта просрочена",
+    "invalidYear": "Неверный год окончания",
+    "cvvInvalid": "CVV должен состоять из 3 цифр"
+  },
+  "delete": {
+    "confirmTitle": "Вы уверены?",
+    "confirmText": "Это действие необратимо. Ваш аккаунт будет удален навсегда.",
+    "confirmButton": "Да, удалить",
+    "successTitle": "Аккаунт удалён",
+    "successText": "Ваш аккаунт был успешно удалён навсегда.",
+    "error": "Произошла ошибка при удалении аккаунта."
+  },
+  "verifyEmail": {
+    "greeting": "Уважаемый(ая) {{name}}!",
+    "instructions": "Пожалуйста, подтвердите свою почту, чтобы получить доступ ко всем функциям платформы.",
+    "verifyButton": "Подтвердить почту",
+    "contact": "Если у вас есть вопросы, свяжитесь с нами по адресу",
+    "terms": "Условия использования | Политика конфиденциальности"
+  },
+  "account": {
+    "addressEmpty": "Адрес не может быть пустым",
+    "addressInvalid": "Адрес не существует",
+    "selectPrimary": "Пожалуйста, выберите основной адрес.",
+    "validationError": "Обнаружены ошибки валидации."
+  },
+  "auth": {
+    "loginFailed": "Ошибка входа",
+    "registrationFailed": "Ошибка регистрации"
+  },
+  "categoriesFetch": {
+    "fetchFailed": "Не удалось загрузить категории"
+  }
+}
