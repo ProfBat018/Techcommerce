@@ -1,20 +1,24 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 
 namespace DataLayer.Data.Models;
 
-public  class Category
+public partial class Category
 {
     public string CategoryName { get; set; } = null!;
 
     public string? CategoryNameRef { get; set; }
 
-    public Category? CategoryNameRefNavigation { get; set; }
-    public ICollection<AttributeValue> AttributeValues { get; set; }
-    public ICollection<Category> InverseCategoryNameRefNavigation { get; set; }
-    public ICollection<Attribute> AttributesRefs { get; set; }
-    // public ICollection<Product> ProductRefs { get; set; }
-    
-    public ICollection<ProductCategory> ProductCategories { get; set; }
+    public virtual ICollection<AttributeValue> AttributeValues { get; set; } = new List<AttributeValue>();
+
+    public virtual Category? CategoryNameRefNavigation { get; set; }
+
+    public virtual ICollection<CategoryTranslation> CategoryTranslations { get; set; } = new List<CategoryTranslation>();
+
+    public virtual ICollection<Category> InverseCategoryNameRefNavigation { get; set; } = new List<Category>();
+
+    public virtual ICollection<Attribute> AttributesRefs { get; set; } = new List<Attribute>();
+    public virtual ICollection<ProductCategory> ProductCategories { get; set; } = new List<ProductCategory>();
+
+
 }

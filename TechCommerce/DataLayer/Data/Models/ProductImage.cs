@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace DataLayer.Data.Models;
 
+
 public partial class ProductImage
 {
     public Guid Id { get; set; }

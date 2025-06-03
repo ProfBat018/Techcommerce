@@ -10,4 +10,6 @@ public interface ICategoryService
     public Task<CategoryResponseDTO> CreateCategoryAsync(CreateCategoryDTO dto);
     public Task<CategoryResponseDTO> GetCategoryAsync(string name);
     public Task<IEnumerable<CategoryResponseDTO>> GetCategoriesAsync(int page = 1, int pageSize = 20);
+    
+    public Task<CategoryResponseDTO> DeleteCategoryAsync(string name);
 }

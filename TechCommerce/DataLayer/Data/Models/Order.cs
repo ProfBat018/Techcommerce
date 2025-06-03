@@ -1,12 +1,17 @@
-using Humanizer;
+﻿using System;
+using System.Collections.Generic;
 
 namespace DataLayer.Data.Models;
 
-public class Order
+public partial class Order
 {
-    public Guid OrderId { get; set; } = Guid.NewGuid();
-    public string OrderNumber { get; set; }
+    public Guid OrderId { get; set; }
+
+    public string OrderNumber { get; set; } = null!;
+
     public string? TrackingNumber { get; set; }
-    public string Status { get; set; } = TrackingStatuses.OrderCreated.Humanize();
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public string Status { get; set; } = null!;
+
+    public DateTime CreatedAt { get; set; }
 }

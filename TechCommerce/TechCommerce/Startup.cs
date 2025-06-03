@@ -1,8 +1,11 @@
+using System.Globalization;
 using System.Text;
 using Azure.Storage.Blobs;
 using DataLayer.Data.Contexts;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Nest;
 using Scalar.AspNetCore;
@@ -25,12 +28,35 @@ public class Startup
     {
         services.AddCors(ops => ops.AddPolicy("DefaultPolicy", builder =>
         {
-            builder.WithOrigins("http://localhost:5173", "http://localhost:5002")
+            builder.WithOrigins("http://localhost:5173", "http://localhost:5002", "http://localhost:3000")
                 .AllowAnyHeader()
                 .AllowAnyMethod()
                 .AllowCredentials();
         }));
         
+    
+     
+// 2. Задаём поддерживаемые культуры
+        var supportedCultures = new List<CultureInfo>
+        {
+            new CultureInfo("ru"),
+            new CultureInfo("az"),
+            new CultureInfo("en")
+        };
+
+        services.Configure<RequestLocalizationOptions>(options =>
+        {
+            options.DefaultRequestCulture = new RequestCulture("en");
+            options.SupportedCultures = supportedCultures;
+            options.SupportedUICultures = supportedCultures;
+
+            // Указываем, что за основу берём Accept-Language
+            options.RequestCultureProviders = new List<IRequestCultureProvider>
+            {
+                new AcceptLanguageHeaderRequestCultureProvider()
+            };
+            
+        });
         services.AddControllers();
         services.AddSignalR();
         
@@ -76,7 +102,7 @@ public class Startup
         services.AddScoped<IProductService, ProductService>();
         
         services.AddScoped<IProductsElasticService, ProductsElasticService>();
-
+        
         services.AddSingleton<IElasticClient>( provider => 
         {
             var settings = new ConnectionSettings(new Uri("http://localhost:9200"))
@@ -90,7 +116,7 @@ public class Startup
         services.AddEndpointsApiExplorer();
 
         services.AddDbContext<TechContext>(ops => ops.UseSqlServer(
-            _configuration.GetConnectionString("Default")));
+            _configuration.GetConnectionString("Azure")));
     }
 
 
@@ -103,23 +129,14 @@ public class Startup
         
         app.MapControllers();
         app.MapHub<NotificationHub>("/hubs/notification");
+        app.MapHub<CategoriesHub>("/hubs/categories");
         app.MapScalarApiReference();
 
-        // using var scope = app.Services.CreateScope();
-        //
-        // var productElastic = scope.ServiceProvider.GetRequiredService<IProductsElasticService>();
-        //
-        // productElastic.ReindexAllProductsAsync().GetAwaiter().GetResult();
-        //
-        
-        // using (var scope = app.Services.CreateScope())
-        // {
-        //     var dbContext = scope.ServiceProvider.GetRequiredService<TechContext>();
-        //     DbInitializer.SeedDatabase(dbContext);
-        // }
-        
-        
-        
-        app.UseHttpsRedirection();
+        var locOptions = app.Services
+            .GetRequiredService<IOptions<RequestLocalizationOptions>>()
+            .Value;
+        app.UseRequestLocalization(locOptions);
+
+        // app.UseHttpsRedirection();
     }
 }
