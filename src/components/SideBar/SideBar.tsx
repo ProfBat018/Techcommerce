@@ -1,74 +1,93 @@
 import React, { useState, useEffect } from 'react';
 import styles from './SideBar.module.css';
-import { useAppSelector, useAppDispatch } from '@/store/hooks';
-import { fetchCategoriesAsync } from '@/store/categoriesSlice';
-import { useTranslation } from 'react-i18next';
+import { useCategoriesSWR } from '@/hooks/useCategoriesSWR';
+import { CategoryNode } from '@/utils/buildCategoryTree';
 
 const SideBar: React.FC = () => {
-  
-  const { t } = useTranslation();
-  
-  
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
-  const dispatch = useAppDispatch();
-  const { categories, loading, error } = useAppSelector((state) => state.categories);
+  // Храним Set открытых категорий (можно одновременно несколько)
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
+  const { tree: categories, isLoading, isError } = useCategoriesSWR();
   const [isClient, setIsClient] = useState(false);
-  
 
   useEffect(() => {
     setIsClient(true);
-    dispatch(fetchCategoriesAsync());
-  }, [dispatch]);
+  }, []);
 
-  const toggleCategory = (category: string) =>
-    setExpandedCategory((prev) => (prev === category ? null : category));  
+  const toggleCategory = (categoryName: string) => {
+    setExpandedCategories(prev => {
+      const next = new Set(prev);
+      if (next.has(categoryName)) {
+        next.delete(categoryName);
+      } else {
+        next.add(categoryName);
+      }
+      return next;
+    });
+  };
 
   if (!isClient) return null;
-  if (loading) return <div>{t("sidebar.loading")}</div>;
-  if (error) return <div>{t("sidebar.error", { error })}</div>;
-  
+  if (isLoading) return <div className={styles.message}>Загрузка категорий...</div>;
+  if (isError) return <div className={styles.message}>Ошибка загрузки категорий</div>;
+
+  /**
+   * Рекурсивный рендер узлов:
+   * - Сначала оборачиваем массив nodes в <ul className={styles.categoryList}> (или subcategoryList, если вложенный).
+   * - Затем для каждого node создаём <li> с кнопкой и, если есть дети, вложенным <ul className={styles.subcategoryList}>.
+   */
+  const renderNodes = (nodes: CategoryNode[], isSub = false) => {
+    // Если isSub=false, это корневой список: className=categoryList
+    // Если isSub=true, это вложенный список: className=subcategoryList
+    const ListClass = isSub ? styles.subcategoryList : styles.categoryList;
+
+    return (
+      <ul className={ListClass}>
+        {nodes.map(node => {
+          const isOpen = expandedCategories.has(node.categoryName);
+          const hasChildren = node.children && node.children.length > 0;
+
+          return (
+            <li
+              key={node.categoryName}
+              className={`${styles.categoryItem} ${isOpen ? styles.open : ''}`}
+            >
+              <button
+                className={styles.categoryButton}
+                onClick={() => {
+                  if (hasChildren) toggleCategory(node.categoryName);
+                }}
+                aria-expanded={hasChildren ? isOpen : undefined}
+                aria-controls={hasChildren ? `sub-${node.categoryName}` : undefined}
+                disabled={!hasChildren}
+              >
+                <span className={styles.buttonText}>{node.displayName}</span>
+                {hasChildren && <span className={styles.chevron} aria-hidden="true" />}
+              </button>
+
+              {hasChildren && (
+                <div
+                  id={`sub-${node.categoryName}`}
+                  className={isOpen ? styles.subcategoryOpenWrapper : styles.subcategoryWrapper}
+                >
+                  {renderNodes(node.children, true)}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    );
+  };
 
   return (
     <div className={`${styles.sidebar} fadeIn`}>
-      <h2 className={styles.sidebarTitle}>{t("sidebar.categories")}</h2>
-      {categories.length === 0 && (
-        <p className={styles.empty}>{t("sidebar.empty")}</p>
+      <h2 className={styles.sidebarTitle}>Категории</h2>
+      {categories.length === 0 ? (
+        <p className={styles.empty}>Категорий нет</p>
+      ) : (
+        renderNodes(categories)
       )}
-
-      <ul className={styles.categoryList}>
-        {categories.map((category) => (
-          <li key={category.title} className={`${styles.categoryItem} ${expandedCategory === category.title ? styles.active : ''}`}>
-                <button
-  className={styles.categoryButton}
-  onClick={() => toggleCategory(category.title)}
-  aria-expanded={expandedCategory === category.title}
-  aria-controls={`subcategory-list-${category.title}`}
->
-  {t(`categories.${category.title}`)}
-</button>
-
-
-{expandedCategory === category.title && (
-  <ul
-    id={`subcategory-list-${category.title}`}
-    className={styles.subcategoryList}
-    role="list"
-  >
-   {category.subcategories?.map((subcategory) => (
-  <li key={subcategory} className={styles.subcategoryItem}>
-    {t(`categories.subcategories.${subcategory}`)}
-  </li>
-))}
-
-  </ul>
-)}
-
-          </li>
-        ))}
-      </ul>
     </div>
   );
 };
-
 
 export default SideBar;

@@ -17,7 +17,7 @@ export const useDeleteAccount = () => {
       setIsDeleting(true);
       setError(null);
 
-      // API call (можно заменить на реальный)
+   
       const response = await fetch("/api/delete-account", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },

@@ -1,147 +1,168 @@
+/* ***************************************************
+   ====== Стили для SideBar с анимацией вложенности ======
+   *************************************************** */
+
+/* Основной контейнер */
 .sidebar {
-  max-width: 250px;
+  max-width: 280px;
+  width: 100%;
   background-color: #ffffff;
-  padding: 20px;
-  margin: 0; /* убрано auto, чтобы избежать сдвигов */
+  padding: 24px;
   border-right: 1px solid #e0e0e0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   border-radius: 16px;
   transition: all 0.3s ease;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-}
-
-
-
-.sidebar.closed {
-  transform: translateX(-100%);
-  box-shadow: none;
-}
-
-.sidebar.open {
-  transform: translateX(0);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.toggleButton {
-  background: none;
-  border: none;
-  color: #024455;
-  font-size: 1.5rem;
-  cursor: pointer;
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 2;
-  transition: color 0.3s ease;
-}
-
-.toggleIcon {
-  font-size: 2rem;
-  transition: transform 0.3s ease;
-}
-
-.toggleButton:hover .toggleIcon {
-  transform: rotate(180deg);
 }
 
 .sidebarTitle {
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 600;
   color: #024455;
-  margin-bottom: 20px;
-  transition: color 0.3s ease;
+  margin: 0 0 16px 0;
+  padding: 0;
 }
 
-
-
-.categoryButton {
-  width: 100%;
-  background: none;
-  border: none;
-  color: #024455;
-  font-size: 1.2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.3s ease, color 0.3s ease, padding-left 0.3s ease;
-  border-radius: 5px;
-}
-
-.categoryButton:hover,
-.categoryButton:focus {
-  background-color: #f0f4f8;
-  color: #013944;
-  padding-left: 15px;
-}
-
-.categoryButton:focus {
-  outline: 2px solid #024455;
-}
-
-.icon {
-  font-size: 0.9rem;
+.message {
+  font-size: 1rem;
   color: #666666;
-  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 16px 0;
 }
 
-.categoryButton[aria-expanded="true"] .icon {
-  transform: rotate(180deg);
+.empty {
+  font-size: 1rem;
+  color: #888888;
+  text-align: center;
+  margin: 20px 0 0 0;
 }
 
+/* Список корневых категорий */
 .categoryList {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Один узел (корневой или вложенный, зависит от вложенности) */
 .categoryItem {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-.subcategoryList {
+/* Кнопка с текстом и стрелкой */
+.categoryButton {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #024455;
+  font-size: 1.2rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.categoryButton:hover,
+.categoryButton:focus {
+  background-color: #f0f4f8;
+  color: #013944;
+}
+
+.categoryButton:focus {
+  outline: 2px solid #024455;
+}
+
+/* Если узел без потомков, делаем кнопку менее заметной */
+.categoryButton:disabled {
+  cursor: default;
+  color: #888888;
+}
+
+/* Текст кнопки */
+.buttonText {
+  flex: 1;
+  text-align: left;
+}
+
+/* Стрелка (вниз/вверх) для узлов с детьми */
+.chevron {
+  width: 1rem;
+  height: 1rem;
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.2s ease;
+}
+
+/* По умолчанию: стрелка вниз (▼) */
+.chevron::after {
+  content: '▾';
+  display: inline-block;
+  color: #666666;
+  font-size: 1rem;
+  transition: transform 0.3s ease, color 0.2s ease;
+}
+
+/* Если родитель открыт (li с классом open) — стрелка вверх (▲) */
+.categoryItem.open .chevron::after {
+  content: '▴';
+  color: #024455;
+}
+
+/* ******************************************************
+   Теперь «обёртка» для вложенного списка — анимируется она
+   по max-height и opacity, а не сам <ul className=subcategoryList> 
+   ****************************************************** */
+
+/* Скрытая обёртка (collapsed) */
+.subcategoryWrapper {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
   transition: max-height 0.3s ease, opacity 0.3s ease;
 }
 
-.categoryItem.active .subcategoryList {
-  max-height: 500px;
+/* Открытая обёртка (expanded) */
+.subcategoryOpenWrapper {
+  max-height: 1000px; /* достаточно, чтобы вместить любое содержимое */
   opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
 }
 
+/* Сам вложенный список (без анимации высоты): */
+.subcategoryList {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0 0 0 16px; /* сдвиг вправо для вложенного уровня */
+}
 
+/* Элемент вложенного списка */
 .subcategoryItem {
   font-size: 1rem;
   color: #666666;
-  margin: 5px 0;
-  cursor: pointer;
-  transition: color 0.3s ease;
+  margin: 6px 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: default;
 }
 
 .subcategoryItem:hover {
+  background-color: #f0f4f8;
   color: #024455;
 }
 
-.empty {
-  font-size: 1rem;
-  color: #888;
-  text-align: center;
-  margin-top: 20px;
-}
-
+/* *********************************************
+   Адаптив (как и раньше, подстройка для мобильных)
+   ********************************************* */
 @media (max-width: 1024px) {
   .sidebar {
     width: 100%;
-    margin: 0 auto;
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
   }
@@ -150,7 +171,28 @@
 @media (max-width: 768px) {
   .sidebar {
     width: 90%;
-    padding: 15px;
+    padding: 16px;
+  }
+
+  .sidebarTitle {
+    font-size: 1.6rem;
+  }
+
+  .categoryButton {
+    font-size: 1.1rem;
+    padding: 8px 10px;
+  }
+
+  .subcategoryItem {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
   }
 
   .sidebarTitle {
@@ -159,21 +201,12 @@
 
   .categoryButton {
     font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .sidebar {
-    width: 100%;
-    padding: 10px;
-    border-radius: 10px;
+    padding: 6px 8px;
   }
 
-  .categoryButton {
-    font-size: 0.95rem;
-  }
-
-  .sidebarTitle {
-    font-size: 1.3rem;
+  .subcategoryItem {
+    font-size: 0.9rem;
+    margin: 4px 0;
+    padding: 3px 6px;
   }
 }

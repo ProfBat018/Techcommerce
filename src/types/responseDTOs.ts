@@ -1,8 +1,3 @@
-export interface Result<T> {
-  isSuccess: boolean;
-  message?: string;
-  data: T;
-}
 
 export interface LoginResponse {
   accessToken: string;
@@ -40,4 +35,27 @@ export interface CardResponse {
   isDefault: boolean;
   last4: string;
   cardType: string;
+}
+
+
+
+export interface CategoryResponseDTO {
+  categoryName: string;
+  parentCategoryName: string | null;
+  displayName: string;
+}
+
+
+export interface Result<T> {
+  isSuccess: boolean;
+  message: string | null;
+  data: T;
+}
+
+
+export interface PaginatedResult<T> extends Result<T[]> {
+  pageNumber: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
 }
